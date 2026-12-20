@@ -673,16 +673,18 @@ open class ParserATNSimulator: ATNSimulator {
                 }
                 throw ANTLRException.recognition(e: e)
             }
-            if let reach = reach {
-                let altSubSets = PredictionMode.getConflictingAltSubsets(reach)
+            if var _reach = reach {
+                defer { reach = _reach }
+
+                let altSubSets = PredictionMode.getConflictingAltSubsets(_reach)
                 if debug {
                     print("LL altSubSets=\(altSubSets), predict=\(PredictionMode.getUniqueAlt(altSubSets)), resolvesToJustOneViableAlt=\(PredictionMode.resolvesToJustOneViableAlt(altSubSets))")
                 }
 
-                reach.uniqueAlt = ParserATNSimulator.getUniqueAlt(reach)
+                _reach.uniqueAlt = ParserATNSimulator.getUniqueAlt(_reach)
                 // unique prediction?
-                if reach.uniqueAlt != ATN.INVALID_ALT_NUMBER {
-                    predictedAlt = reach.uniqueAlt
+                if _reach.uniqueAlt != ATN.INVALID_ALT_NUMBER {
+                    predictedAlt = _reach.uniqueAlt
                     break
                 }
                 if mode != PredictionMode.LL_EXACT_AMBIG_DETECTION {
@@ -704,7 +706,7 @@ open class ParserATNSimulator: ATNSimulator {
                     // So, keep going.
                 }
 
-                previous = reach
+                previous = _reach
                 if t != BufferedTokenStream.EOF {
                     try input.consume()
                     t = try input.LA(1)
@@ -774,7 +776,7 @@ open class ParserATNSimulator: ATNSimulator {
             mergeCache = DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>()
         }
 
-        let intermediate = ATNConfigSet(fullCtx)
+        var intermediate = ATNConfigSet(fullCtx)
 
         ///
         /// Configurations already in a rule stop state indicate reaching the end
@@ -821,6 +823,7 @@ open class ParserATNSimulator: ATNSimulator {
         // Now figure out where the reach operation can take us...
 
         var reach: ATNConfigSet? = nil
+        var isIntermediate = false
 
         ///
         /// This block optimizes the reach operation for intermediate sets which
@@ -839,11 +842,13 @@ open class ParserATNSimulator: ATNSimulator {
                 // Also don't pursue the closure if there is unique alternative
                 // among the configurations.
                 reach = intermediate
+                isIntermediate = true
             } else {
                 if ParserATNSimulator.getUniqueAlt(intermediate) != ATN.INVALID_ALT_NUMBER {
                     // Also don't pursue the closure if there is unique alternative
                     // among the configurations.
                     reach = intermediate
+                    isIntermediate = true
                 }
             }
         }
@@ -857,7 +862,7 @@ open class ParserATNSimulator: ATNSimulator {
             var closureBusy = Set<ATNConfig>()
             let treatEofAsEpsilon = (t == CommonToken.EOF)
             for config in intermediate.configs {
-                try closure(config, reach!, &closureBusy, false, fullCtx, treatEofAsEpsilon)
+                try closure(config, &reach!, &closureBusy, false, fullCtx, treatEofAsEpsilon)
             }
         }
 
@@ -880,7 +885,7 @@ open class ParserATNSimulator: ATNSimulator {
             /// already guaranteed to meet this condition whether or not it's
             /// required.
             ///
-            reach = removeAllConfigsNotInRuleStopState(reach!, reach! === intermediate)
+            reach = removeAllConfigsNotInRuleStopState(reach!, isIntermediate)
         }
 
         ///
@@ -892,7 +897,7 @@ open class ParserATNSimulator: ATNSimulator {
         /// chooses an alternative matching the longest overall sequence when
         /// multiple alternatives are viable.
         ///
-        if let reach = reach {
+        if var reach = reach {
             if let skippedStopStates = skippedStopStates, (!fullCtx || !PredictionMode.hasConfigInRuleStopState(reach)) {
                 assert(!skippedStopStates.isEmpty, "Expected: !skippedStopStates.isEmpty()")
                 for c in skippedStopStates {
@@ -903,7 +908,10 @@ open class ParserATNSimulator: ATNSimulator {
             if reach.isEmpty() {
                 return nil
             }
+
+            return reach
         }
+
         return reach
     }
 
@@ -933,13 +941,13 @@ open class ParserATNSimulator: ATNSimulator {
 
     final func computeStartState(_ p: ATNState, _ ctx: RuleContext, _ fullCtx: Bool) throws -> ATNConfigSet {
         let initialContext = PredictionContext.fromRuleContext(atn, ctx)
-        let configs = ATNConfigSet(fullCtx)
+        var configs = ATNConfigSet(fullCtx)
         let length = p.getNumberOfTransitions()
         for i in 0..<length {
             let target = p.transition(i).target
             let c = ATNConfig(target, i + 1, initialContext)
             var closureBusy = Set<ATNConfig>()
-            try closure(c, configs, &closureBusy, true, fullCtx, false)
+            try closure(c, &configs, &closureBusy, true, fullCtx, false)
         }
 
         return configs
@@ -1330,20 +1338,20 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     final internal func closure(
         _ config: ATNConfig,
-        _ configs: ATNConfigSet,
+        _ configs: inout ATNConfigSet,
         _ closureBusy: inout Set<ATNConfig>,
         _ collectPredicates: Bool,
         _ fullCtx: Bool,
         _ treatEofAsEpsilon: Bool
     ) throws {
         let initialDepth = 0
-        try closureCheckingStopState(config, configs, &closureBusy, collectPredicates, fullCtx, initialDepth, treatEofAsEpsilon)
+        try closureCheckingStopState(config, &configs, &closureBusy, collectPredicates, fullCtx, initialDepth, treatEofAsEpsilon)
         assert(!fullCtx || !configs.dipsIntoOuterContext, "Expected: !fullCtx||!configs.dipsIntoOuterContext")
     }
 
     final internal func closureCheckingStopState(
         _ config: ATNConfig,
-        _ configs: ATNConfigSet,
+        _ configs: inout ATNConfigSet,
         _ closureBusy: inout Set<ATNConfig>,
         _ collectPredicates: Bool,
         _ fullCtx: Bool,
@@ -1370,7 +1378,7 @@ open class ParserATNSimulator: ATNSimulator {
                             if debug {
                                 print("FALLING off rule\(getRuleName(config.state.ruleIndex!))")
                             }
-                            try closure_(config, configs, &closureBusy, collectPredicates,
+                            try closure_(config, &configs, &closureBusy, collectPredicates,
                                 fullCtx, depth, treatEofAsEpsilon)
                         }
                         continue
@@ -1388,7 +1396,7 @@ open class ParserATNSimulator: ATNSimulator {
                     // configuration.
                     c.reachesIntoOuterContext = config.reachesIntoOuterContext
                     assert(depth > Int.min, "Expected: depth>Integer.MIN_VALUE")
-                    try closureCheckingStopState(c, configs, &closureBusy, collectPredicates,
+                    try closureCheckingStopState(c, &configs, &closureBusy, collectPredicates,
                         fullCtx, depth - 1, treatEofAsEpsilon)
                 }
                 return
@@ -1403,7 +1411,7 @@ open class ParserATNSimulator: ATNSimulator {
                 }
             }
         }
-        try closure_(config, configs, &closureBusy, collectPredicates, fullCtx, depth, treatEofAsEpsilon)
+        try closure_(config, &configs, &closureBusy, collectPredicates, fullCtx, depth, treatEofAsEpsilon)
     }
 
     ///
@@ -1411,7 +1419,7 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     final internal func closure_(
         _ config: ATNConfig,
-        _ configs: ATNConfigSet,
+        _ configs: inout ATNConfigSet,
         _ closureBusy: inout Set<ATNConfig>,
         _ collectPredicates: Bool,
         _ fullCtx: Bool,
@@ -1487,7 +1495,7 @@ open class ParserATNSimulator: ATNSimulator {
                     }
                 }
 
-                try closureCheckingStopState(c, configs, &closureBusy, continueCollecting,
+                try closureCheckingStopState(c, &configs, &closureBusy, continueCollecting,
                     fullCtx, newDepth, treatEofAsEpsilon)
             }
         }

@@ -141,11 +141,11 @@ open class LexerATNSimulator: ATNSimulator {
 
         let old_mode = mode
 
-        let s0_closure = try computeStartState(input, startState)
+        var s0_closure = try computeStartState(input, startState)
         let suppressEdge = s0_closure.hasSemanticContext
         s0_closure.hasSemanticContext = false
 
-        let next = addDFAState(s0_closure)
+        let next = addDFAState(&s0_closure)
         if !suppressEdge {
             decisionToDFA[mode].s0 = next
         }
@@ -267,12 +267,12 @@ open class LexerATNSimulator: ATNSimulator {
     /// returns `ERROR`.
     ///
     internal func computeTargetState(_ input: CharStream, _ s: DFAState, _ t: Int) throws -> DFAState {
-        let reach = ATNConfigSet(true, isOrdered: true)
+        var reach = ATNConfigSet(true, isOrdered: true)
 
         // if we don't find an existing DFA state
         // Fill reach starting from closure, following t transitions
 
-        try getReachableConfigSet(input, s.configs, reach, t)
+        try getReachableConfigSet(input, s.configs, &reach, t)
 
         if reach.isEmpty() {
             // we got nowhere on t from s
@@ -287,7 +287,7 @@ open class LexerATNSimulator: ATNSimulator {
         }
 
         // Add an edge from s to target DFA found/created for reach
-        return addDFAEdge(s, t, reach)
+        return addDFAEdge(s, t, &reach)
     }
 
     internal func failOrAccept(
@@ -315,7 +315,7 @@ open class LexerATNSimulator: ATNSimulator {
     /// we can reach upon input `t`. Parameter `reach` is a return
     /// parameter.
     ///
-    internal func getReachableConfigSet(_ input: CharStream, _ closureConfig: ATNConfigSet, _ reach: ATNConfigSet, _ t: Int) throws {
+    internal func getReachableConfigSet(_ input: CharStream, _ closureConfig: ATNConfigSet, _ reach: inout ATNConfigSet, _ t: Int) throws {
         // this is used to skip processing for configs which have a lower priority
         // than a config that already reached an accept state for the same rule
         var skipAlt = ATN.INVALID_ALT_NUMBER
@@ -343,16 +343,20 @@ open class LexerATNSimulator: ATNSimulator {
                     }
 
                     let treatEofAsEpsilon = (t == BufferedTokenStream.EOF)
-                    if try closure(input,
-                        LexerATNConfig(c, target, lexerActionExecutor),
-                        reach,
-                        currentAltReachedAcceptState,
-                        true,
-                        treatEofAsEpsilon) {
-                            // any remaining configs for this alt have a lower priority than
-                            // the one that just reached an accept state.
-                            skipAlt = c.alt
-                            break
+                    if
+                        try closure(
+                            input,
+                            LexerATNConfig(c, target, lexerActionExecutor),
+                            &reach,
+                            currentAltReachedAcceptState,
+                            true,
+                            treatEofAsEpsilon
+                        )
+                    {
+                        // any remaining configs for this alt have a lower priority than
+                        // the one that just reached an accept state.
+                        skipAlt = c.alt
+                        break
                     }
                 }
             }
@@ -394,12 +398,12 @@ open class LexerATNSimulator: ATNSimulator {
         _ p: ATNState
     ) throws -> ATNConfigSet {
         let initialContext = EmptyPredictionContext.Instance
-        let configs = ATNConfigSet(true, isOrdered: true)
+        var configs = ATNConfigSet(true, isOrdered: true)
         let length = p.getNumberOfTransitions()
         for i in 0..<length {
             let target = p.transition(i).target
             let c = LexerATNConfig(target, i + 1, initialContext)
-            try closure(input, c, configs, false, false, false)
+            try closure(input, c, &configs, false, false, false)
         }
         return configs
     }
@@ -418,7 +422,7 @@ open class LexerATNSimulator: ATNSimulator {
     final func closure(
         _ input: CharStream,
         _ config: LexerATNConfig,
-        _ configs: ATNConfigSet,
+        _ configs: inout ATNConfigSet,
         _ currentAltReachedAcceptState: Bool,
         _ speculative: Bool,
         _ treatEofAsEpsilon: Bool
@@ -454,7 +458,7 @@ open class LexerATNSimulator: ATNSimulator {
                         let newContext = configContext.getParent(i)! // "pop" return state
                         let returnState = atn.states[configContext.getReturnState(i)]
                         let c = LexerATNConfig(config, returnState!, newContext)
-                        currentAltReachedAcceptState = try closure(input, c, configs, currentAltReachedAcceptState, speculative, treatEofAsEpsilon)
+                        currentAltReachedAcceptState = try closure(input, c, &configs, currentAltReachedAcceptState, speculative, treatEofAsEpsilon)
                     }
                 }
             }
@@ -473,8 +477,8 @@ open class LexerATNSimulator: ATNSimulator {
         let length = p.getNumberOfTransitions()
         for i in 0..<length {
             let t = p.transition(i)
-            if let c = try getEpsilonTarget(input, config, t, configs, speculative, treatEofAsEpsilon) {
-                currentAltReachedAcceptState = try closure(input, c, configs, currentAltReachedAcceptState, speculative, treatEofAsEpsilon)
+            if let c = try getEpsilonTarget(input, config, t, &configs, speculative, treatEofAsEpsilon) {
+                currentAltReachedAcceptState = try closure(input, c, &configs, currentAltReachedAcceptState, speculative, treatEofAsEpsilon)
             }
         }
 
@@ -487,7 +491,7 @@ open class LexerATNSimulator: ATNSimulator {
         _ input: CharStream,
         _ config: LexerATNConfig,
         _ t: Transition,
-        _ configs: ATNConfigSet,
+        _ configs: inout ATNConfigSet,
         _ speculative: Bool,
         _ treatEofAsEpsilon: Bool
     ) throws -> LexerATNConfig? {
@@ -640,7 +644,7 @@ open class LexerATNSimulator: ATNSimulator {
     private final func addDFAEdge(
         _ from: DFAState,
         _ t: Int,
-        _ q: ATNConfigSet
+        _ q: inout ATNConfigSet
     ) -> DFAState {
         ///
         /// leading to this call, ATNConfigSet.hasSemanticContext is used as a
@@ -656,7 +660,7 @@ open class LexerATNSimulator: ATNSimulator {
         ///
         let suppressEdge = q.hasSemanticContext
         q.hasSemanticContext = false
-        let to = addDFAState(q)
+        let to = addDFAState(&q)
 
         if suppressEdge {
             return to
@@ -689,7 +693,7 @@ open class LexerATNSimulator: ATNSimulator {
     /// configuration containing an ATN rule stop state. Later, when
     /// traversing the DFA, we will know which rule to accept.
     ///
-    final func addDFAState(_ configs: ATNConfigSet) -> DFAState {
+    final func addDFAState(_ configs: inout ATNConfigSet) -> DFAState {
         ///
         /// the lexer evaluates predicates on-the-fly; by this point configs
         /// should not contain any configurations with unevaluated predicates.

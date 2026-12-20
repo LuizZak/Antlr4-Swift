@@ -9,7 +9,7 @@
 /// info about the set, with support for combining similar configurations using a
 /// graph-structured stack.
 ///
-public final class ATNConfigSet: Hashable, CustomStringConvertible {
+public struct ATNConfigSet: Hashable, CustomStringConvertible {
     ///
     /// The reason that we need this is because we don't want the hash map to use
     /// the standard hash code and equals. We need all configurations with the same
@@ -73,7 +73,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
 
     //override
     @discardableResult
-    public func add(_ config: ATNConfig) -> Bool {
+    public mutating func add(_ config: ATNConfig) -> Bool {
         var mergeCache : DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>? = nil
         return add(config, &mergeCache)
     }
@@ -91,7 +91,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     /// - precondition: current set is not read-only.
     ///
     @discardableResult
-    public func add(
+    public mutating func add(
         _ config: ATNConfig,
         _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?
     ) -> Bool {
@@ -130,7 +130,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         return true
     }
 
-    public func getOrAdd(_ config: ATNConfig) -> ATNConfig {
+    public mutating func getOrAdd(_ config: ATNConfig) -> ATNConfig {
         configLookup.getOrAdd(config)
     }
 
@@ -193,7 +193,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     @discardableResult
-    public func addAll(_ coll: ATNConfigSet) throws -> Bool {
+    public mutating func addAll(_ coll: ATNConfigSet) throws -> Bool {
         for c in coll.configs {
             add(c)
         }
@@ -202,10 +202,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
 
     public func hash(into hasher: inout Hasher) {
         if isReadonly() {
-            if cachedHashCode == -1 {
-                cachedHashCode = configsHashValue
-            }
-            hasher.combine(cachedHashCode)
+            hasher.combine(configsHashValue)
         } else {
             hasher.combine(configsHashValue)
         }
@@ -235,7 +232,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         configLookup.contains(o)
     }
 
-    public func clear() throws {
+    public mutating func clear() throws {
         if readonly {
             throw ANTLRError.illegalState(msg: "This set is readonly")
         }
@@ -248,7 +245,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         readonly
     }
 
-    public func setReadonly(_ readonly: Bool) {
+    public mutating func setReadonly(_ readonly: Bool) {
         self.readonly = readonly
         configLookup.removeAll()
     }
@@ -360,7 +357,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
             return self
         }
 
-        let result = ATNConfigSet(fullCtx)
+        var result = ATNConfigSet(fullCtx)
         for config in configs {
             if config.state is RuleStopState {
                 result.add(config, &mergeCache)
@@ -384,7 +381,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         _ parser: Parser,
         _ _outerContext: ParserRuleContext!
     ) throws -> ATNConfigSet {
-        let configSet = ATNConfigSet(fullCtx)
+        var configSet = ATNConfigSet(fullCtx)
         var statesFromAlt1 = [Int: PredictionContext]()
         for config in configs {
             // handle alt 1 first
@@ -485,8 +482,8 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         _ outerContext: ParserRuleContext,
         _ evalSemanticContext: (SemanticContext, ParserRuleContext, Int, Bool) throws -> Bool
     ) rethrows -> (ATNConfigSet, ATNConfigSet) {
-        let succeeded = ATNConfigSet(fullCtx)
-        let failed = ATNConfigSet(fullCtx)
+        var succeeded = ATNConfigSet(fullCtx)
+        var failed = ATNConfigSet(fullCtx)
         for config in configs {
             if config.semanticContext != SemanticContext.Empty.Instance {
                 let predicateEvaluationResult = try evalSemanticContext(config.semanticContext, outerContext, config.alt,fullCtx)
@@ -503,7 +500,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     public func dupConfigsWithoutSemanticPredicates() -> ATNConfigSet {
-        let dup = ATNConfigSet()
+        var dup = ATNConfigSet()
         for config in configs {
             let c = ATNConfig(config, SemanticContext.Empty.Instance)
             dup.add(c)
@@ -520,10 +517,6 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     public static func == (lhs: ATNConfigSet, rhs: ATNConfigSet) -> Bool {
-        if lhs === rhs {
-            return true
-        }
-
         return
             lhs.configs == rhs.configs && // includes stack context
             lhs.fullCtx == rhs.fullCtx &&
