@@ -10,7 +10,7 @@
 /// - Author: Sam Harwell
 ///
 
-public struct Vocabulary {
+public struct Vocabulary: Sendable {
     public static let EMPTY_NAMES: [String?] = [""]
 
     ///
@@ -46,9 +46,11 @@ public struct Vocabulary {
     /// _#getDisplayName(int)_.
     ///
     ///
-    public init(_ literalNames: [String?] = EMPTY_NAMES,
-                _ symbolicNames: [String?] = EMPTY_NAMES,
-                _ displayNames: [String?] = EMPTY_NAMES) {
+    public init(
+        _ literalNames: [String?] = EMPTY_NAMES,
+        _ symbolicNames: [String?] = EMPTY_NAMES,
+        _ displayNames: [String?] = EMPTY_NAMES
+    ) {
         self.literalNames = literalNames
         self.symbolicNames = symbolicNames
         self.displayNames = displayNames
@@ -93,7 +95,6 @@ public struct Vocabulary {
 }
 
 public extension Vocabulary {
-
     ///
     /// Returns a _org.antlr.v4.runtime.Vocabulary_ instance from the specified set of token
     /// names. This method acts as a compatibility layer for the single

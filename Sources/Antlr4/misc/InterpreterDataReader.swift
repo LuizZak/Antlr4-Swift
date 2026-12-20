@@ -4,13 +4,12 @@
 
 // A class to read plain text interpreter data produced by ANTLR.
 public class InterpreterDataReader {
-
-    let filePath:String,
-        atn:ATN,
-        vocabulary:Vocabulary,
-        ruleNames:[String],
-        channelNames:[String], // Only valid for lexer grammars.
-        modeNames:[String] // ditto
+    let filePath: String
+    let atn: ATN
+    let vocabulary: Vocabulary
+    let ruleNames: [String]
+    let channelNames: [String] // Only valid for lexer grammars.
+    let modeNames: [String] // ditto
 
     /**
      * The structure of the data file is line based with empty lines
@@ -52,14 +51,15 @@ public class InterpreterDataReader {
     public init(_ filePath:String) throws {
         self.filePath = filePath
         let contents = try String(contentsOfFile: filePath, encoding: String.Encoding.utf8)
-        var part = Part.partName,
-            literalNames = [String](),
-            symbolicNames = [String](),
-            ruleNames = [String](),
-            channelNames = [String](),
-            modeNames = [String](),
-            atnText = [Substring](),
-            fail:Error?
+        var part = Part.partName
+        var literalNames = [String]()
+        var symbolicNames = [String]()
+        var ruleNames = [String]()
+        var channelNames = [String]()
+        var modeNames = [String]()
+        var atnText = [Substring]()
+        var fail:Error?
+
         contents.enumerateLines { (line,stop) in
             // throws have to be moved outside the enumerateLines block
             if line == "" {
@@ -114,21 +114,24 @@ public class InterpreterDataReader {
     }
 
     public func createLexer(input: CharStream)throws->LexerInterpreter {
-        return try LexerInterpreter(filePath,
-                                    vocabulary,
-                                    ruleNames,
-                                    channelNames,
-                                    modeNames,
-                                    atn,
-                                    input)
+        try LexerInterpreter(
+            filePath,
+            vocabulary,
+            ruleNames,
+            channelNames,
+            modeNames,
+            atn,
+            input
+        )
     }
 
     public func createParser(input: TokenStream)throws->ParserInterpreter {
-        return try ParserInterpreter(filePath,
-                                    vocabulary,
-                                    ruleNames,
-                                    atn,
-                                    input)
+        try ParserInterpreter(
+            filePath,
+            vocabulary,
+            ruleNames,
+            atn,
+            input
+        )
     }
-
 }

@@ -8,7 +8,6 @@
 import Foundation
 
 public class Utils {
-
     public static func escapeWhitespace(_ s: String, _ escapeSpaces: Bool) -> String {
         var buf = ""
         for c in s {
@@ -16,7 +15,7 @@ public class Utils {
                 buf += "\u{00B7}"
             }
             else if c == "\t" {
-                    buf += "\\t"
+                buf += "\\t"
             }
             else if c == "\n" {
                 buf += "\\n"
@@ -30,7 +29,6 @@ public class Utils {
         }
         return buf
     }
-
 
     public static func toMap(_ keys: [String]) -> [String: Int] {
         var m = [String: Int]()

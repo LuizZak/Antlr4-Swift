@@ -2,16 +2,17 @@
 import Antlr4
 
 open class LexerA: Lexer {
-
+	nonisolated(unsafe)
 	internal static var _decisionToDFA: [DFA] = {
-          var decisionToDFA = [DFA]()
-          let length = LexerA._ATN.getNumberOfDecisions()
-          for i in 0..<length {
-          	    decisionToDFA.append(DFA(LexerA._ATN.getDecisionState(i)!, i))
-          }
-           return decisionToDFA
-     }()
+		var decisionToDFA = [DFA]()
+		let length = LexerA._ATN.getNumberOfDecisions()
+		for i in 0..<length {
+			decisionToDFA.append(DFA(LexerA._ATN.getDecisionState(i)!, i))
+		}
+		return decisionToDFA
+	}()
 
+	nonisolated(unsafe)
 	internal static let _sharedContextCache = PredictionContextCache()
 
 	public
@@ -79,6 +80,6 @@ open class LexerA: Lexer {
 		0,11,12,5,99,0,0,12,6,1,0,0,0,1,0,0
 	]
 
-	public
-	static let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
+	nonisolated(unsafe)
+	public static let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
 }

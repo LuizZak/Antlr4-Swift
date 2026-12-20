@@ -1,6 +1,6 @@
 import Synchronization
 
-final class AtomicInt {
+public final class AtomicInt: Sendable {
     private let _storage: Atomic<Int>
 
     init() {
@@ -8,8 +8,8 @@ final class AtomicInt {
     }
 
     @discardableResult
-    func increment() -> Int {
-        _storage.wrappingAdd(1, ordering: .relaxed).newValue
+    func increment() -> (oldValue: Int, newValue: Int) {
+        _storage.wrappingAdd(1, ordering: .relaxed)
     }
 
     func load() -> Int {

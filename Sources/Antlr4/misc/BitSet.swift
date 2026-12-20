@@ -13,7 +13,6 @@
 
 import Foundation
 
-
 ///
 /// This class implements a vector of bits that grows as needed. Each
 /// component of the bit set has a `boolean` value. The
@@ -155,11 +154,6 @@ public class BitSet: Hashable, CustomStringConvertible {
         // initWords(nbits);
     }
 
-    private func initWords(_ nbits: Int) {
-        // words =  [Int64](count: BitSet.wordIndex(BitSet.BITS_PER_WORD-1) + 1, repeatedValue: Int64(0));
-        //  words = [BitSet.wordIndex(nbits-1) + 1];
-    }
-
     ///
     /// Creates a bit set using words as the internal representation.
     /// The last word (if there is one) must be non-zero.
@@ -169,7 +163,6 @@ public class BitSet: Hashable, CustomStringConvertible {
         self.wordsInUse = words.count
         checkInvariants()
     }
-
 
     ///
     /// Returns a new long array containing all the bits in this bit set.
@@ -184,7 +177,7 @@ public class BitSet: Hashable, CustomStringConvertible {
     /// of all the bits in this bit set
     ///
     public func toLongArray() -> [Int64] {
-        return copyOf(words, wordsInUse)
+        copyOf(words, wordsInUse)
     }
 
     private func copyOf(_ words: [Int64], _ newLength: Int) -> [Int64] {
@@ -193,6 +186,7 @@ public class BitSet: Hashable, CustomStringConvertible {
         newWords[0 ..< length] = words[0 ..< length]
         return newWords
     }
+
     ///
     /// Ensures that the BitSet can hold enough words.
     /// - parameter wordsRequired: the minimum acceptable number of words.
@@ -215,6 +209,7 @@ public class BitSet: Hashable, CustomStringConvertible {
     ///
     private func expandTo(_ wordIndex: Int) {
         let wordsRequired: Int = wordIndex + 1
+
         if wordsInUse < wordsRequired {
             ensureCapacity(wordsRequired)
             wordsInUse = wordsRequired
@@ -574,7 +569,7 @@ public class BitSet: Hashable, CustomStringConvertible {
     /// Equivalent to nextSetBit(0), but guaranteed not to throw an exception.
     ///
     public func firstSetBit() -> Int {
-        return nextSetBit(0)
+        nextSetBit(0)
     }
 
     ///
@@ -742,6 +737,7 @@ public class BitSet: Hashable, CustomStringConvertible {
             word = ~words[u]
         }
     }
+
     ///
     /// Returns the "logical size" of this `BitSet`: the index of
     /// the highest set bit in the `BitSet` plus one. Returns zero
@@ -765,7 +761,7 @@ public class BitSet: Hashable, CustomStringConvertible {
     /// - returns: boolean indicating whether this `BitSet` is empty
     ///
     public func isEmpty() -> Bool {
-        return wordsInUse == 0
+        wordsInUse == 0
     }
 
     ///
@@ -963,10 +959,6 @@ public class BitSet: Hashable, CustomStringConvertible {
         return words.count * BitSet.BITS_PER_WORD
     }
 
-
-
-
-
     ///
     /// Attempts to reduce internal storage used for the bits in this bit set.
     /// Calling this method may, but is not required to, affect the value
@@ -978,7 +970,6 @@ public class BitSet: Hashable, CustomStringConvertible {
             checkInvariants()
         }
     }
-
 
     ///
     /// Returns a string representation of this bit set. For every index
@@ -1024,16 +1015,13 @@ public class BitSet: Hashable, CustomStringConvertible {
         }
         b += "}"
         return b
-
     }
 }
 
 public func ==(lhs: BitSet, rhs: BitSet) -> Bool {
-
     if lhs === rhs {
         return true
     }
-
 
     lhs.checkInvariants()
     rhs.checkInvariants()
@@ -1051,5 +1039,4 @@ public func ==(lhs: BitSet, rhs: BitSet) -> Bool {
     }
 
     return true
-
 }

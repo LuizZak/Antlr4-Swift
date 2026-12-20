@@ -14,23 +14,25 @@ import Foundation
 
 public struct Stack<T> {
     var items = [T]()
+
+    public var isEmpty: Bool {
+        items.isEmpty
+    }
+
     public mutating func push(_ item: T) {
         items.append(item)
     }
+
     @discardableResult
     public mutating func pop() -> T {
-        return items.removeLast()
+        items.removeLast()
     }
 
     public mutating func clear() {
-        return items.removeAll()
+        items.removeAll()
     }
 
     public func peek() -> T? {
-        return items.last
+        items.last
     }
-    public var isEmpty: Bool {
-        return items.isEmpty
-    }
-
 }

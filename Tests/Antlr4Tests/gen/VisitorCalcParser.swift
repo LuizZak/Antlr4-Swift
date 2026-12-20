@@ -2,16 +2,17 @@
 import Antlr4
 
 open class VisitorCalcParser: Parser {
-
+	nonisolated(unsafe)
 	internal static var _decisionToDFA: [DFA] = {
-          var decisionToDFA = [DFA]()
-          let length = VisitorCalcParser._ATN.getNumberOfDecisions()
-          for i in 0..<length {
-            decisionToDFA.append(DFA(VisitorCalcParser._ATN.getDecisionState(i)!, i))
-           }
-           return decisionToDFA
-     }()
+		var decisionToDFA = [DFA]()
+		let length = VisitorCalcParser._ATN.getNumberOfDecisions()
+		for i in 0..<length {
+			decisionToDFA.append(DFA(VisitorCalcParser._ATN.getDecisionState(i)!, i))
+		}
+		return decisionToDFA
+	}()
 
+	nonisolated(unsafe)
 	internal static let _sharedContextCache = PredictionContextCache()
 
 	public
@@ -343,7 +344,7 @@ open class VisitorCalcParser: Parser {
 						break
 					default: break
 					}
-			 
+
 				}
 				setState(20)
 				try _errHandler.sync(self)
@@ -386,6 +387,7 @@ open class VisitorCalcParser: Parser {
 		18
 	]
 
+	nonisolated(unsafe)
 	public
 	static let _ATN = try! ATNDeserializer().deserialize(_serializedATN)
 }

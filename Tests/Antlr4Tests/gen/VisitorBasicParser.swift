@@ -2,28 +2,26 @@
 import Antlr4
 
 open class VisitorBasicParser: Parser {
-
+	nonisolated(unsafe)
 	internal static var _decisionToDFA: [DFA] = {
-          var decisionToDFA = [DFA]()
-          let length = VisitorBasicParser._ATN.getNumberOfDecisions()
-          for i in 0..<length {
-            decisionToDFA.append(DFA(VisitorBasicParser._ATN.getDecisionState(i)!, i))
-           }
-           return decisionToDFA
-     }()
+		var decisionToDFA = [DFA]()
+		let length = VisitorBasicParser._ATN.getNumberOfDecisions()
+		for i in 0..<length {
+			decisionToDFA.append(DFA(VisitorBasicParser._ATN.getDecisionState(i)!, i))
+		}
+		return decisionToDFA
+	}()
 
+	nonisolated(unsafe)
 	internal static let _sharedContextCache = PredictionContextCache()
 
-	public
-	enum Tokens: Int {
+	public enum Tokens: Int {
 		case EOF = -1, A = 1
 	}
 
-	public
-	static let RULE_s = 0
+	public static let RULE_s = 0
 
-	public
-	static let ruleNames: [String] = [
+	public static let ruleNames: [String] = [
 		"s"
 	]
 
@@ -33,62 +31,47 @@ open class VisitorBasicParser: Parser {
 	private static let _SYMBOLIC_NAMES: [String?] = [
 		nil, "A"
 	]
-	public
-	static let VOCABULARY = Vocabulary(_LITERAL_NAMES, _SYMBOLIC_NAMES)
+	public static let VOCABULARY = Vocabulary(_LITERAL_NAMES, _SYMBOLIC_NAMES)
 
-	override open
-	func getGrammarFileName() -> String { return "java-escape" }
+	override open func getGrammarFileName() -> String { "java-escape" }
 
-	override open
-	func getRuleNames() -> [String] { return VisitorBasicParser.ruleNames }
+	override open func getRuleNames() -> [String] { VisitorBasicParser.ruleNames }
 
-	override open
-	func getSerializedATN() -> [Int] { return VisitorBasicParser._serializedATN }
+	override open func getSerializedATN() -> [Int] { VisitorBasicParser._serializedATN }
 
-	override open
-	func getATN() -> ATN { return VisitorBasicParser._ATN }
+	override open func getATN() -> ATN { VisitorBasicParser._ATN }
 
-
-	override open
-	func getVocabulary() -> Vocabulary {
-	    return VisitorBasicParser.VOCABULARY
+	override open func getVocabulary() -> Vocabulary {
+	    VisitorBasicParser.VOCABULARY
 	}
 
-	override public
-	init(_ input:TokenStream) throws {
+	override public init(_ input:TokenStream) throws {
 	    RuntimeMetaData.checkVersion("4.11.1", RuntimeMetaData.VERSION)
 		try super.init(input)
 		_interp = ParserATNSimulator(self,VisitorBasicParser._ATN,VisitorBasicParser._decisionToDFA, VisitorBasicParser._sharedContextCache)
 	}
 
-
 	public class SContext: ParserRuleContext {
-			open
-			func A() -> TerminalNode? {
-				return getToken(VisitorBasicParser.Tokens.A.rawValue, 0)
-			}
-			open
-			func EOF() -> TerminalNode? {
-				return getToken(VisitorBasicParser.Tokens.EOF.rawValue, 0)
-			}
-		override open
-		func getRuleIndex() -> Int {
-			return VisitorBasicParser.RULE_s
+		open func A() -> TerminalNode? {
+			getToken(VisitorBasicParser.Tokens.A.rawValue, 0)
 		}
-		override open
-		func enterRule(_ listener: ParseTreeListener) {
+		open func EOF() -> TerminalNode? {
+			getToken(VisitorBasicParser.Tokens.EOF.rawValue, 0)
+		}
+		override open func getRuleIndex() -> Int {
+			VisitorBasicParser.RULE_s
+		}
+		override open func enterRule(_ listener: ParseTreeListener) {
 			if let listener = listener as? VisitorBasicListener {
 				listener.enterS(self)
 			}
 		}
-		override open
-		func exitRule(_ listener: ParseTreeListener) {
+		override open func exitRule(_ listener: ParseTreeListener) {
 			if let listener = listener as? VisitorBasicListener {
 				listener.exitS(self)
 			}
 		}
-		override open
-		func accept<T>(_ visitor: ParseTreeVisitor<T>) -> T? {
+		override open func accept<T>(_ visitor: ParseTreeVisitor<T>) -> T? {
 			if let visitor = visitor as? VisitorBasicVisitor {
 			    return visitor.visitS(self)
 			}
@@ -100,23 +83,23 @@ open class VisitorBasicParser: Parser {
 			}
 		}
 	}
+
 	@discardableResult
-	 open func s() throws -> SContext {
+	open func s() throws -> SContext {
 		var _localctx: SContext
 		_localctx = SContext(_ctx, getState())
 		try enterRule(_localctx, 0, VisitorBasicParser.RULE_s)
 		defer {
-	    		try! exitRule()
-	    }
-		do {
-		 	try enterOuterAlt(_localctx, 1)
-		 	setState(2)
-		 	try match(VisitorBasicParser.Tokens.A.rawValue)
-		 	setState(3)
-		 	try match(VisitorBasicParser.Tokens.EOF.rawValue)
-
+				try! exitRule()
 		}
-		catch ANTLRException.recognition(let re) {
+		do {
+			try enterOuterAlt(_localctx, 1)
+			setState(2)
+			try match(VisitorBasicParser.Tokens.A.rawValue)
+			setState(3)
+			try match(VisitorBasicParser.Tokens.EOF.rawValue)
+
+		} catch ANTLRException.recognition(let re) {
 			_localctx.exception = re
 			_errHandler.reportError(self, re)
 			try _errHandler.recover(self, re)
@@ -130,6 +113,6 @@ open class VisitorBasicParser: Parser {
 		3,4,5,0,0,1,4,1,1,0,0,0,0
 	]
 
-	public
-	static let _ATN = try! ATNDeserializer().deserialize(_serializedATN)
+	nonisolated(unsafe)
+	public static let _ATN = try! ATNDeserializer().deserialize(_serializedATN)
 }

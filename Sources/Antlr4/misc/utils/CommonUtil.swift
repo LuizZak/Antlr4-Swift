@@ -13,29 +13,28 @@
 import Foundation
 
 func errPrint(_ msg: String) {
-    fputs(msg + "\n", stderr)
+    FileHandle.standardError.write("\(msg)\n")
 }
 
 infix operator >>> : BitwiseShiftPrecedence
 
 func >>>(lhs: Int32, rhs: Int32) -> Int32 {
-    return lhs &>> rhs
+    lhs &>> rhs
 }
 
 func >>>(lhs: Int64, rhs: Int64) -> Int64 {
-    return lhs &>> rhs
+    lhs &>> rhs
 }
 
 func >>>(lhs: Int, rhs: Int) -> Int {
-    return lhs &>> rhs
+    lhs &>> rhs
 }
 
 func intChar2String(_ i: Int) -> String {
-    return String(Character(integerLiteral: i))
+    String(Character(integerLiteral: i))
 }
 
 func log(_ message: String = "", file: String = #file, function: String = #function, lineNum: Int = #line) {
-
     // #if DEBUG
     print("FILE: \(URL(fileURLWithPath: file).pathComponents.last!),FUNC: \(function), LINE: \(lineNum) MESSAGE: \(message)")
     //   #else
@@ -44,11 +43,11 @@ func log(_ message: String = "", file: String = #file, function: String = #funct
 }
 
 func toInt(_ c: Character) -> Int {
-    return c.unicodeValue
+    c.unicodeValue
 }
 
 func toInt32(_ data: [Character], _ offset: Int) -> Int {
-    return data[offset].unicodeValue | (data[offset + 1].unicodeValue << 16)
+    data[offset].unicodeValue | (data[offset + 1].unicodeValue << 16)
 }
 
 func toLong(_ data: [Character], _ offset: Int) -> Int64 {

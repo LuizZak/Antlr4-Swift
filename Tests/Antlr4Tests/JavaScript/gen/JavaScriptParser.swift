@@ -2,7 +2,6 @@
 import Antlr4
 
 open class JavaScriptParser: JavaScriptParserBase {
-
 	public class State {
         public let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
 
@@ -21,146 +20,146 @@ open class JavaScriptParser: JavaScriptParserBase {
     }
 
     public var _ATN: ATN {
-        return state._ATN
+        state._ATN
     }
     internal var _decisionToDFA: [DFAParser] {
-        return state._decisionToDFA
+        state._decisionToDFA
     }
     internal var _sharedContextCache: PredictionContextCache {
-        return state._sharedContextCache
+        state._sharedContextCache
     }
 
     public var state: State
 
 	public
 	enum Tokens: Int {
-		case EOF = -1, HashBangLine = 1, MultiLineComment = 2, SingleLineComment = 3, 
-                 RegularExpressionLiteral = 4, OpenBracket = 5, CloseBracket = 6, 
-                 OpenParen = 7, CloseParen = 8, OpenBrace = 9, TemplateCloseBrace = 10, 
-                 CloseBrace = 11, SemiColon = 12, Comma = 13, Assign = 14, 
-                 QuestionMark = 15, QuestionMarkDot = 16, Colon = 17, Ellipsis = 18, 
-                 Dot = 19, PlusPlus = 20, MinusMinus = 21, Plus = 22, Minus = 23, 
-                 BitNot = 24, Not = 25, Multiply = 26, Divide = 27, Modulus = 28, 
-                 Power = 29, NullCoalesce = 30, Hashtag = 31, RightShiftArithmetic = 32, 
-                 LeftShiftArithmetic = 33, RightShiftLogical = 34, LessThan = 35, 
-                 MoreThan = 36, LessThanEquals = 37, GreaterThanEquals = 38, 
-                 Equals_ = 39, NotEquals = 40, IdentityEquals = 41, IdentityNotEquals = 42, 
-                 BitAnd = 43, BitXOr = 44, BitOr = 45, And = 46, Or = 47, 
-                 MultiplyAssign = 48, DivideAssign = 49, ModulusAssign = 50, 
-                 PlusAssign = 51, MinusAssign = 52, LeftShiftArithmeticAssign = 53, 
-                 RightShiftArithmeticAssign = 54, RightShiftLogicalAssign = 55, 
-                 BitAndAssign = 56, BitXorAssign = 57, BitOrAssign = 58, 
-                 PowerAssign = 59, ARROW = 60, NullLiteral = 61, BooleanLiteral = 62, 
-                 DecimalLiteral = 63, HexIntegerLiteral = 64, OctalIntegerLiteral = 65, 
-                 OctalIntegerLiteral2 = 66, BinaryIntegerLiteral = 67, BigHexIntegerLiteral = 68, 
-                 BigOctalIntegerLiteral = 69, BigBinaryIntegerLiteral = 70, 
-                 BigDecimalIntegerLiteral = 71, Break = 72, Do = 73, Instanceof = 74, 
-                 Typeof = 75, Case = 76, Else = 77, New = 78, Var = 79, 
-                 Catch = 80, Finally = 81, Return = 82, Void = 83, Continue = 84, 
-                 For = 85, Switch = 86, While = 87, Debugger = 88, Function_ = 89, 
-                 This = 90, With = 91, Default = 92, If = 93, Throw = 94, 
-                 Delete = 95, In = 96, Try = 97, As = 98, From = 99, Class = 100, 
-                 Enum = 101, Extends = 102, Super = 103, Const = 104, Export = 105, 
-                 Import = 106, Async = 107, Await = 108, Yield = 109, Implements = 110, 
-                 StrictLet = 111, NonStrictLet = 112, Private = 113, Public = 114, 
-                 Interface = 115, Package = 116, Protected = 117, Static = 118, 
-                 Identifier = 119, StringLiteral = 120, BackTick = 121, 
-                 WhiteSpaces = 122, LineTerminator = 123, HtmlComment = 124, 
-                 CDataComment = 125, UnexpectedCharacter = 126, TemplateStringStartExpression = 127, 
+		case EOF = -1, HashBangLine = 1, MultiLineComment = 2, SingleLineComment = 3,
+                 RegularExpressionLiteral = 4, OpenBracket = 5, CloseBracket = 6,
+                 OpenParen = 7, CloseParen = 8, OpenBrace = 9, TemplateCloseBrace = 10,
+                 CloseBrace = 11, SemiColon = 12, Comma = 13, Assign = 14,
+                 QuestionMark = 15, QuestionMarkDot = 16, Colon = 17, Ellipsis = 18,
+                 Dot = 19, PlusPlus = 20, MinusMinus = 21, Plus = 22, Minus = 23,
+                 BitNot = 24, Not = 25, Multiply = 26, Divide = 27, Modulus = 28,
+                 Power = 29, NullCoalesce = 30, Hashtag = 31, RightShiftArithmetic = 32,
+                 LeftShiftArithmetic = 33, RightShiftLogical = 34, LessThan = 35,
+                 MoreThan = 36, LessThanEquals = 37, GreaterThanEquals = 38,
+                 Equals_ = 39, NotEquals = 40, IdentityEquals = 41, IdentityNotEquals = 42,
+                 BitAnd = 43, BitXOr = 44, BitOr = 45, And = 46, Or = 47,
+                 MultiplyAssign = 48, DivideAssign = 49, ModulusAssign = 50,
+                 PlusAssign = 51, MinusAssign = 52, LeftShiftArithmeticAssign = 53,
+                 RightShiftArithmeticAssign = 54, RightShiftLogicalAssign = 55,
+                 BitAndAssign = 56, BitXorAssign = 57, BitOrAssign = 58,
+                 PowerAssign = 59, ARROW = 60, NullLiteral = 61, BooleanLiteral = 62,
+                 DecimalLiteral = 63, HexIntegerLiteral = 64, OctalIntegerLiteral = 65,
+                 OctalIntegerLiteral2 = 66, BinaryIntegerLiteral = 67, BigHexIntegerLiteral = 68,
+                 BigOctalIntegerLiteral = 69, BigBinaryIntegerLiteral = 70,
+                 BigDecimalIntegerLiteral = 71, Break = 72, Do = 73, Instanceof = 74,
+                 Typeof = 75, Case = 76, Else = 77, New = 78, Var = 79,
+                 Catch = 80, Finally = 81, Return = 82, Void = 83, Continue = 84,
+                 For = 85, Switch = 86, While = 87, Debugger = 88, Function_ = 89,
+                 This = 90, With = 91, Default = 92, If = 93, Throw = 94,
+                 Delete = 95, In = 96, Try = 97, As = 98, From = 99, Class = 100,
+                 Enum = 101, Extends = 102, Super = 103, Const = 104, Export = 105,
+                 Import = 106, Async = 107, Await = 108, Yield = 109, Implements = 110,
+                 StrictLet = 111, NonStrictLet = 112, Private = 113, Public = 114,
+                 Interface = 115, Package = 116, Protected = 117, Static = 118,
+                 Identifier = 119, StringLiteral = 120, BackTick = 121,
+                 WhiteSpaces = 122, LineTerminator = 123, HtmlComment = 124,
+                 CDataComment = 125, UnexpectedCharacter = 126, TemplateStringStartExpression = 127,
                  TemplateStringAtom = 128
 	}
 
 	public
-	static let RULE_program = 0, RULE_sourceElement = 1, RULE_statement = 2, 
-            RULE_block = 3, RULE_statementList = 4, RULE_importStatement = 5, 
-            RULE_importFromBlock = 6, RULE_moduleItems = 7, RULE_importDefault = 8, 
-            RULE_importNamespace = 9, RULE_importFrom = 10, RULE_aliasName = 11, 
-            RULE_exportStatement = 12, RULE_exportFromBlock = 13, RULE_declaration = 14, 
-            RULE_variableStatement = 15, RULE_variableDeclarationList = 16, 
-            RULE_variableDeclaration = 17, RULE_emptyStatement_ = 18, RULE_expressionStatement = 19, 
-            RULE_ifStatement = 20, RULE_iterationStatement = 21, RULE_varModifier = 22, 
-            RULE_continueStatement = 23, RULE_breakStatement = 24, RULE_returnStatement = 25, 
-            RULE_yieldStatement = 26, RULE_withStatement = 27, RULE_switchStatement = 28, 
-            RULE_caseBlock = 29, RULE_caseClauses = 30, RULE_caseClause = 31, 
-            RULE_defaultClause = 32, RULE_labelledStatement = 33, RULE_throwStatement = 34, 
-            RULE_tryStatement = 35, RULE_catchProduction = 36, RULE_finallyProduction = 37, 
-            RULE_debuggerStatement = 38, RULE_functionDeclaration = 39, 
-            RULE_classDeclaration = 40, RULE_classTail = 41, RULE_classElement = 42, 
-            RULE_methodDefinition = 43, RULE_formalParameterList = 44, RULE_formalParameterArg = 45, 
-            RULE_lastFormalParameterArg = 46, RULE_functionBody = 47, RULE_sourceElements = 48, 
-            RULE_arrayLiteral = 49, RULE_elementList = 50, RULE_arrayElement = 51, 
-            RULE_propertyAssignment = 52, RULE_propertyName = 53, RULE_arguments = 54, 
-            RULE_argument = 55, RULE_expressionSequence = 56, RULE_singleExpression = 57, 
-            RULE_assignable = 58, RULE_objectLiteral = 59, RULE_anonymousFunction = 60, 
-            RULE_arrowFunctionParameters = 61, RULE_arrowFunctionBody = 62, 
-            RULE_assignmentOperator = 63, RULE_literal = 64, RULE_templateStringLiteral = 65, 
-            RULE_templateStringAtom = 66, RULE_numericLiteral = 67, RULE_bigintLiteral = 68, 
-            RULE_getter = 69, RULE_setter = 70, RULE_identifierName = 71, 
-            RULE_identifier = 72, RULE_reservedWord = 73, RULE_keyword = 74, 
+	static let RULE_program = 0, RULE_sourceElement = 1, RULE_statement = 2,
+            RULE_block = 3, RULE_statementList = 4, RULE_importStatement = 5,
+            RULE_importFromBlock = 6, RULE_moduleItems = 7, RULE_importDefault = 8,
+            RULE_importNamespace = 9, RULE_importFrom = 10, RULE_aliasName = 11,
+            RULE_exportStatement = 12, RULE_exportFromBlock = 13, RULE_declaration = 14,
+            RULE_variableStatement = 15, RULE_variableDeclarationList = 16,
+            RULE_variableDeclaration = 17, RULE_emptyStatement_ = 18, RULE_expressionStatement = 19,
+            RULE_ifStatement = 20, RULE_iterationStatement = 21, RULE_varModifier = 22,
+            RULE_continueStatement = 23, RULE_breakStatement = 24, RULE_returnStatement = 25,
+            RULE_yieldStatement = 26, RULE_withStatement = 27, RULE_switchStatement = 28,
+            RULE_caseBlock = 29, RULE_caseClauses = 30, RULE_caseClause = 31,
+            RULE_defaultClause = 32, RULE_labelledStatement = 33, RULE_throwStatement = 34,
+            RULE_tryStatement = 35, RULE_catchProduction = 36, RULE_finallyProduction = 37,
+            RULE_debuggerStatement = 38, RULE_functionDeclaration = 39,
+            RULE_classDeclaration = 40, RULE_classTail = 41, RULE_classElement = 42,
+            RULE_methodDefinition = 43, RULE_formalParameterList = 44, RULE_formalParameterArg = 45,
+            RULE_lastFormalParameterArg = 46, RULE_functionBody = 47, RULE_sourceElements = 48,
+            RULE_arrayLiteral = 49, RULE_elementList = 50, RULE_arrayElement = 51,
+            RULE_propertyAssignment = 52, RULE_propertyName = 53, RULE_arguments = 54,
+            RULE_argument = 55, RULE_expressionSequence = 56, RULE_singleExpression = 57,
+            RULE_assignable = 58, RULE_objectLiteral = 59, RULE_anonymousFunction = 60,
+            RULE_arrowFunctionParameters = 61, RULE_arrowFunctionBody = 62,
+            RULE_assignmentOperator = 63, RULE_literal = 64, RULE_templateStringLiteral = 65,
+            RULE_templateStringAtom = 66, RULE_numericLiteral = 67, RULE_bigintLiteral = 68,
+            RULE_getter = 69, RULE_setter = 70, RULE_identifierName = 71,
+            RULE_identifier = 72, RULE_reservedWord = 73, RULE_keyword = 74,
             RULE_let_ = 75, RULE_eos = 76
 
 	public
 	static let ruleNames: [String] = [
-		"program", "sourceElement", "statement", "block", "statementList", "importStatement", 
-		"importFromBlock", "moduleItems", "importDefault", "importNamespace", 
-		"importFrom", "aliasName", "exportStatement", "exportFromBlock", "declaration", 
-		"variableStatement", "variableDeclarationList", "variableDeclaration", 
-		"emptyStatement_", "expressionStatement", "ifStatement", "iterationStatement", 
-		"varModifier", "continueStatement", "breakStatement", "returnStatement", 
-		"yieldStatement", "withStatement", "switchStatement", "caseBlock", "caseClauses", 
-		"caseClause", "defaultClause", "labelledStatement", "throwStatement", 
-		"tryStatement", "catchProduction", "finallyProduction", "debuggerStatement", 
-		"functionDeclaration", "classDeclaration", "classTail", "classElement", 
-		"methodDefinition", "formalParameterList", "formalParameterArg", "lastFormalParameterArg", 
-		"functionBody", "sourceElements", "arrayLiteral", "elementList", "arrayElement", 
-		"propertyAssignment", "propertyName", "arguments", "argument", "expressionSequence", 
-		"singleExpression", "assignable", "objectLiteral", "anonymousFunction", 
-		"arrowFunctionParameters", "arrowFunctionBody", "assignmentOperator", 
-		"literal", "templateStringLiteral", "templateStringAtom", "numericLiteral", 
-		"bigintLiteral", "getter", "setter", "identifierName", "identifier", "reservedWord", 
+		"program", "sourceElement", "statement", "block", "statementList", "importStatement",
+		"importFromBlock", "moduleItems", "importDefault", "importNamespace",
+		"importFrom", "aliasName", "exportStatement", "exportFromBlock", "declaration",
+		"variableStatement", "variableDeclarationList", "variableDeclaration",
+		"emptyStatement_", "expressionStatement", "ifStatement", "iterationStatement",
+		"varModifier", "continueStatement", "breakStatement", "returnStatement",
+		"yieldStatement", "withStatement", "switchStatement", "caseBlock", "caseClauses",
+		"caseClause", "defaultClause", "labelledStatement", "throwStatement",
+		"tryStatement", "catchProduction", "finallyProduction", "debuggerStatement",
+		"functionDeclaration", "classDeclaration", "classTail", "classElement",
+		"methodDefinition", "formalParameterList", "formalParameterArg", "lastFormalParameterArg",
+		"functionBody", "sourceElements", "arrayLiteral", "elementList", "arrayElement",
+		"propertyAssignment", "propertyName", "arguments", "argument", "expressionSequence",
+		"singleExpression", "assignable", "objectLiteral", "anonymousFunction",
+		"arrowFunctionParameters", "arrowFunctionBody", "assignmentOperator",
+		"literal", "templateStringLiteral", "templateStringAtom", "numericLiteral",
+		"bigintLiteral", "getter", "setter", "identifierName", "identifier", "reservedWord",
 		"keyword", "let_", "eos"
 	]
 
 	private static let _LITERAL_NAMES: [String?] = [
-		nil, nil, nil, nil, nil, "'['", "']'", "'('", "')'", "'{'", nil, "'}'", 
-		"';'", "','", "'='", "'?'", "'?.'", "':'", "'...'", "'.'", "'++'", "'--'", 
-		"'+'", "'-'", "'~'", "'!'", "'*'", "'/'", "'%'", "'**'", "'??'", "'#'", 
-		"'>>'", "'<<'", "'>>>'", "'<'", "'>'", "'<='", "'>='", "'=='", "'!='", 
-		"'==='", "'!=='", "'&'", "'^'", "'|'", "'&&'", "'||'", "'*='", "'/='", 
-		"'%='", "'+='", "'-='", "'<<='", "'>>='", "'>>>='", "'&='", "'^='", "'|='", 
-		"'**='", "'=>'", "'null'", nil, nil, nil, nil, nil, nil, nil, nil, nil, 
-		nil, "'break'", "'do'", "'instanceof'", "'typeof'", "'case'", "'else'", 
-		"'new'", "'var'", "'catch'", "'finally'", "'return'", "'void'", "'continue'", 
-		"'for'", "'switch'", "'while'", "'debugger'", "'function'", "'this'", 
-		"'with'", "'default'", "'if'", "'throw'", "'delete'", "'in'", "'try'", 
-		"'as'", "'from'", "'class'", "'enum'", "'extends'", "'super'", "'const'", 
-		"'export'", "'import'", "'async'", "'await'", "'yield'", "'implements'", 
-		nil, nil, "'private'", "'public'", "'interface'", "'package'", "'protected'", 
+		nil, nil, nil, nil, nil, "'['", "']'", "'('", "')'", "'{'", nil, "'}'",
+		"';'", "','", "'='", "'?'", "'?.'", "':'", "'...'", "'.'", "'++'", "'--'",
+		"'+'", "'-'", "'~'", "'!'", "'*'", "'/'", "'%'", "'**'", "'??'", "'#'",
+		"'>>'", "'<<'", "'>>>'", "'<'", "'>'", "'<='", "'>='", "'=='", "'!='",
+		"'==='", "'!=='", "'&'", "'^'", "'|'", "'&&'", "'||'", "'*='", "'/='",
+		"'%='", "'+='", "'-='", "'<<='", "'>>='", "'>>>='", "'&='", "'^='", "'|='",
+		"'**='", "'=>'", "'null'", nil, nil, nil, nil, nil, nil, nil, nil, nil,
+		nil, "'break'", "'do'", "'instanceof'", "'typeof'", "'case'", "'else'",
+		"'new'", "'var'", "'catch'", "'finally'", "'return'", "'void'", "'continue'",
+		"'for'", "'switch'", "'while'", "'debugger'", "'function'", "'this'",
+		"'with'", "'default'", "'if'", "'throw'", "'delete'", "'in'", "'try'",
+		"'as'", "'from'", "'class'", "'enum'", "'extends'", "'super'", "'const'",
+		"'export'", "'import'", "'async'", "'await'", "'yield'", "'implements'",
+		nil, nil, "'private'", "'public'", "'interface'", "'package'", "'protected'",
 		"'static'", nil, nil, nil, nil, nil, nil, nil, nil, "'${'"
 	]
 	private static let _SYMBOLIC_NAMES: [String?] = [
-		nil, "HashBangLine", "MultiLineComment", "SingleLineComment", "RegularExpressionLiteral", 
-		"OpenBracket", "CloseBracket", "OpenParen", "CloseParen", "OpenBrace", 
-		"TemplateCloseBrace", "CloseBrace", "SemiColon", "Comma", "Assign", "QuestionMark", 
-		"QuestionMarkDot", "Colon", "Ellipsis", "Dot", "PlusPlus", "MinusMinus", 
-		"Plus", "Minus", "BitNot", "Not", "Multiply", "Divide", "Modulus", "Power", 
-		"NullCoalesce", "Hashtag", "RightShiftArithmetic", "LeftShiftArithmetic", 
-		"RightShiftLogical", "LessThan", "MoreThan", "LessThanEquals", "GreaterThanEquals", 
-		"Equals_", "NotEquals", "IdentityEquals", "IdentityNotEquals", "BitAnd", 
-		"BitXOr", "BitOr", "And", "Or", "MultiplyAssign", "DivideAssign", "ModulusAssign", 
-		"PlusAssign", "MinusAssign", "LeftShiftArithmeticAssign", "RightShiftArithmeticAssign", 
-		"RightShiftLogicalAssign", "BitAndAssign", "BitXorAssign", "BitOrAssign", 
-		"PowerAssign", "ARROW", "NullLiteral", "BooleanLiteral", "DecimalLiteral", 
-		"HexIntegerLiteral", "OctalIntegerLiteral", "OctalIntegerLiteral2", "BinaryIntegerLiteral", 
-		"BigHexIntegerLiteral", "BigOctalIntegerLiteral", "BigBinaryIntegerLiteral", 
-		"BigDecimalIntegerLiteral", "Break", "Do", "Instanceof", "Typeof", "Case", 
-		"Else", "New", "Var", "Catch", "Finally", "Return", "Void", "Continue", 
-		"For", "Switch", "While", "Debugger", "Function_", "This", "With", "Default", 
-		"If", "Throw", "Delete", "In", "Try", "As", "From", "Class", "Enum", "Extends", 
-		"Super", "Const", "Export", "Import", "Async", "Await", "Yield", "Implements", 
-		"StrictLet", "NonStrictLet", "Private", "Public", "Interface", "Package", 
-		"Protected", "Static", "Identifier", "StringLiteral", "BackTick", "WhiteSpaces", 
-		"LineTerminator", "HtmlComment", "CDataComment", "UnexpectedCharacter", 
+		nil, "HashBangLine", "MultiLineComment", "SingleLineComment", "RegularExpressionLiteral",
+		"OpenBracket", "CloseBracket", "OpenParen", "CloseParen", "OpenBrace",
+		"TemplateCloseBrace", "CloseBrace", "SemiColon", "Comma", "Assign", "QuestionMark",
+		"QuestionMarkDot", "Colon", "Ellipsis", "Dot", "PlusPlus", "MinusMinus",
+		"Plus", "Minus", "BitNot", "Not", "Multiply", "Divide", "Modulus", "Power",
+		"NullCoalesce", "Hashtag", "RightShiftArithmetic", "LeftShiftArithmetic",
+		"RightShiftLogical", "LessThan", "MoreThan", "LessThanEquals", "GreaterThanEquals",
+		"Equals_", "NotEquals", "IdentityEquals", "IdentityNotEquals", "BitAnd",
+		"BitXOr", "BitOr", "And", "Or", "MultiplyAssign", "DivideAssign", "ModulusAssign",
+		"PlusAssign", "MinusAssign", "LeftShiftArithmeticAssign", "RightShiftArithmeticAssign",
+		"RightShiftLogicalAssign", "BitAndAssign", "BitXorAssign", "BitOrAssign",
+		"PowerAssign", "ARROW", "NullLiteral", "BooleanLiteral", "DecimalLiteral",
+		"HexIntegerLiteral", "OctalIntegerLiteral", "OctalIntegerLiteral2", "BinaryIntegerLiteral",
+		"BigHexIntegerLiteral", "BigOctalIntegerLiteral", "BigBinaryIntegerLiteral",
+		"BigDecimalIntegerLiteral", "Break", "Do", "Instanceof", "Typeof", "Case",
+		"Else", "New", "Var", "Catch", "Finally", "Return", "Void", "Continue",
+		"For", "Switch", "While", "Debugger", "Function_", "This", "With", "Default",
+		"If", "Throw", "Delete", "In", "Try", "As", "From", "Class", "Enum", "Extends",
+		"Super", "Const", "Export", "Import", "Async", "Await", "Yield", "Implements",
+		"StrictLet", "NonStrictLet", "Private", "Public", "Interface", "Package",
+		"Protected", "Static", "Identifier", "StringLiteral", "BackTick", "WhiteSpaces",
+		"LineTerminator", "HtmlComment", "CDataComment", "UnexpectedCharacter",
 		"TemplateStringStartExpression", "TemplateStringAtom"
 	]
 	public
@@ -725,7 +724,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		do {
 			var _alt:Int
 		 	try enterOuterAlt(_localctx, 1)
-		 	setState(193); 
+		 	setState(193);
 		 	try _errHandler.sync(self)
 		 	_alt = 1;
 		 	repeat {
@@ -739,7 +738,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 		default:
 		 			throw ANTLRException.recognition(e: NoViableAltException(self))
 		 		}
-		 		setState(195); 
+		 		setState(195);
 		 		try _errHandler.sync(self)
 		 		_alt = try getInterpreter().adaptivePredict(_input,4,_ctx)
 		 	} while (_alt != 2 && _alt !=  ATN.INVALID_ALT_NUMBER)
@@ -1119,7 +1118,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 			setState(216)
 		 			try match(JavaScriptParser.Tokens.Comma.rawValue)
 
-		 	 
+
 		 		}
 		 		setState(222)
 		 		try _errHandler.sync(self)
@@ -2044,7 +2043,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 			setState(287)
 		 			try variableDeclaration()
 
-		 	 
+
 		 		}
 		 		setState(292)
 		 		try _errHandler.sync(self)
@@ -3592,7 +3591,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 	    }
 		do {
 		 	try enterOuterAlt(_localctx, 1)
-		 	setState(429) 
+		 	setState(429)
 		 	try _errHandler.sync(self)
 		 	_la = try _input.LA(1)
 		 	repeat {
@@ -3600,7 +3599,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 		try caseClause()
 
 
-		 		setState(431); 
+		 		setState(431);
 		 		try _errHandler.sync(self)
 		 		_la = try _input.LA(1)
 		 	} while (_la == JavaScriptParser.Tokens.Case.rawValue)
@@ -4514,7 +4513,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 			setState(502)
 		 			try classElement()
 
-		 	 
+
 		 		}
 		 		setState(507)
 		 		try _errHandler.sync(self)
@@ -4668,7 +4667,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 					break
 		 				default: break
 		 				}
-		 		 
+
 		 			}
 		 			setState(518)
 		 			try _errHandler.sync(self)
@@ -5019,7 +5018,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 				setState(580)
 		 				try formalParameterArg()
 
-		 		 
+
 		 			}
 		 			setState(585)
 		 			try _errHandler.sync(self)
@@ -5324,7 +5323,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		do {
 			var _alt:Int
 		 	try enterOuterAlt(_localctx, 1)
-		 	setState(608); 
+		 	setState(608);
 		 	try _errHandler.sync(self)
 		 	_alt = 1;
 		 	repeat {
@@ -5338,7 +5337,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 		default:
 		 			throw ANTLRException.recognition(e: NoViableAltException(self))
 		 		}
-		 		setState(610); 
+		 		setState(610);
 		 		try _errHandler.sync(self)
 		 		_alt = try getInterpreter().adaptivePredict(_input,68,_ctx)
 		 	} while (_alt != 2 && _alt !=  ATN.INVALID_ALT_NUMBER)
@@ -5489,7 +5488,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 			setState(616)
 		 			try match(JavaScriptParser.Tokens.Comma.rawValue)
 
-		 	 
+
 		 		}
 		 		setState(621)
 		 		try _errHandler.sync(self)
@@ -5509,7 +5508,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 	_alt = try getInterpreter().adaptivePredict(_input,72,_ctx)
 		 	while (_alt != 2 && _alt != ATN.INVALID_ALT_NUMBER) {
 		 		if ( _alt==1 ) {
-		 			setState(626) 
+		 			setState(626)
 		 			try _errHandler.sync(self)
 		 			_la = try _input.LA(1)
 		 			repeat {
@@ -5517,14 +5516,14 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 				try match(JavaScriptParser.Tokens.Comma.rawValue)
 
 
-		 				setState(628); 
+		 				setState(628);
 		 				try _errHandler.sync(self)
 		 				_la = try _input.LA(1)
 		 			} while (_la == JavaScriptParser.Tokens.Comma.rawValue)
 		 			setState(630)
 		 			try arrayElement()
 
-		 	 
+
 		 		}
 		 		setState(635)
 		 		try _errHandler.sync(self)
@@ -6308,7 +6307,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 				setState(700)
 		 				try argument()
 
-		 		 
+
 		 			}
 		 			setState(705)
 		 			try _errHandler.sync(self)
@@ -6496,7 +6495,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 			setState(722)
 		 			try singleExpression(0)
 
-		 	 
+
 		 		}
 		 		setState(727)
 		 		try _errHandler.sync(self)
@@ -9174,7 +9173,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 						break
 					default: break
 					}
-			 
+
 				}
 				setState(871)
 				try _errHandler.sync(self)
@@ -9364,7 +9363,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		 				setState(880)
 		 				try propertyAssignment()
 
-		 		 
+
 		 			}
 		 			setState(885)
 		 			try _errHandler.sync(self)
@@ -12027,6 +12026,7 @@ open class JavaScriptParser: JavaScriptParserBase {
 		922,926,937,943,953,969,976,1024,1032
 	]
 
+	nonisolated(unsafe)
 	public
 	static let _ATN = try! ATNDeserializer().deserialize(_serializedATN)
 }

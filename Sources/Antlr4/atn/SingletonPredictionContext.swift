@@ -4,8 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
-
 public class SingletonPredictionContext: PredictionContext {
     public final let parent: PredictionContext?
     public final let returnState: Int
@@ -31,7 +29,7 @@ public class SingletonPredictionContext: PredictionContext {
 
     override
     public func size() -> Int {
-        return 1
+        1
     }
 
     override
@@ -46,7 +44,6 @@ public class SingletonPredictionContext: PredictionContext {
         return returnState
     }
 
-
     override
     public var description: String {
         let up = parent?.description ?? ""
@@ -54,8 +51,10 @@ public class SingletonPredictionContext: PredictionContext {
             if returnState == PredictionContext.EMPTY_RETURN_STATE {
                 return "$"
             }
+
             return String(returnState)
         }
+
         return String(returnState) + " " + up
     }
 }

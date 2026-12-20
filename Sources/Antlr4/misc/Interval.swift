@@ -1,15 +1,14 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
+///
 
-
-/// 
+///
 /// An immutable inclusive interval a..b
-/// 
+///
 
-public struct Interval: Hashable {
+public struct Interval: Hashable, Sendable {
    public static let INVALID: Interval = Interval(-1, -2)
 
     public var a: Int
@@ -20,28 +19,27 @@ public struct Interval: Hashable {
         self.b = b
     }
 
-    /// 
+    ///
     /// Interval objects are used readonly so share all with the
     /// same single value a==b up to some max size.  Use an array as a perfect hash.
     /// Return shared object for 0..INTERVAL_POOL_MAX_VALUE or a new
     /// Interval object with a..a in it.  On Java.g4, 218623 IntervalSets
     /// have a..a (set with 1 element).
-    /// 
+    ///
     public static func of(_ a: Int, _ b: Int) -> Interval {
-        return Interval(a, b)
+        Interval(a, b)
     }
 
-    /// 
+    ///
     /// return number of elements between a and b inclusively. x..x is length 1.
     /// if b &lt; a, then length is 0.  9..10 has length 2.
-    /// 
+    ///
     public func length() -> Int {
         if b < a {
             return 0
         }
         return b - a + 1
     }
-
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(a)
@@ -50,87 +48,85 @@ public struct Interval: Hashable {
 
     ///
     /// Does this start completely before other? Disjoint
-    /// 
+    ///
     public func startsBeforeDisjoint(_ other: Interval) -> Bool {
-        return self.a < other.a && self.b < other.a
+        self.a < other.a && self.b < other.a
     }
 
-    /// 
+    ///
     /// Does this start at or before other? Nondisjoint
-    /// 
+    ///
     public func startsBeforeNonDisjoint(_ other: Interval) -> Bool {
-        return self.a <= other.a && self.b >= other.a
+        self.a <= other.a && self.b >= other.a
     }
 
-    /// 
+    ///
     /// Does this.a start after other.b? May or may not be disjoint
-    /// 
+    ///
     public func startsAfter(_ other: Interval) -> Bool {
-        return self.a > other.a
+        self.a > other.a
     }
 
-    /// 
+    ///
     /// Does this start completely after other? Disjoint
-    /// 
+    ///
     public func startsAfterDisjoint(_ other: Interval) -> Bool {
-        return self.a > other.b
+        self.a > other.b
     }
 
-    /// 
+    ///
     /// Does this start after other? NonDisjoint
-    /// 
+    ///
     public func startsAfterNonDisjoint(_ other: Interval) -> Bool {
-        return self.a > other.a && self.a <= other.b // this.b>=other.b implied
+        self.a > other.a && self.a <= other.b // this.b>=other.b implied
     }
 
-    /// 
+    ///
     /// Are both ranges disjoint? I.e., no overlap?
-    /// 
+    ///
     public func disjoint(_ other: Interval) -> Bool {
-        return startsBeforeDisjoint(other) || startsAfterDisjoint(other)
+        startsBeforeDisjoint(other) || startsAfterDisjoint(other)
     }
 
-    /// 
+    ///
     /// Are two intervals adjacent such as 0..41 and 42..42?
-    /// 
+    ///
     public func adjacent(_ other: Interval) -> Bool {
-        return self.a == other.b + 1 || self.b == other.a - 1
+        self.a == other.b + 1 || self.b == other.a - 1
     }
 
     public func properlyContains(_ other: Interval) -> Bool {
-        return other.a >= self.a && other.b <= self.b
+        other.a >= self.a && other.b <= self.b
     }
 
-    /// 
+    ///
     /// Return the interval computed from combining this and other
-    /// 
+    ///
     public func union(_ other: Interval) -> Interval {
-        return Interval.of(min(a, other.a), max(b, other.b))
+        Interval.of(min(a, other.a), max(b, other.b))
     }
 
-    /// 
+    ///
     /// Return the interval in common between this and o
-    /// 
+    ///
     public func intersection(_ other: Interval) -> Interval {
-        return Interval.of(max(a, other.a), min(b, other.b))
+        Interval.of(max(a, other.a), min(b, other.b))
     }
 
-    /// 
+    ///
     /// Return the interval with elements from this not in other;
     /// other must not be totally enclosed (properly contained)
     /// within this, which would result in two disjoint intervals
     /// instead of the single one returned by this method.
-    /// 
+    ///
     public func differenceNotProperlyContained(_ other: Interval) -> Interval? {
         var diff: Interval? = nil
         // other.a to left of this.a (or same)
         if other.startsBeforeNonDisjoint(self) {
             diff = Interval.of(max(self.a, other.b + 1),
                     self.b)
-        }
-
-                // other.a to right of this.a
-        else {
+        } else {
+            // other.a to right of this.a
             if other.startsAfterNonDisjoint(self) {
                 diff = Interval.of(self.a, other.a - 1)
             }
@@ -138,12 +134,11 @@ public struct Interval: Hashable {
         return diff
     }
 
-
-   public var description: String {
-        return "\(a)..\(b)"
+    public var description: String {
+        "\(a)..\(b)"
     }
-}
 
-public func ==(lhs: Interval, rhs: Interval) -> Bool {
-    return lhs.a == rhs.a && lhs.b == rhs.b
+    public static func ==(lhs: Interval, rhs: Interval) -> Bool {
+        lhs.a == rhs.a && lhs.b == rhs.b
+    }
 }

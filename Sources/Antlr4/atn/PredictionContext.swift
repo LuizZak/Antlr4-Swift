@@ -17,12 +17,10 @@ public class PredictionContext: Hashable, CustomStringConvertible {
 
     private static let INITIAL_HASH = UInt32(1)
 
-    public static var globalNodeCount = 0
+    public static let globalNodeCount = AtomicInt()
 
     public final let id: Int = {
-        let oldGlobalNodeCount = globalNodeCount
-        globalNodeCount += 1
-        return oldGlobalNodeCount
+        globalNodeCount.increment().oldValue
     }()
 
     ///

@@ -27,6 +27,7 @@
 /// satisfy the superclass interface.
 ///
 open class ParserRuleContext: RuleContext {
+    nonisolated(unsafe)
     public static let EMPTY = ParserRuleContext()
 
     public var visited = false
@@ -144,7 +145,6 @@ open class ParserRuleContext: RuleContext {
         addAnyChild(errorNode)
     }
 
-
     /// Used by enterOuterAlt to toss out a RuleContext previously added as
     /// we entered a rule. If we have # label, we will need to remove
     /// generic ruleContext object.
@@ -152,7 +152,6 @@ open class ParserRuleContext: RuleContext {
     open func removeLastChild() {
         children?.removeLast()
     }
-
 
     override
     open func getChild(_ i: Int) -> Tree? {
@@ -215,7 +214,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     open func getRuleContext<T: ParserRuleContext>(_ ctxType: T.Type, _ i: Int) -> T? {
-        return getChild(ctxType, i: i)
+        getChild(ctxType, i: i)
     }
 
     open func getRuleContexts<T: ParserRuleContext>(_ ctxType: T.Type) -> [T] {
@@ -227,12 +226,12 @@ open class ParserRuleContext: RuleContext {
 
     override
     open func getChildCount() -> Int {
-        return children?.count ?? 0
+        children?.count ?? 0
     }
 
     override
     open subscript(index: Int) -> ParseTree {
-        return children![index]
+        children![index]
     }
 
     override
@@ -249,7 +248,7 @@ open class ParserRuleContext: RuleContext {
     /// (for example, zero length or error productions) this token may exceed stop.
     ///
     open func getStart() -> Token? {
-        return start
+        start
     }
     ///
     /// Get the final token in this context.
@@ -257,7 +256,7 @@ open class ParserRuleContext: RuleContext {
     /// (for example, zero length or error productions) this token may precede start.
     ///
     open func getStop() -> Token? {
-        return stop
+        stop
     }
 
     /// Used for rule context info debugging during parse-time, not so much for ATN debugging

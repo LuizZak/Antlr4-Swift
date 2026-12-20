@@ -1,4 +1,4 @@
-// swift-tools-version:5.4
+// swift-tools-version:6.0
 // Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 // Use of this file is governed by the BSD 3-clause license that
 // can be found in the LICENSE.txt file in the project root.
@@ -11,7 +11,7 @@ let package = Package(
         .library(
             name: "Antlr4",
             targets: ["Antlr4"]
-        )
+        ),
     ],
     targets: [
         .target(
@@ -20,31 +20,28 @@ let package = Package(
         .testTarget(
             name: "Antlr4Tests",
             dependencies: ["Antlr4"],
-            exclude: [
-                "gen/LexerA.interp",
-                "gen/LexerA.tokens",
-                "gen/LexerB.interp",
-                "gen/LexerB.tokens",
-                "Threading.g4",
-                "gen/VisitorBasicLexer.tokens",
-                "gen/VisitorBasic.interp",
-                "VisitorBasic.g4",
-                "gen/ThreadingLexer.tokens",
-                "LexerB.g4",
-                "gen/VisitorCalcLexer.tokens",
-                "gen/VisitorCalcLexer.interp",
-                "LexerA.g4",
-                "gen/VisitorBasicLexer.interp",
-                "gen/VisitorCalc.interp",
-                "gen/Threading.interp",
-                "gen/Threading.tokens",
-                "VisitorCalc.g4",
-                "gen/VisitorCalc.tokens",
-                "gen/VisitorBasic.tokens",
-                "gen/ThreadingLexer.interp",
-                "JavaScript/TestResults",
-            ],
             resources: [
+                .copy("gen/LexerA.interp"),
+                .copy("gen/LexerA.tokens"),
+                .copy("gen/LexerB.interp"),
+                .copy("gen/LexerB.tokens"),
+                .copy("Threading.g4"),
+                .copy("gen/VisitorBasicLexer.tokens"),
+                .copy("gen/VisitorBasic.interp"),
+                .copy("VisitorBasic.g4"),
+                .copy("gen/ThreadingLexer.tokens"),
+                .copy("LexerB.g4"),
+                .copy("gen/VisitorCalcLexer.tokens"),
+                .copy("gen/VisitorCalcLexer.interp"),
+                .copy("LexerA.g4"),
+                .copy("gen/VisitorBasicLexer.interp"),
+                .copy("gen/VisitorCalc.interp"),
+                .copy("gen/Threading.interp"),
+                .copy("gen/Threading.tokens"),
+                .copy("VisitorCalc.g4"),
+                .copy("gen/VisitorCalc.tokens"),
+                .copy("gen/VisitorBasic.tokens"),
+                .copy("gen/ThreadingLexer.interp"),
                 .copy("JavaScript/Fixtures/bezier.js"),
                 .copy("JavaScript/Fixtures/utils.js"),
                 .copy("JavaScript/Fixtures/EnhancedRegularExpression.js"),
@@ -82,5 +79,5 @@ let package = Package(
             ]
         ),
     ],
-    swiftLanguageVersions: [.v5]
+    swiftLanguageModes: [.v6]
 )

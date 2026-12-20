@@ -5,6 +5,7 @@
 
 
 public class ParseTreeWalker {
+    nonisolated(unsafe)
     public static let DEFAULT = ParseTreeWalker()
 
     public init() {
@@ -21,19 +22,16 @@ public class ParseTreeWalker {
     public func walk(_ listener: ParseTreeListener, _ t: ParseTree) throws {
         if let errNode = t as? ErrorNode {
             listener.visitErrorNode(errNode)
-        }
-        else if let termNode = t as? TerminalNode {
+        } else if let termNode = t as? TerminalNode {
             listener.visitTerminal(termNode)
-        }
-        else if let r = t as? RuleNode {
+        } else if let r = t as? RuleNode {
             try enterRule(listener, r)
             let n = r.getChildCount()
             for i in 0..<n {
                 try walk(listener, r[i])
             }
             try exitRule(listener, r)
-        }
-        else {
+        } else {
             preconditionFailure()
         }
     }

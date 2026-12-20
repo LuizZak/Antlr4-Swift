@@ -4,12 +4,12 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 public class EmptyPredictionContext: SingletonPredictionContext {
     ///
     /// Represents `$` in local context prediction, which means wildcard.
     /// `+x = *`.
     ///
+    nonisolated(unsafe)
     public static let Instance = EmptyPredictionContext()
 
     public init() {
@@ -18,36 +18,34 @@ public class EmptyPredictionContext: SingletonPredictionContext {
 
     override
     public func isEmpty() -> Bool {
-        return true
+        true
     }
 
     override
     public func size() -> Int {
-        return 1
+        1
     }
 
     override
     public func getParent(_ index: Int) -> PredictionContext? {
-        return nil
+        nil
     }
 
     override
     public func getReturnState(_ index: Int) -> Int {
-        return returnState
+        returnState
     }
-
 
     override
     public var description: String {
-        return "$"
-    }
-}
-
-
-public func ==(lhs: EmptyPredictionContext, rhs: EmptyPredictionContext) -> Bool {
-    if lhs === rhs {
-        return true
+        "$"
     }
 
-    return false
+    public static func == (lhs: EmptyPredictionContext, rhs: EmptyPredictionContext) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+
+        return false
+    }
 }

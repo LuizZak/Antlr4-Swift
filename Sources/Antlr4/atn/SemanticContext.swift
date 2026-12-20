@@ -4,8 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
-
 ///
 /// A tree structure used to record the semantic context in which
 /// an ATN configuration is valid.  It's either a single predicate,
@@ -68,14 +66,14 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         /// The default _org.antlr.v4.runtime.atn.SemanticContext_, which is semantically equivalent to
         /// a predicate of the form `{true?}.
         ///
+        nonisolated(unsafe)
         public static let Instance: Empty = Empty()
 
         public override func hash(into hasher: inout Hasher) {
         }
 
-        override
-        public var description: String {
-            return "{true}?"
+        override public var description: String {
+            "{true}?"
         }
     }
 
@@ -85,8 +83,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         public let isCtxDependent: Bool
         // e.g., $i ref in pred
 
-        override
-        public init() {
+        override public init() {
             self.ruleIndex = -1
             self.predIndex = -1
             self.isCtxDependent = false
@@ -98,8 +95,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             self.isCtxDependent = isCtxDependent
         }
 
-        override
-        public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
             let localctx = isCtxDependent ? parserCallStack : nil
             return try parser.sempred(localctx, ruleIndex, predIndex)
         }
@@ -110,18 +106,24 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             hasher.combine(isCtxDependent)
         }
 
-        override
-        public var description: String {
-            return "{\(ruleIndex):\(predIndex)}?"
+        override public var description: String {
+            "{\(ruleIndex):\(predIndex)}?"
         }
 
+        public static func == (lhs: SemanticContext.Predicate, rhs: SemanticContext.Predicate) -> Bool {
+            if lhs === rhs {
+                return true
+            }
+            return lhs.ruleIndex == rhs.ruleIndex
+                && lhs.predIndex == rhs.predIndex
+                && lhs.isCtxDependent == rhs.isCtxDependent
+        }
     }
-
 
     public class PrecedencePredicate: SemanticContext {
         public let precedence: Int
-        override
-        init() {
+
+        override init() {
             self.precedence = 0
         }
 
@@ -129,13 +131,11 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             self.precedence = precedence
         }
 
-        override
-        public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
-            return parser.precpred(parserCallStack, precedence)
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+            parser.precpred(parserCallStack, precedence)
         }
 
-        override
-        public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
+        override public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
             if parser.precpred(parserCallStack, precedence) {
                 return SemanticContext.Empty.Instance
             } else {
@@ -143,15 +143,19 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             }
         }
 
-
         public override func hash(into hasher: inout Hasher) {
             hasher.combine(precedence)
         }
 
-        override
-        public var description: String {
-            return "{" + String(precedence) + ">=prec}?"
+        override public var description: String {
+            "{" + String(precedence) + ">=prec}?"
+        }
 
+        public static func == (lhs: SemanticContext.PrecedencePredicate, rhs: SemanticContext.PrecedencePredicate) -> Bool {
+            if lhs === rhs {
+                return true
+            }
+            return lhs.precedence == rhs.precedence
         }
     }
 
@@ -171,7 +175,6 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         ///
         /// -  4.3
         ///
-
         public func getOperands() -> Array<SemanticContext> {
             fatalError(#function + " must be overridden")
         }
@@ -181,7 +184,6 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     /// A semantic context which is true whenever none of the contained contexts
     /// is false.
     ///
-
     public class AND: Operator {
         public let opnds: [SemanticContext]
 
@@ -211,11 +213,9 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             opnds = Array(operands)
         }
 
-        override
-        public func getOperands() -> [SemanticContext] {
-            return opnds
+        override public func getOperands() -> [SemanticContext] {
+            opnds
         }
-
 
         public override func hash(into hasher: inout Hasher) {
             hasher.combine(opnds)
@@ -228,8 +228,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         /// The evaluation of predicates by this context is short-circuiting, but
         /// unordered.
         ///
-        override
-        public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
             for opnd in opnds {
                 if try !opnd.eval(parser, parserCallStack) {
                     return false
@@ -238,8 +237,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             return true
         }
 
-        override
-        public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
+        override public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
             var differs = false
             var operands = [SemanticContext]()
             for context in opnds {
@@ -265,10 +263,15 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             return operands.reduce(SemanticContext.Empty.Instance, SemanticContext.and)
         }
 
-        override
-        public var description: String {
-            return opnds.map({ $0.description }).joined(separator: "&&")
+        override public var description: String {
+            opnds.map({ $0.description }).joined(separator: "&&")
+        }
 
+        public static func == (lhs: SemanticContext.AND, rhs: SemanticContext.AND) -> Bool {
+            if lhs === rhs {
+                return true
+            }
+            return lhs.opnds == rhs.opnds
         }
     }
 
@@ -276,7 +279,6 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     /// A semantic context which is true whenever at least one of the contained
     /// contexts is true.
     ///
-
     public class OR: Operator {
         public final var opnds: [SemanticContext]
 
@@ -306,9 +308,8 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             self.opnds = Array(operands)
         }
 
-        override
-        public func getOperands() -> [SemanticContext] {
-            return opnds
+        override public func getOperands() -> [SemanticContext] {
+            opnds
         }
 
         public override func hash(into hasher: inout Hasher) {
@@ -322,18 +323,17 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         /// The evaluation of predicates by this context is short-circuiting, but
         /// unordered.
         ///
-        override
-        public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
             for opnd in opnds {
                 if try opnd.eval(parser, parserCallStack) {
                     return true
                 }
             }
+
             return false
         }
 
-        override
-        public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
+        override public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
             var differs = false
             var operands = [SemanticContext]()
             for context in opnds {
@@ -356,10 +356,15 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             return operands.reduce(nil, SemanticContext.or)
         }
 
-        override
-        public var description: String {
-            return opnds.map({ $0.description }).joined(separator: "||")
+        override public var description: String {
+            opnds.map({ $0.description }).joined(separator: "||")
+        }
 
+        public static func == (lhs: SemanticContext.OR, rhs: SemanticContext.OR) -> Bool {
+            if lhs === rhs {
+                return true
+            }
+            return lhs.opnds == rhs.opnds
         }
     }
 
@@ -409,60 +414,29 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         })
         return result
     }
-}
 
-public func ==(lhs: SemanticContext, rhs: SemanticContext) -> Bool {
-    if lhs === rhs {
-        return true
+
+    public static func ==(lhs: SemanticContext, rhs: SemanticContext) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+
+        if (lhs is SemanticContext.Predicate) && (rhs is SemanticContext.Predicate) {
+            return (lhs as! SemanticContext.Predicate) == (rhs as! SemanticContext.Predicate)
+        }
+
+        if (lhs is SemanticContext.PrecedencePredicate) && (rhs is SemanticContext.PrecedencePredicate) {
+            return (lhs as! SemanticContext.PrecedencePredicate) == (rhs as! SemanticContext.PrecedencePredicate)
+        }
+
+        if (lhs is SemanticContext.AND) && (rhs is SemanticContext.AND) {
+            return (lhs as! SemanticContext.AND) == (rhs as! SemanticContext.AND)
+        }
+
+        if (lhs is SemanticContext.OR) && (rhs is SemanticContext.OR) {
+            return (lhs as! SemanticContext.OR) == (rhs as! SemanticContext.OR)
+        }
+
+        return false
     }
-
-    if (lhs is SemanticContext.Predicate) && (rhs is SemanticContext.Predicate) {
-        return (lhs as! SemanticContext.Predicate) == (rhs as! SemanticContext.Predicate)
-    }
-
-    if (lhs is SemanticContext.PrecedencePredicate) && (rhs is SemanticContext.PrecedencePredicate) {
-        return (lhs as! SemanticContext.PrecedencePredicate) == (rhs as! SemanticContext.PrecedencePredicate)
-    }
-
-    if (lhs is SemanticContext.AND) && (rhs is SemanticContext.AND) {
-        return (lhs as! SemanticContext.AND) == (rhs as! SemanticContext.AND)
-    }
-
-    if (lhs is SemanticContext.OR) && (rhs is SemanticContext.OR) {
-        return (lhs as! SemanticContext.OR) == (rhs as! SemanticContext.OR)
-    }
-
-
-    return false
-}
-
-public func ==(lhs: SemanticContext.Predicate, rhs: SemanticContext.Predicate) -> Bool {
-    if lhs === rhs {
-        return true
-    }
-    return lhs.ruleIndex == rhs.ruleIndex &&
-            lhs.predIndex == rhs.predIndex &&
-            lhs.isCtxDependent == rhs.isCtxDependent
-}
-
-public func ==(lhs: SemanticContext.PrecedencePredicate, rhs: SemanticContext.PrecedencePredicate) -> Bool {
-    if lhs === rhs {
-        return true
-    }
-    return lhs.precedence == rhs.precedence
-}
-
-
-public func ==(lhs: SemanticContext.AND, rhs: SemanticContext.AND) -> Bool {
-    if lhs === rhs {
-        return true
-    }
-    return lhs.opnds == rhs.opnds
-}
-
-public func ==(lhs: SemanticContext.OR, rhs: SemanticContext.OR) -> Bool {
-    if lhs === rhs {
-        return true
-    }
-    return lhs.opnds == rhs.opnds
 }
