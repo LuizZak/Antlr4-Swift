@@ -10,7 +10,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     ///
     /// Represents `$` in an array in full context mode, when `$`
     /// doesn't mean wildcard: `$ + x = [$,x]`. Here,
-    /// `$` = _#EMPTY_RETURN_STATE_.
+    /// `$` = `EMPTY_RETURN_STATE`.
     ///
     public static let EMPTY_RETURN_STATE = Int(Int32.max)
 
@@ -23,22 +23,22 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     }()
 
     ///
-    /// Stores the computed hash code of this _org.antlr.v4.runtime.atn.PredictionContext_. The hash
+    /// Stores the computed hash code of this `atn.PredictionContext`. The hash
     /// code is computed in parts to match the following reference algorithm.
     ///
     ///
     /// private int referenceHashCode() {
-    /// int hash = _org.antlr.v4.runtime.misc.MurmurHash#initialize MurmurHash.initialize_(_#INITIAL_HASH_);
+    /// int hash = _org.antlr.v4.runtime.misc.MurmurHash#initialize MurmurHash.initialize_(`INITIAL_HASH`);
     ///
-    /// for (int i = 0; i &lt; _#size()_; i++) {
+    /// for (int i = 0; i &lt; `size()`; i++) {
     /// hash = _org.antlr.v4.runtime.misc.MurmurHash#update MurmurHash.update_(hash, _#getParent getParent_(i));
     /// }
     ///
-    /// for (int i = 0; i &lt; _#size()_; i++) {
+    /// for (int i = 0; i &lt; `size()`; i++) {
     /// hash = _org.antlr.v4.runtime.misc.MurmurHash#update MurmurHash.update_(hash, _#getReturnState getReturnState_(i));
     /// }
     ///
-    /// hash = _org.antlr.v4.runtime.misc.MurmurHash#finish MurmurHash.finish_(hash, 2 * _#size()_);
+    /// hash = _org.antlr.v4.runtime.misc.MurmurHash#finish MurmurHash.finish_(hash, 2 * `size()`);
     /// return hash;
     /// }
     ///
@@ -54,8 +54,8 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// Convert a _org.antlr.v4.runtime.RuleContext_ tree to a _org.antlr.v4.runtime.atn.PredictionContext_ graph.
-    /// Return _#EMPTY_ if `outerContext` is empty or null.
+    /// Convert a `RuleContext` tree to a `atn.PredictionContext` graph.
+    /// Return `EMPTY` if `outerContext` is empty or null.
     ///
     public static func fromRuleContext(_ atn: ATN, _ outerContext: RuleContext?) -> PredictionContext {
         let _outerContext = outerContext ?? ParserRuleContext.EMPTY
@@ -87,7 +87,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// This means only the _#EMPTY_ context is in set.
+    /// This means only the `EMPTY` context is in set.
     ///
     public func isEmpty() -> Bool {
         self === EmptyPredictionContext.Instance
@@ -173,7 +173,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// Merge two _org.antlr.v4.runtime.atn.SingletonPredictionContext_ instances.
+    /// Merge two `atn.SingletonPredictionContext` instances.
     ///
     /// Stack tops equal, parents merge is same; return left graph.
     ///
@@ -193,8 +193,8 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     /// parent.
     ///
     ///
-    /// - parameter a: the first _org.antlr.v4.runtime.atn.SingletonPredictionContext_
-    /// - parameter b: the second _org.antlr.v4.runtime.atn.SingletonPredictionContext_
+    /// - parameter a: the first `atn.SingletonPredictionContext`
+    /// - parameter b: the second `atn.SingletonPredictionContext`
     /// - parameter rootIsWildcard: `true` if this is a local-context merge,
     /// otherwise false to indicate a full-context merge
     /// - parameter mergeCache:
@@ -282,18 +282,18 @@ public class PredictionContext: Hashable, CustomStringConvertible {
 
     ///
     /// Handle case where at least one of `a` or `b` is
-    /// _#EMPTY_. In the following diagrams, the symbol `$` is used
-    /// to represent _#EMPTY_.
+    /// `EMPTY`. In the following diagrams, the symbol `$` is used
+    /// to represent `EMPTY`.
     ///
     /// Local-Context Merges
     ///
     /// These local-context merge operations are used when `rootIsWildcard`
     /// is true.
     ///
-    /// _#EMPTY_ is superset of any graph; return _#EMPTY_.
+    /// `EMPTY` is superset of any graph; return `EMPTY`.
     ///
     ///
-    /// _#EMPTY_ and anything is `#EMPTY`, so merged parent is
+    /// `EMPTY` and anything is `#EMPTY`, so merged parent is
     /// `#EMPTY`; return left graph.
     ///
     ///
@@ -307,14 +307,14 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     ///
     ///
     ///
-    /// Must keep all contexts; _#EMPTY_ in array is a special value (and
+    /// Must keep all contexts; `EMPTY` in array is a special value (and
     /// null parent).
     ///
     ///
     ///
     ///
-    /// - parameter a: the first _org.antlr.v4.runtime.atn.SingletonPredictionContext_
-    /// - parameter b: the second _org.antlr.v4.runtime.atn.SingletonPredictionContext_
+    /// - parameter a: the first `atn.SingletonPredictionContext`
+    /// - parameter b: the second `atn.SingletonPredictionContext`
     /// - parameter rootIsWildcard: `true` if this is a local-context merge,
     /// otherwise false to indicate a full-context merge
     ///
@@ -353,7 +353,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// Merge two _org.antlr.v4.runtime.atn.ArrayPredictionContext_ instances.
+    /// Merge two `atn.ArrayPredictionContext` instances.
     ///
     /// Different tops, different parents.
     ///
@@ -368,7 +368,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     ///
     ///
     /// Equal tops, merge parents and reduce top to
-    /// _org.antlr.v4.runtime.atn.SingletonPredictionContext_.
+    /// `atn.SingletonPredictionContext`.
     ///
     ///
     public static func mergeArrays(

@@ -24,16 +24,16 @@ public class LexerAction: Hashable {
 
     ///
     /// Gets whether the lexer action is position-dependent. Position-dependent
-    /// actions may have different semantics depending on the _org.antlr.v4.runtime.CharStream_
+    /// actions may have different semantics depending on the `CharStream`
     /// index at the time the action is executed.
     ///
     /// Many lexer commands, including `type`, `skip`, and
     /// `more`, do not check the input index during their execution.
     /// Actions like this are position-independent, and may be stored more
-    /// efficiently as part of the _org.antlr.v4.runtime.atn.LexerATNConfig#lexerActionExecutor_.
+    /// efficiently as part of the `LexerATNConfig.lexerActionExecutor`.
     ///
     /// - returns: `true` if the lexer action semantics can be affected by the
-    /// position of the input _org.antlr.v4.runtime.CharStream_ at the time it is executed;
+    /// position of the input `CharStream` at the time it is executed;
     /// otherwise, `false`.
     ///
     public func isPositionDependent() -> Bool {
@@ -41,7 +41,7 @@ public class LexerAction: Hashable {
     }
 
     ///
-    /// Execute the lexer action in the context of the specified _org.antlr.v4.runtime.Lexer_.
+    /// Execute the lexer action in the context of the specified `Lexer`.
     ///
     /// For position-dependent actions, the input stream must already be
     /// positioned correctly prior to calling this method.

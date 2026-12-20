@@ -15,8 +15,8 @@
 public class ATNConfig: Hashable, CustomStringConvertible {
     ///
     /// This field stores the bit mask for implementing the
-    /// _#isPrecedenceFilterSuppressed_ property as a bit within the
-    /// existing _#reachesIntoOuterContext_ field.
+    /// `isPrecedenceFilterSuppressed` property as a bit within the
+    /// existing `reachesIntoOuterContext` field.
     ///
     private static let SUPPRESS_PRECEDENCE_FILTER: Int = 0x40000000
 
@@ -50,12 +50,12 @@ public class ATNConfig: Hashable, CustomStringConvertible {
     /// don't ever decrement. TODO: make it a boolean then
     ///
     ///
-    /// For memory efficiency, the _#isPrecedenceFilterSuppressed_ method
+    /// For memory efficiency, the `isPrecedenceFilterSuppressed` method
     /// is also backed by this field. Since the field is publicly accessible, the
     /// highest bit which would not cause the value to become negative is used to
     /// store this field. This choice minimizes the risk that code which only
     /// compares this value to 0 would be affected by the new purpose of the
-    /// flag. It also ensures the performance of the existing _org.antlr.v4.runtime.atn.ATNConfig_
+    /// flag. It also ensures the performance of the existing `atn.ATNConfig`
     /// constructors as well as certain operations like
     /// _org.antlr.v4.runtime.atn.ATNConfigSet#add(org.antlr.v4.runtime.atn.ATNConfig, DoubleKeyMap)_ method are
     /// __completely__ unaffected by the change.
@@ -120,9 +120,9 @@ public class ATNConfig: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// This method gets the value of the _#reachesIntoOuterContext_ field
+    /// This method gets the value of the `reachesIntoOuterContext` field
     /// as it existed prior to the introduction of the
-    /// _#isPrecedenceFilterSuppressed_ method.
+    /// `isPrecedenceFilterSuppressed` method.
     ///
     public final func getOuterContextDepth() -> Int {
         return reachesIntoOuterContext & ~Self.SUPPRESS_PRECEDENCE_FILTER

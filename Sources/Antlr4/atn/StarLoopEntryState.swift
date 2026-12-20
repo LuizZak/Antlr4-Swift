@@ -12,8 +12,8 @@ public final class StarLoopEntryState: DecisionState {
     /// decision making.
     ///
     /// This is a computed property that is calculated during ATN deserialization
-    /// and stored for use in _org.antlr.v4.runtime.atn.ParserATNSimulator_ and
-    /// _org.antlr.v4.runtime.ParserInterpreter_.
+    /// and stored for use in `atn.ParserATNSimulator` and
+    /// `ParserInterpreter`.
     ///
     /// - seealso: org.antlr.v4.runtime.dfa.DFA#isPrecedenceDfa()
     ///

@@ -19,18 +19,18 @@ public class PredicateEvalInfo: DecisionEventInfo {
     public private(set) var semctx: SemanticContext
     ///
     /// The alternative number for the decision which is guarded by the semantic
-    /// context _#semctx_. Note that other ATN
+    /// context `semctx`. Note that other ATN
     /// configurations may predict the same alternative which are guarded by
-    /// other semantic contexts and/or _org.antlr.v4.runtime.atn.SemanticContext#NONE_.
+    /// other semantic contexts and/or `SemanticContext.NONE`.
     ///
     public private(set) var predictedAlt: Int
     ///
-    /// The result of evaluating the semantic context _#semctx_.
+    /// The result of evaluating the semantic context `semctx`.
     ///
     public private(set) var evalResult: Bool
 
     ///
-    /// Constructs a new instance of the _org.antlr.v4.runtime.atn.PredicateEvalInfo_ class with the
+    /// Constructs a new instance of the `atn.PredicateEvalInfo` class with the
     /// specified detailed predicate evaluation information.
     ///
     /// - parameter decision: The decision number
@@ -42,7 +42,7 @@ public class PredicateEvalInfo: DecisionEventInfo {
     /// - parameter semctx: The semantic context which was evaluated
     /// - parameter evalResult: The results of evaluating the semantic context
     /// - parameter predictedAlt: The alternative number for the decision which is
-    /// guarded by the semantic context `semctx`. See _#predictedAlt_
+    /// guarded by the semantic context `semctx`. See `predictedAlt`
     /// for more information.
     /// - parameter fullCtx: `true` if the semantic context was
     /// evaluated during LL prediction; otherwise, `false` if the semantic

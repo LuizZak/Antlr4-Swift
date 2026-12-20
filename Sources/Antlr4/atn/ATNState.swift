@@ -8,17 +8,17 @@
 /// 
 /// 
 /// The following images show the relation of states and
-/// _org.antlr.v4.runtime.atn.ATNState#transitions_ for various grammar constructs.
+/// `ATNState.transitions` for various grammar constructs.
 /// 
 /// 
 /// * Solid edges marked with an &#0949; indicate a required
-/// _org.antlr.v4.runtime.atn.EpsilonTransition_.
+/// `atn.EpsilonTransition`.
 /// 
 /// * Dashed edges indicate locations where any transition derived from
-/// _org.antlr.v4.runtime.atn.Transition_ might appear.
+/// `atn.Transition` might appear.
 /// 
 /// * Dashed nodes are place holders for either a sequence of linked
-/// _org.antlr.v4.runtime.atn.BasicState_ states or the inclusion of a block representing a nested
+/// `atn.BasicState` states or the inclusion of a block representing a nested
 /// construct in one of the forms below.
 /// 
 /// * Nodes showing multiple outgoing alternatives with a `...` support

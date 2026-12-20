@@ -4,7 +4,7 @@
  */
 
 ///
-/// A tree pattern matching mechanism for ANTLR _org.antlr.v4.runtime.tree.ParseTree_s.
+/// A tree pattern matching mechanism for ANTLR `tree.ParseTree`s.
 ///
 /// Patterns are strings of source input text with special tags representing
 /// token or rule references such as:
@@ -12,9 +12,9 @@
 /// `<ID> = <expr>;`
 ///
 /// Given a pattern start rule such as `statement`, this object constructs
-/// a _org.antlr.v4.runtime.tree.ParseTree_ with placeholders for the `ID` and `expr`
-/// subtree. Then the _#match_ routines can compare an actual
-/// _org.antlr.v4.runtime.tree.ParseTree_ from a parse with this pattern. Tag `<ID>` matches
+/// a `tree.ParseTree` with placeholders for the `ID` and `expr`
+/// subtree. Then the `match` routines can compare an actual
+/// `tree.ParseTree` from a parse with this pattern. Tag `<ID>` matches
 /// any `ID` token and tag `<expr>` references the result of the
 /// `expr` rule (generally an instance of `ExprContext`.
 ///
@@ -22,53 +22,53 @@
 /// except that it requires the identifier to be `x` and the expression to
 /// be `0`.
 ///
-/// The _#matches_ routines return `true` or `false` based
+/// The `matches` routines return `true` or `false` based
 /// upon a match for the tree rooted at the parameter sent in. The
-/// _#match_ routines return a _org.antlr.v4.runtime.tree.pattern.ParseTreeMatch_ object that
+/// `match` routines return a `tree.pattern.ParseTreeMatch` object that
 /// contains the parse tree, the parse tree pattern, and a map from tag name to
 /// matched nodes (more below). A subtree that fails to match, returns with
-/// _org.antlr.v4.runtime.tree.pattern.ParseTreeMatch#mismatchedNode_ set to the first tree node that did not
+/// `.ParseTreeMatch.mismatchedNode` set to the first tree node that did not
 /// match.
 ///
 /// For efficiency, you can compile a tree pattern in string form to a
-/// _org.antlr.v4.runtime.tree.pattern.ParseTreePattern_ object.
+/// `tree.pattern.ParseTreePattern` object.
 ///
 /// See `TestParseTreeMatcher` for lots of examples.
-/// _org.antlr.v4.runtime.tree.pattern.ParseTreePattern_ has two static helper methods:
-/// _org.antlr.v4.runtime.tree.pattern.ParseTreePattern#findAll_ and _org.antlr.v4.runtime.tree.pattern.ParseTreePattern#match_ that
+/// `tree.pattern.ParseTreePattern` has two static helper methods:
+/// `.ParseTreePattern.findAll` and `.ParseTreePattern.match` that
 /// are easy to use but not super efficient because they create new
-/// _org.antlr.v4.runtime.tree.pattern.ParseTreePatternMatcher_ objects each time and have to compile the
+/// `tree.pattern.ParseTreePatternMatcher` objects each time and have to compile the
 /// pattern in string form before using it.
 ///
-/// The lexer and parser that you pass into the _org.antlr.v4.runtime.tree.pattern.ParseTreePatternMatcher_
+/// The lexer and parser that you pass into the `tree.pattern.ParseTreePatternMatcher`
 /// constructor are used to parse the pattern in string form. The lexer converts
 /// the `<ID> = <expr>;` into a sequence of four tokens (assuming lexer
 /// throws out whitespace or puts it on a hidden channel). Be aware that the
 /// input stream is reset for the lexer (but not the parser; a
-/// _org.antlr.v4.runtime.ParserInterpreter_ is created to parse the input.). Any user-defined
+/// `ParserInterpreter` is created to parse the input.). Any user-defined
 /// fields you have put into the lexer might get changed when this mechanism asks
 /// it to scan the pattern string.
 ///
 /// Normally a parser does not accept token `<expr>` as a valid
 /// `expr` but, from the parser passed in, we create a special version of
-/// the underlying grammar representation (an _org.antlr.v4.runtime.atn.ATN_) that allows imaginary
+/// the underlying grammar representation (an `atn.ATN`) that allows imaginary
 /// tokens representing rules (`<expr>`) to match entire rules. We call
 /// these __bypass alternatives__.
 ///
 /// Delimiters are `<` and `>`, with `\` as the escape string
 /// by default, but you can set them to whatever you want using
-/// _#setDelimiters_. You must escape both start and stop strings
+/// `setDelimiters`. You must escape both start and stop strings
 /// `\<` and `\>`.
 ///
 
 public class ParseTreePatternMatcher {
     ///
-    /// This is the backing field for _#getLexer()_.
+    /// This is the backing field for `getLexer()`.
     ///
     private final let lexer: Lexer
 
     ///
-    /// This is the backing field for _#getParser()_.
+    /// This is the backing field for `getParser()`.
     ///
     private final let parser: Parser
 
@@ -77,8 +77,8 @@ public class ParseTreePatternMatcher {
     internal var escape: String = "\\"
 
     ///
-    /// Constructs a _org.antlr.v4.runtime.tree.pattern.ParseTreePatternMatcher_ or from a _org.antlr.v4.runtime.Lexer_ and
-    /// _org.antlr.v4.runtime.Parser_ object. The lexer input stream is altered for tokenizing
+    /// Constructs a `tree.pattern.ParseTreePatternMatcher` or from a `Lexer` and
+    /// `Parser` object. The lexer input stream is altered for tokenizing
     /// the tree patterns. The parser is used as a convenient mechanism to get
     /// the grammar name, plus token, rule names.
     ///
@@ -131,7 +131,7 @@ public class ParseTreePatternMatcher {
 
     ///
     /// Compare `pattern` matched as rule `patternRuleIndex` against
-    /// `tree` and return a _org.antlr.v4.runtime.tree.pattern.ParseTreeMatch_ object that contains the
+    /// `tree` and return a `tree.pattern.ParseTreeMatch` object that contains the
     /// matched elements, or the node at which the match failed.
     ///
     public func match(_ tree: ParseTree, _ pattern: String, _ patternRuleIndex: Int) throws -> ParseTreeMatch {
@@ -141,7 +141,7 @@ public class ParseTreePatternMatcher {
 
     ///
     /// Compare `pattern` matched against `tree` and return a
-    /// _org.antlr.v4.runtime.tree.pattern.ParseTreeMatch_ object that contains the matched elements, or the
+    /// `tree.pattern.ParseTreeMatch` object that contains the matched elements, or the
     /// node at which the match failed. Pass in a compiled pattern instead of a
     /// string representation of a tree pattern.
     ///
@@ -153,7 +153,7 @@ public class ParseTreePatternMatcher {
 
     ///
     /// For repeated use of a tree pattern, compile it to a
-    /// _org.antlr.v4.runtime.tree.pattern.ParseTreePattern_ using this method.
+    /// `tree.pattern.ParseTreePattern` using this method.
     ///
     public func compile(_ pattern: String, _ patternRuleIndex: Int) throws -> ParseTreePattern {
         let tokenList = try tokenize(pattern)
@@ -346,7 +346,7 @@ public class ParseTreePatternMatcher {
     }
 
     ///
-    /// Split `<ID> = <e:expr> ;` into 4 chunks for tokenizing by _#tokenize_.
+    /// Split `<ID> = <e:expr> ;` into 4 chunks for tokenizing by `tokenize`.
     ///
     public func split(_ pattern: String) throws -> [Chunk] {
         var p = pattern.startIndex

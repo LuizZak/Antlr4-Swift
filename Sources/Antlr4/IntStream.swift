@@ -8,15 +8,15 @@
 /// A simple stream of symbols whose values are represented as integers. This
 /// interface provides __marked ranges__ with support for a minimum level
 /// of buffering necessary to implement arbitrary lookahead during prediction.
-/// For more information on marked ranges, see _#mark_.
+/// For more information on marked ranges, see `mark`.
 ///
 /// __Initializing Methods:__ Some methods in this interface have
 /// unspecified behavior if no call to an initializing method has occurred after
 /// the stream was constructed. The following is a list of initializing methods:
 ///
-/// * _#LA_
-/// * _#consume_
-/// * _#size_
+/// * `LA`
+/// * `consume`
+/// * `size`
 ///
 public protocol IntStream: AnyObject {
     ///
@@ -32,7 +32,7 @@ public protocol IntStream: AnyObject {
     ///
     /// Note that calling this method does not guarantee that `index()` is
     /// incremented by exactly 1, as that would preclude the ability to implement
-    /// filtering streams (e.g. _org.antlr.v4.runtime.CommonTokenStream_ which distinguishes
+    /// filtering streams (e.g. `CommonTokenStream` which distinguishes
     /// between "on-channel" and "off-channel" tokens).
     ///
     /// - throws: _ANTLRError.illegalState_ if an attempt is made to consume the the
@@ -64,7 +64,7 @@ public protocol IntStream: AnyObject {
     /// that has not yet been released.
     ///
     /// If `i` represents a position at or beyond the end of the stream,
-    /// this method returns _#EOF_.
+    /// this method returns `EOF`.
     ///
     /// The return value is unspecified if `i<0` and fewer than `-i`
     /// calls to _#consume consume()_ have occurred from the beginning of
@@ -130,7 +130,7 @@ public protocol IntStream: AnyObject {
     /// released twice, or if marks are not released in reverse order of the
     /// corresponding calls to `mark()`, the behavior is unspecified.
     ///
-    /// For more information and an example, see _#mark_.
+    /// For more information and an example, see `mark`.
     ///
     /// - parameter marker: A marker returned by a call to `mark()`.
     /// - seealso: #mark
@@ -159,11 +159,11 @@ public protocol IntStream: AnyObject {
     /// implementations which filter their sources should automatically
     /// adjust `index` forward the minimum amount required for the
     /// operation to target a non-ignored symbol.
-    /// * `LA(1)` returns _#EOF_
+    /// * `LA(1)` returns `EOF`
     ///
     /// This operation is guaranteed to not throw an exception if `index`
     /// lies within a marked region. For more information on marked regions, see
-    /// _#mark_. The behavior of this method is unspecified if no call to
+    /// `mark`. The behavior of this method is unspecified if no call to
     /// an _org.antlr.v4.runtime.IntStream initializing method_ has occurred after this stream
     /// was constructed.
     ///
@@ -187,7 +187,7 @@ public protocol IntStream: AnyObject {
     ///
     /// Gets the name of the underlying symbol source. This method returns a
     /// non-null, non-empty string. If such a name is not known, this method
-    /// returns _#UNKNOWN_SOURCE_NAME_.
+    /// returns `UNKNOWN_SOURCE_NAME`.
     ///
     func getSourceName() -> String
 }

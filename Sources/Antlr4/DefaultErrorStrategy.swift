@@ -7,7 +7,7 @@
 import Foundation
 
 ///
-/// This is the default implementation of _org.antlr.v4.runtime.ANTLRErrorStrategy_ used for
+/// This is the default implementation of `ANTLRErrorStrategy` used for
 /// error reporting and recovery in ANTLR parsers.
 ///
 open class DefaultErrorStrategy: ANTLRErrorStrategy {
@@ -50,7 +50,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     }
 
     ///
-    /// The default implementation simply calls _#endErrorCondition_ to
+    /// The default implementation simply calls `endErrorCondition` to
     /// ensure that the handler is not in error recovery mode.
     ///
     open func reset(_ recognizer: Parser) {
@@ -84,7 +84,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     }
 
     ///
-    /// The default implementation simply calls _#endErrorCondition_.
+    /// The default implementation simply calls `endErrorCondition`.
     ///
     open func reportMatch(_ recognizer: Parser) {
         endErrorCondition(recognizer)
@@ -93,17 +93,17 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     ///
     ///
     /// The default implementation returns immediately if the handler is already
-    /// in error recovery mode. Otherwise, it calls _#beginErrorCondition_
+    /// in error recovery mode. Otherwise, it calls `beginErrorCondition`
     /// and dispatches the reporting task based on the runtime type of `e`
     /// according to the following table.
     ///
-    /// * _org.antlr.v4.runtime.NoViableAltException_: Dispatches the call to
-    /// _#reportNoViableAlternative_
-    /// * _org.antlr.v4.runtime.InputMismatchException_: Dispatches the call to
-    /// _#reportInputMismatch_
-    /// * _org.antlr.v4.runtime.FailedPredicateException_: Dispatches the call to
-    /// _#reportFailedPredicate_
-    /// * All other types: calls _org.antlr.v4.runtime.Parser#notifyErrorListeners_ to report
+    /// * `NoViableAltException`: Dispatches the call to
+    /// `reportNoViableAlternative`
+    /// * `InputMismatchException`: Dispatches the call to
+    /// `reportInputMismatch`
+    /// * `FailedPredicateException`: Dispatches the call to
+    /// `reportFailedPredicate`
+    /// * All other types: calls `Parser.notifyErrorListeners` to report
     /// the exception
     ///
     open func reportError(_ recognizer: Parser, _ e: RecognitionException) {
@@ -160,7 +160,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     }
 
     ///
-    /// The default implementation of _org.antlr.v4.runtime.ANTLRErrorStrategy#sync_ makes sure
+    /// The default implementation of `ANTLRErrorStrategy.sync` makes sure
     /// that the current lookahead symbol is consistent with what were expecting
     /// at this point in the ATN. You can call this anytime but ANTLR only
     /// generates code to check before subrules/loops and each iteration.
@@ -173,7 +173,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     /// sync : {consume to what can follow sync} ;
     ///
     ///
-    /// At the start of a sub rule upon error, _#sync_ performs single
+    /// At the start of a sub rule upon error, `sync` performs single
     /// token deletion, if possible. If it can't do that, it bails on the current
     /// rule and uses the default error recovery, which consumes until the
     /// resynchronization set of the current rule.
@@ -262,8 +262,8 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     }
 
     ///
-    /// This is called by _#reportError_ when the exception is a
-    /// _org.antlr.v4.runtime.NoViableAltException_.
+    /// This is called by `reportError` when the exception is a
+    /// `NoViableAltException`.
     ///
     /// - seealso: #reportError
     ///
@@ -288,8 +288,8 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     }
 
     ///
-    /// This is called by _#reportError_ when the exception is an
-    /// _org.antlr.v4.runtime.InputMismatchException_.
+    /// This is called by `reportError` when the exception is an
+    /// `InputMismatchException`.
     ///
     /// - seealso: #reportError
     ///
@@ -304,8 +304,8 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     }
 
     ///
-    /// This is called by _#reportError_ when the exception is a
-    /// _org.antlr.v4.runtime.FailedPredicateException_.
+    /// This is called by `reportError` when the exception is a
+    /// `FailedPredicateException`.
     ///
     /// - seealso: #reportError
     ///
@@ -325,14 +325,14 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     /// removed from the input stream. When this method returns,
     /// `recognizer` is in error recovery mode.
     ///
-    /// This method is called when _#singleTokenDeletion_ identifies
+    /// This method is called when `singleTokenDeletion` identifies
     /// single-token deletion as a viable recovery strategy for a mismatched
     /// input error.
     ///
     /// The default implementation simply returns if the handler is already in
-    /// error recovery mode. Otherwise, it calls _#beginErrorCondition_ to
+    /// error recovery mode. Otherwise, it calls `beginErrorCondition` to
     /// enter error recovery mode, followed by calling
-    /// _org.antlr.v4.runtime.Parser#notifyErrorListeners_.
+    /// `Parser.notifyErrorListeners`.
     ///
     /// - parameter recognizer: the parser instance
     ///
@@ -356,14 +356,14 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     /// method is called, the missing token has not yet been inserted. When this
     /// method returns, `recognizer` is in error recovery mode.
     ///
-    /// This method is called when _#singleTokenInsertion_ identifies
+    /// This method is called when `singleTokenInsertion` identifies
     /// single-token insertion as a viable recovery strategy for a mismatched
     /// input error.
     ///
     /// The default implementation simply returns if the handler is already in
-    /// error recovery mode. Otherwise, it calls _#beginErrorCondition_ to
+    /// error recovery mode. Otherwise, it calls `beginErrorCondition` to
     /// enter error recovery mode, followed by calling
-    /// _org.antlr.v4.runtime.Parser#notifyErrorListeners_.
+    /// `Parser.notifyErrorListeners`.
     ///
     /// - parameter recognizer: the parser instance
     ///
@@ -387,7 +387,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     /// The default implementation attempts to recover from the mismatched input
     /// by using single token insertion and deletion as described below. If the
     /// recovery attempt fails, this method throws an
-    /// _org.antlr.v4.runtime.InputMismatchException_.
+    /// `InputMismatchException`.
     ///
     /// __EXTRA TOKEN__ (single token deletion)
     ///
@@ -396,17 +396,17 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     /// token and delete it. Then consume and return the next token (which was
     /// the `LA(2)` token) as the successful result of the match operation.
     ///
-    /// This recovery strategy is implemented by _#singleTokenDeletion_.
+    /// This recovery strategy is implemented by `singleTokenDeletion`.
     ///
     /// __MISSING TOKEN__ (single token insertion)
     ///
     /// If current token (at `LA(1)`) is consistent with what could come
     /// after the expected `LA(1)` token, then assume the token is missing
-    /// and use the parser's _org.antlr.v4.runtime.TokenFactory_ to create it on the fly. The
+    /// and use the parser's `TokenFactory` to create it on the fly. The
     /// "insertion" is performed by returning the created token as the successful
     /// result of the match operation.
     ///
-    /// This recovery strategy is implemented by _#singleTokenInsertion_.
+    /// This recovery strategy is implemented by `singleTokenInsertion`.
     ///
     /// __EXAMPLE__
     ///
@@ -427,7 +427,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     ///
     ///
     /// The attempt to match `')'` will fail when it sees `';'` and
-    /// call _#recoverInline_. To recover, it sees that `LA(1)==';'`
+    /// call `recoverInline`. To recover, it sees that `LA(1)==';'`
     /// is in the set of tokens that can follow the `')'` token reference
     /// in rule `atom`. It can assume that you forgot the `')'`.
     ///
@@ -452,7 +452,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
 
     ///
     /// This method implements the single-token insertion inline error recovery
-    /// strategy. It is called by _#recoverInline_ if the single-token
+    /// strategy. It is called by `recoverInline` if the single-token
     /// deletion strategy fails to recover from the mismatched input. If this
     /// method returns `true`, `recognizer` will be in error recovery
     /// mode.
@@ -486,20 +486,20 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
 
     ///
     /// This method implements the single-token deletion inline error recovery
-    /// strategy. It is called by _#recoverInline_ to attempt to recover
+    /// strategy. It is called by `recoverInline` to attempt to recover
     /// from mismatched input. If this method returns null, the parser and error
     /// handler state will not have changed. If this method returns non-null,
     /// `recognizer` will __not__ be in error recovery mode since the
     /// returned token was a successful match.
     ///
     /// If the single-token deletion is successful, this method calls
-    /// _#reportUnwantedToken_ to report the error, followed by
-    /// _org.antlr.v4.runtime.Parser#consume_ to actually "delete" the extraneous token. Then,
-    /// before returning _#reportMatch_ is called to signal a successful
+    /// `reportUnwantedToken` to report the error, followed by
+    /// `Parser.consume` to actually "delete" the extraneous token. Then,
+    /// before returning `reportMatch` is called to signal a successful
     /// match.
     ///
     /// - parameter recognizer: the parser instance
-    /// - returns: the successfully matched _org.antlr.v4.runtime.Token_ instance if single-token
+    /// - returns: the successfully matched `Token` instance if single-token
     /// deletion successfully recovers from the mismatched input, otherwise
     /// `null`
     ///

@@ -18,10 +18,10 @@ public class ParseInfo {
     }
 
     ///
-    /// Gets an array of _org.antlr.v4.runtime.atn.DecisionInfo_ instances containing the profiling
+    /// Gets an array of `atn.DecisionInfo` instances containing the profiling
     /// information gathered for each decision in the ATN.
     ///
-    /// - returns: An array of _org.antlr.v4.runtime.atn.DecisionInfo_ instances, indexed by decision
+    /// - returns: An array of `atn.DecisionInfo` instances, indexed by decision
     /// number.
     ///
     public func getDecisionInfo() -> [DecisionInfo] {
@@ -31,7 +31,7 @@ public class ParseInfo {
     ///
     /// Gets the decision numbers for decisions that required one or more
     /// full-context predictions during parsing. These are decisions for which
-    /// _org.antlr.v4.runtime.atn.DecisionInfo#LL_Fallback_ is non-zero.
+    /// `DecisionInfo.LL_Fallback` is non-zero.
     ///
     /// - returns: A list of decision numbers which required one or more
     /// full-context predictions during parsing.
@@ -53,7 +53,7 @@ public class ParseInfo {
     ///
     /// Gets the total time spent during prediction across all decisions made
     /// during parsing. This value is the sum of
-    /// _org.antlr.v4.runtime.atn.DecisionInfo#timeInPrediction_ for all decisions.
+    /// `DecisionInfo.timeInPrediction` for all decisions.
     ///
     public func getTotalTimeInPrediction() -> Int64 {
         let decisions: [DecisionInfo] = atnSimulator.getDecisionInfo()
@@ -67,7 +67,7 @@ public class ParseInfo {
     ///
     /// Gets the total number of SLL lookahead operations across all decisions
     /// made during parsing. This value is the sum of
-    /// _org.antlr.v4.runtime.atn.DecisionInfo#SLL_TotalLook_ for all decisions.
+    /// `DecisionInfo.SLL_TotalLook` for all decisions.
     ///
     public func getTotalSLLLookaheadOps() -> Int64 {
         let decisions: [DecisionInfo] = atnSimulator.getDecisionInfo()
@@ -81,7 +81,7 @@ public class ParseInfo {
     ///
     /// Gets the total number of LL lookahead operations across all decisions
     /// made during parsing. This value is the sum of
-    /// _org.antlr.v4.runtime.atn.DecisionInfo#LL_TotalLook_ for all decisions.
+    /// `DecisionInfo.LL_TotalLook` for all decisions.
     ///
     public func getTotalLLLookaheadOps() -> Int64 {
         let decisions: [DecisionInfo] = atnSimulator.getDecisionInfo()
@@ -123,8 +123,8 @@ public class ParseInfo {
     /// prediction across all decisions made during parsing.
     ///
     ///
-    /// This value is the sum of _#getTotalSLLATNLookaheadOps_ and
-    /// _#getTotalLLATNLookaheadOps_.
+    /// This value is the sum of `getTotalSLLATNLookaheadOps` and
+    /// `getTotalLLATNLookaheadOps`.
     ///
     public func getTotalATNLookaheadOps() -> Int64 {
         let decisions: [DecisionInfo] = atnSimulator.getDecisionInfo()

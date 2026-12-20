@@ -5,10 +5,10 @@
 ///
 
 ///
-/// Implements the `more` lexer action by calling _org.antlr.v4.runtime.Lexer#more_.
+/// Implements the `more` lexer action by calling `Lexer.more`.
 ///
 /// The `more` command does not have any parameters, so this action is
-/// implemented as a singleton instance exposed by _#INSTANCE_.
+/// implemented as a singleton instance exposed by `INSTANCE`.
 ///
 /// -  Sam Harwell
 /// -  4.2
@@ -32,7 +32,7 @@ public final class LexerMoreAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#MORE_.
+    /// - returns: This method returns `LexerActionType.MORE`.
     ///
     override public func getActionType() -> LexerActionType {
         LexerActionType.more
@@ -49,7 +49,7 @@ public final class LexerMoreAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#more_.
+    /// This action is implemented by calling `Lexer.more`.
     ///
     override public func execute(_ lexer: Lexer) {
         lexer.more()

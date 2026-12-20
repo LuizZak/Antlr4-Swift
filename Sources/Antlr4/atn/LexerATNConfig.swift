@@ -6,7 +6,7 @@
 
 public class LexerATNConfig: ATNConfig {
     ///
-    /// This is the backing field for _#getLexerActionExecutor_.
+    /// This is the backing field for `getLexerActionExecutor`.
     ///
     private let lexerActionExecutor: LexerActionExecutor?
 
@@ -68,7 +68,7 @@ public class LexerATNConfig: ATNConfig {
     }
 
     ///
-    /// Gets the _org.antlr.v4.runtime.atn.LexerActionExecutor_ capable of executing the embedded
+    /// Gets the `atn.LexerActionExecutor` capable of executing the embedded
     /// action(s) for the current configuration.
     ///
     public final func getLexerActionExecutor() -> LexerActionExecutor? {

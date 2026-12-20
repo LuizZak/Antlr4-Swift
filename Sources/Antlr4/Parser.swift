@@ -9,7 +9,7 @@
 import Foundation
 
 ///
-/// This field maps from the serialized ATN string to the deserialized _org.antlr.v4.runtime.atn.ATN_ with
+/// This field maps from the serialized ATN string to the deserialized `atn.ATN` with
 /// bypass alternatives.
 ///
 /// - SeeAlso: `ATNDeserializationOptions.generateRuleBypassTransitions`
@@ -70,7 +70,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// The error handling strategy for the parser. The default value is a new
-    /// instance of _org.antlr.v4.runtime.DefaultErrorStrategy_.
+    /// instance of `DefaultErrorStrategy`.
     ///
     /// - SeeAlso: #getErrorHandler
     /// - SeeAlso: #setErrorHandler
@@ -88,7 +88,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     internal var _precedenceStack: Stack<Int> = [0]
 
     ///
-    /// The _org.antlr.v4.runtime.ParserRuleContext_ object for the currently executing rule.
+    /// The `ParserRuleContext` object for the currently executing rule.
     /// This is always non-null during the parsing process.
     ///
     public var _ctx: ParserRuleContext? = nil
@@ -103,16 +103,16 @@ open class Parser: Recognizer<ParserATNSimulator> {
     internal var _buildParseTrees: Bool = true
 
     ///
-    /// When _#setTrace_`(true)` is called, a reference to the
-    /// _org.antlr.v4.runtime.Parser.TraceListener_ is stored here so it can be easily removed in a
-    /// later call to _#setTrace_`(false)`. The listener itself is
+    /// When `setTrace``(true)` is called, a reference to the
+    /// `Parser.TraceListener` is stored here so it can be easily removed in a
+    /// later call to `setTrace``(false)`. The listener itself is
     /// implemented as a parser listener so this field is not directly used by
     /// other parser methods.
     ///
     private var _tracer: TraceListener?
 
     ///
-    /// The list of _org.antlr.v4.runtime.tree.ParseTreeListener_ listeners registered to receive
+    /// The list of `tree.ParseTreeListener` listeners registered to receive
     /// events during the parse.
     ///
     /// - SeeAlso: #addParseListener
@@ -121,7 +121,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// The number of syntax errors reported during parsing. This value is
-    /// incremented each time _#notifyErrorListeners_ is called.
+    /// incremented each time `notifyErrorListeners` is called.
     ///
     internal var _syntaxErrors: Int = 0
 
@@ -149,14 +149,14 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// Match current input symbol against `ttype`. If the symbol type
-    /// matches, _org.antlr.v4.runtime.ANTLRErrorStrategy#reportMatch_ and _#consume_ are
+    /// matches, `ANTLRErrorStrategy.reportMatch` and `consume` are
     /// called to complete the match process.
     ///
     /// If the symbol type does not match,
-    /// _org.antlr.v4.runtime.ANTLRErrorStrategy#recoverInline_ is called on the current error
-    /// strategy to attempt recovery. If _#getBuildParseTree_ is
+    /// `ANTLRErrorStrategy.recoverInline` is called on the current error
+    /// strategy to attempt recovery. If `getBuildParseTree` is
     /// `true` and the token index of the symbol returned by
-    /// _org.antlr.v4.runtime.ANTLRErrorStrategy#recoverInline_ is -1, the symbol is added to
+    /// `ANTLRErrorStrategy.recoverInline` is -1, the symbol is added to
     /// the parse tree by calling _#createErrorNode(ParserRuleContext, Token)_ then
     /// _ParserRuleContext#addErrorNode(ErrorNode)_.
     ///
@@ -185,14 +185,14 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// Match current input symbol as a wildcard. If the symbol type matches
-    /// (i.e. has a value greater than 0), _org.antlr.v4.runtime.ANTLRErrorStrategy#reportMatch_
-    /// and _#consume_ are called to complete the match process.
+    /// (i.e. has a value greater than 0), `ANTLRErrorStrategy.reportMatch`
+    /// and `consume` are called to complete the match process.
     ///
     /// If the symbol type does not match,
-    /// _org.antlr.v4.runtime.ANTLRErrorStrategy#recoverInline_ is called on the current error
-    /// strategy to attempt recovery. If _#getBuildParseTree_ is
+    /// `ANTLRErrorStrategy.recoverInline` is called on the current error
+    /// strategy to attempt recovery. If `getBuildParseTree` is
     /// `true` and the token index of the symbol returned by
-    /// _org.antlr.v4.runtime.ANTLRErrorStrategy#recoverInline_ is -1, the symbol is added to
+    /// `ANTLRErrorStrategy.recoverInline` is -1, the symbol is added to
     /// the parse tree by calling _#createErrorNode(ParserRuleContext, Token)_ then
     /// _ParserRuleContext#addErrorNode(ErrorNode)_.
     ///
@@ -220,9 +220,9 @@ open class Parser: Recognizer<ParserATNSimulator> {
     }
 
     ///
-    /// Track the _org.antlr.v4.runtime.ParserRuleContext_ objects during the parse and hook
-    /// them up using the _org.antlr.v4.runtime.ParserRuleContext#children_ list so that it
-    /// forms a parse tree. The _org.antlr.v4.runtime.ParserRuleContext_ returned from the start
+    /// Track the `ParserRuleContext` objects during the parse and hook
+    /// them up using the `ParserRuleContext.children` list so that it
+    /// forms a parse tree. The `ParserRuleContext` returned from the start
     /// rule represents the root of the parse tree.
     ///
     /// Note that if we are not building parse trees, rule contexts only point
@@ -231,7 +231,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     /// points at it.
     ///
     /// When we build parse trees, we are adding all of these contexts to
-    /// _org.antlr.v4.runtime.ParserRuleContext#children_ list. Contexts are then not candidates
+    /// `ParserRuleContext.children` list. Contexts are then not candidates
     /// for garbage collection.
     ///
     public func setBuildParseTree(_ buildParseTrees: Bool) {
@@ -253,7 +253,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     /// Trim the internal lists of the parse tree during parsing to conserve memory.
     /// This property is set to `false` by default for a newly constructed parser.
     ///
-    /// - Parameter trimParseTrees: `true` to trim the capacity of the _org.antlr.v4.runtime.ParserRuleContext#children_
+    /// - Parameter trimParseTrees: `true` to trim the capacity of the `ParserRuleContext.children`
     /// list to its size after a rule is parsed.
     ///
     public func setTrimParseTree(_ trimParseTrees: Bool) {
@@ -268,8 +268,8 @@ open class Parser: Recognizer<ParserATNSimulator> {
     }
 
     ///
-    /// - Returns: `true` if the _org.antlr.v4.runtime.ParserRuleContext#children_ list is trimmed
-    /// using the default _org.antlr.v4.runtime.Parser.TrimToSizeListener_ during the parse process.
+    /// - Returns: `true` if the `ParserRuleContext.children` list is trimmed
+    /// using the default `Parser.TrimToSizeListener` during the parse process.
     ///
     public func getTrimParseTree() -> Bool {
         !getParseListeners().filter({ $0 === TrimToSizeListener.INSTANCE }).isEmpty
@@ -286,7 +286,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     /// limited to left-recursion removal, automated left-factoring, and
     /// optimized code generation), calls to listener methods during the parse
     /// may differ substantially from calls made by
-    /// _org.antlr.v4.runtime.tree.ParseTreeWalker#DEFAULT_ used after the parse is complete. In
+    /// `.ParseTreeWalker.DEFAULT` used after the parse is complete. In
     /// particular, rule entry and exit events may occur in a different order
     /// during the parse than after the parser. In addition, calls to certain
     /// rule entry methods may be omitted.
@@ -375,7 +375,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// Gets the number of syntax errors reported during parsing. This value is
-    /// incremented each time _#notifyErrorListeners_ is called.
+    /// incremented each time `notifyErrorListeners` is called.
     ///
     /// - SeeAlso: #notifyErrorListeners
     ///
@@ -435,7 +435,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// The same as _#compileParseTreePattern(String, int)_ but specify a
-    /// _org.antlr.v4.runtime.Lexer_ rather than trying to deduce it from this parser.
+    /// `Lexer` rather than trying to deduce it from this parser.
     ///
     public func compileParseTreePattern(
         _ pattern: String,
@@ -512,11 +512,11 @@ open class Parser: Recognizer<ParserATNSimulator> {
     ///
     /// If the parser is not in error recovery mode, the consumed symbol is added
     /// to the parse tree using _ParserRuleContext#addChild(TerminalNode)_, and
-    /// _org.antlr.v4.runtime.tree.ParseTreeListener#visitTerminal_ is called on any parse listeners.
+    /// `.ParseTreeListener.visitTerminal` is called on any parse listeners.
     /// If the parser __is__ in error recovery mode, the consumed symbol is
     /// added to the parse tree using _#createErrorNode(ParserRuleContext, Token)_ then
     /// _ParserRuleContext#addErrorNode(ErrorNode)_ and
-    /// _org.antlr.v4.runtime.tree.ParseTreeListener#visitErrorNode_ is called on any parse
+    /// `.ParseTreeListener.visitErrorNode` is called on any parse
     /// listeners.
     ///
     @discardableResult
@@ -579,7 +579,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// Always called by generated parsers upon entry to a rule. Access field
-    /// _#_ctx_ get the current context.
+    /// `_ctx` get the current context.
     ///
     public func enterRule(_ localctx: ParserRuleContext, _ state: Int, _ ruleIndex: Int) throws {
         setState(state)
@@ -654,7 +654,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
         }
     }
 
-    /// Like _#enterRule_ but for recursive rules.
+    /// Like `enterRule` but for recursive rules.
     /// Make the current context the child of the incoming localctx.
     ///
     public func pushNewRecursionContext(_ localctx: ParserRuleContext, _ state: Int, _ ruleIndex: Int) throws {
@@ -740,7 +740,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     /// detect the ambiguity by the original parser in the first place.
     /// This method resets/seeks within but does not alter originalParser.
     /// The input position is restored upon exit from this method.
-    /// Parsers using a _org.antlr.v4.runtime.UnbufferedTokenStream_ may not be able to
+    /// Parsers using a `UnbufferedTokenStream` may not be able to
     /// perform the necessary save index() / seek(saved_index) operation.
     ///
     /// The trees are rooted at the node whose start..stop token indices
@@ -882,7 +882,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     ///
     /// Computes the set of input symbols which could follow the current parser
-    /// state and context, as given by _#getState_ and _#getContext_,
+    /// state and context, as given by `getState` and `getContext`,
     /// respectively.
     ///
     /// - SeeAlso: org.antlr.v4.runtime.atn.ATN#getExpectedTokens(int, org.antlr.v4.runtime.RuleContext)
@@ -1011,7 +1011,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     }
 
     ///
-    /// Gets whether a _org.antlr.v4.runtime.Parser.TraceListener_ is registered as a parse listener
+    /// Gets whether a `Parser.TraceListener` is registered as a parse listener
     /// for the parser.
     ///
     /// - SeeAlso: #setTrace(boolean)

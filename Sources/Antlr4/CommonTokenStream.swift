@@ -5,26 +5,26 @@
 ///
 
 ///
-/// This class extends _org.antlr.v4.runtime.BufferedTokenStream_ with functionality to filter
+/// This class extends `BufferedTokenStream` with functionality to filter
 /// token streams to tokens on a particular channel (tokens where
-/// _org.antlr.v4.runtime.Token#getChannel_ returns a particular value).
+/// `Token.getChannel` returns a particular value).
 ///
 ///
 /// This token stream provides access to all tokens by index or when calling
-/// methods like _#getText_. The channel filtering is only used for code
-/// accessing tokens via the lookahead methods _#LA_, _#LT_, and
-/// _#LB_.
+/// methods like `getText`. The channel filtering is only used for code
+/// accessing tokens via the lookahead methods `LA`, `LT`, and
+/// `LB`.
 ///
 ///
 /// By default, tokens are placed on the default channel
-/// (_org.antlr.v4.runtime.Token#DEFAULT_CHANNEL_), but may be reassigned by using the
+/// (`Token.DEFAULT_CHANNEL`), but may be reassigned by using the
 /// `->channel(HIDDEN)` lexer command, or by using an embedded action to
-/// call _org.antlr.v4.runtime.Lexer#setChannel_.
+/// call `Lexer.setChannel`.
 ///
 ///
 ///
 /// Note: lexer rules which use the `->skip` lexer command or call
-/// _org.antlr.v4.runtime.Lexer#skip_ do not produce tokens at all, so input text matched by
+/// `Lexer.skip` do not produce tokens at all, so input text matched by
 /// such a rule will not be available as part of the token stream, regardless of
 /// channel.
 ///
@@ -33,14 +33,14 @@ public class CommonTokenStream: BufferedTokenStream {
     /// Specifies the channel to use for filtering tokens.
     ///
     ///
-    /// The default value is _org.antlr.v4.runtime.Token#DEFAULT_CHANNEL_, which matches the
+    /// The default value is `Token.DEFAULT_CHANNEL`, which matches the
     /// default channel assigned to tokens created by the lexer.
     ///
     internal var channel = CommonToken.DEFAULT_CHANNEL
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.CommonTokenStream_ using the specified token
-    /// source and the default token channel (_org.antlr.v4.runtime.Token#DEFAULT_CHANNEL_).
+    /// Constructs a new `CommonTokenStream` using the specified token
+    /// source and the default token channel (`Token.DEFAULT_CHANNEL`).
     ///
     /// - parameter tokenSource: The token source.
     ///
@@ -49,10 +49,10 @@ public class CommonTokenStream: BufferedTokenStream {
     }
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.CommonTokenStream_ using the specified token
+    /// Constructs a new `CommonTokenStream` using the specified token
     /// source and filtering tokens to the specified channel. Only tokens whose
-    /// _org.antlr.v4.runtime.Token#getChannel_ matches `channel` or have the
-    /// _org.antlr.v4.runtime.Token#getType_ equal to _org.antlr.v4.runtime.Token#EOF_ will be returned by the
+    /// `Token.getChannel` matches `channel` or have the
+    /// `Token.getType` equal to `Token.EOF` will be returned by the
     /// token stream lookahead methods.
     ///
     /// - parameter tokenSource: The token source.

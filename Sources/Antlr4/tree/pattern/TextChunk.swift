@@ -9,12 +9,12 @@
 ///
 public class TextChunk: Chunk, CustomStringConvertible {
     ///
-    /// This is the backing field for _#getText_.
+    /// This is the backing field for `getText`.
     ///
     private let text: String
 
     ///
-    /// Constructs a new instance of _org.antlr.v4.runtime.tree.pattern.TextChunk_ with the specified text.
+    /// Constructs a new instance of `tree.pattern.TextChunk` with the specified text.
     ///
     /// - Parameter text: The text of this chunk.
     /// - Throws: ANTLRError.illegalArgument if `text` is `null`.
@@ -33,8 +33,8 @@ public class TextChunk: Chunk, CustomStringConvertible {
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.TextChunk_ returns the result of
-    /// _#getText()_ in single quotes.
+    /// The implementation for `tree.pattern.TextChunk` returns the result of
+    /// `getText()` in single quotes.
     ///
     public var description: String {
         "'\(text)'"

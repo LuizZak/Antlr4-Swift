@@ -5,49 +5,49 @@
 ///
 
 ///
-/// Represents the serialization type of a _org.antlr.v4.runtime.atn.LexerAction_.
+/// Represents the serialization type of a `atn.LexerAction`.
 ///
 /// -  Sam Harwell
 /// -  4.2
 ///
 public enum LexerActionType: Int {
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerChannelAction_ action.
+    /// The type of a `atn.LexerChannelAction` action.
     ///
     case channel = 0
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerCustomAction_ action.
+    /// The type of a `atn.LexerCustomAction` action.
     ///
     case custom
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerModeAction_ action.
+    /// The type of a `atn.LexerModeAction` action.
     ///
     case mode
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerMoreAction_ action.
+    /// The type of a `atn.LexerMoreAction` action.
     ///
     case more
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerPopModeAction_ action.
+    /// The type of a `atn.LexerPopModeAction` action.
     ///
     case popMode
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerPushModeAction_ action.
+    /// The type of a `atn.LexerPushModeAction` action.
     ///
     case pushMode
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerSkipAction_ action.
+    /// The type of a `atn.LexerSkipAction` action.
     ///
     case skip
 
     ///
-    /// The type of a _org.antlr.v4.runtime.atn.LexerTypeAction_ action.
+    /// The type of a `atn.LexerTypeAction` action.
     ///
     case type
 }

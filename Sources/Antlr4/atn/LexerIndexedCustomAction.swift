@@ -5,14 +5,14 @@
 ///
 
 ///
-/// This implementation of _org.antlr.v4.runtime.atn.LexerAction_ is used for tracking input offsets
-/// for position-dependent actions within a _org.antlr.v4.runtime.atn.LexerActionExecutor_.
+/// This implementation of `atn.LexerAction` is used for tracking input offsets
+/// for position-dependent actions within a `atn.LexerActionExecutor`.
 ///
 /// This action is not serialized as part of the ATN, and is only required for
 /// position-dependent lexer actions which appear at a location other than the
 /// end of a rule. For more information about DFA optimizations employed for
-/// lexer actions, see _org.antlr.v4.runtime.atn.LexerActionExecutor#append_ and
-/// _org.antlr.v4.runtime.atn.LexerActionExecutor#fixOffsetBeforeMatch_.
+/// lexer actions, see `LexerActionExecutor.append` and
+/// `LexerActionExecutor.fixOffsetBeforeMatch`.
 ///
 /// -  Sam Harwell
 /// -  4.2
@@ -23,16 +23,16 @@ public final class LexerIndexedCustomAction: LexerAction {
 
     ///
     /// Constructs a new indexed custom action by associating a character offset
-    /// with a _org.antlr.v4.runtime.atn.LexerAction_.
+    /// with a `atn.LexerAction`.
     ///
     /// Note: This class is only required for lexer actions for which
-    /// _org.antlr.v4.runtime.atn.LexerAction#isPositionDependent_ returns `true`.
+    /// `LexerAction.isPositionDependent` returns `true`.
     ///
-    /// - parameter offset: The offset into the input _org.antlr.v4.runtime.CharStream_, relative to
+    /// - parameter offset: The offset into the input `CharStream`, relative to
     /// the token start index, at which the specified lexer action should be
     /// executed.
     /// - parameter action: The lexer action to execute at a particular offset in the
-    /// input _org.antlr.v4.runtime.CharStream_.
+    /// input `CharStream`.
     ///
     public init(_ offset: Int, _ action: LexerAction) {
         self.offset = offset
@@ -40,11 +40,11 @@ public final class LexerIndexedCustomAction: LexerAction {
     }
 
     ///
-    /// Gets the location in the input _org.antlr.v4.runtime.CharStream_ at which the lexer
+    /// Gets the location in the input `CharStream` at which the lexer
     /// action should be executed. The value is interpreted as an offset relative
     /// to the token start index.
     ///
-    /// - returns: The location in the input _org.antlr.v4.runtime.CharStream_ at which the lexer
+    /// - returns: The location in the input `CharStream` at which the lexer
     /// action should be executed.
     ///
     public func getOffset() -> Int {
@@ -54,7 +54,7 @@ public final class LexerIndexedCustomAction: LexerAction {
     ///
     /// Gets the lexer action to execute.
     ///
-    /// - returns: A _org.antlr.v4.runtime.atn.LexerAction_ object which executes the lexer action.
+    /// - returns: A `atn.LexerAction` object which executes the lexer action.
     ///
     public func getAction() -> LexerAction {
         action
@@ -63,8 +63,8 @@ public final class LexerIndexedCustomAction: LexerAction {
     ///
     ///
     ///
-    /// - returns: This method returns the result of calling _#getActionType_
-    /// on the _org.antlr.v4.runtime.atn.LexerAction_ returned by _#getAction_.
+    /// - returns: This method returns the result of calling `getActionType`
+    /// on the `atn.LexerAction` returned by `getAction`.
     ///
     public override func getActionType() -> LexerActionType {
         action.getActionType()
@@ -81,7 +81,7 @@ public final class LexerIndexedCustomAction: LexerAction {
     ///
     ///
     ///
-    /// This method calls _#execute_ on the result of _#getAction_
+    /// This method calls `execute` on the result of `getAction`
     /// using the provided `lexer`.
     ///
     public override func execute(_ lexer: Lexer) throws {

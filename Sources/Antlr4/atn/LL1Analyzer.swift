@@ -19,7 +19,7 @@ public class LL1Analyzer {
 
     ///
     /// Calculates the SLL(1) expected lookahead set for each outgoing transition
-    /// of an _org.antlr.v4.runtime.atn.ATNState_. The returned array has one element for each
+    /// of an `atn.ATNState`. The returned array has one element for each
     /// outgoing transition in `s`. If the closure from transition
     /// __i__ leads to a semantic predicate before matching a symbol, the
     /// element at index __i__ of the result will be `null`.
@@ -56,9 +56,9 @@ public class LL1Analyzer {
     /// specified `ctx`.
     ///
     /// If `ctx` is `null` and the end of the rule containing
-    /// `s` is reached, _org.antlr.v4.runtime.Token#EPSILON_ is added to the result set.
+    /// `s` is reached, `Token.EPSILON` is added to the result set.
     /// If `ctx` is not `null` and the end of the outermost rule is
-    /// reached, _org.antlr.v4.runtime.Token#EOF_ is added to the result set.
+    /// reached, `Token.EOF` is added to the result set.
     ///
     /// - parameter s: the ATN state
     /// - parameter ctx: the complete parser context, or `null` if the context
@@ -76,13 +76,13 @@ public class LL1Analyzer {
     /// specified `ctx`.
     ///
     /// If `ctx` is `null` and the end of the rule containing
-    /// `s` is reached, _org.antlr.v4.runtime.Token#EPSILON_ is added to the result set.
+    /// `s` is reached, `Token.EPSILON` is added to the result set.
     /// If `ctx` is not `null` and the end of the outermost rule is
-    /// reached, _org.antlr.v4.runtime.Token#EOF_ is added to the result set.
+    /// reached, `Token.EOF` is added to the result set.
     ///
     /// - parameter s: the ATN state
     /// - parameter stopState: the ATN state to stop at. This can be a
-    /// _org.antlr.v4.runtime.atn.BlockEndState_ to detect epsilon paths through a closure.
+    /// `atn.BlockEndState` to detect epsilon paths through a closure.
     /// - parameter ctx: the complete parser context, or `null` if the context
     /// should be ignored
     ///
@@ -104,14 +104,14 @@ public class LL1Analyzer {
     /// specified `ctx`.
     ///
     /// If `ctx` is `null` and `stopState` or the end of the
-    /// rule containing `s` is reached, _org.antlr.v4.runtime.Token#EPSILON_ is added to
+    /// rule containing `s` is reached, `Token.EPSILON` is added to
     /// the result set. If `ctx` is not `null` and `addEOF` is
     /// `true` and `stopState` or the end of the outermost rule is
-    /// reached, _org.antlr.v4.runtime.Token#EOF_ is added to the result set.
+    /// reached, `Token.EOF` is added to the result set.
     ///
     /// - parameter s: the ATN state.
     /// - parameter stopState: the ATN state to stop at. This can be a
-    /// _org.antlr.v4.runtime.atn.BlockEndState_ to detect epsilon paths through a closure.
+    /// `atn.BlockEndState` to detect epsilon paths through a closure.
     /// - parameter ctx: The outer context, or `null` if the outer context should
     /// not be used.
     /// - parameter look: The result lookahead set.
@@ -123,9 +123,9 @@ public class LL1Analyzer {
     /// `new BitSet()` for this argument.
     /// - parameter seeThruPreds: `true` to true semantic predicates as
     /// implicitly `true` and "see through them", otherwise `false`
-    /// to treat semantic predicates as opaque and add _#HIT_PRED_ to the
+    /// to treat semantic predicates as opaque and add `HIT_PRED` to the
     /// result if one is encountered.
-    /// - parameter addEOF: Add _org.antlr.v4.runtime.Token#EOF_ to the result if the end of the
+    /// - parameter addEOF: Add `Token.EOF` to the result if the end of the
     /// outermost context is reached. This parameter has no effect if `ctx`
     /// is `null`.
     ///

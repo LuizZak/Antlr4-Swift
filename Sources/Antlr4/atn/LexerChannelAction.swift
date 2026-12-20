@@ -6,7 +6,7 @@
 
 ///
 /// Implements the `channel` lexer action by calling
-/// _org.antlr.v4.runtime.Lexer#setChannel_ with the assigned channel.
+/// `Lexer.setChannel` with the assigned channel.
 ///
 /// -  Sam Harwell
 /// -  4.2
@@ -16,16 +16,16 @@ public final class LexerChannelAction: LexerAction, CustomStringConvertible {
 
     ///
     /// Constructs a new `channel` action with the specified channel value.
-    /// - parameter channel: The channel value to pass to _org.antlr.v4.runtime.Lexer#setChannel_.
+    /// - parameter channel: The channel value to pass to `Lexer.setChannel`.
     ///
     public init(_ channel: Int) {
         self.channel = channel
     }
 
     ///
-    /// Gets the channel to use for the _org.antlr.v4.runtime.Token_ created by the lexer.
+    /// Gets the channel to use for the `Token` created by the lexer.
     ///
-    /// - returns: The channel to use for the _org.antlr.v4.runtime.Token_ created by the lexer.
+    /// - returns: The channel to use for the `Token` created by the lexer.
     ///
     public func getChannel() -> Int {
         channel
@@ -33,7 +33,7 @@ public final class LexerChannelAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#CHANNEL_.
+    /// - returns: This method returns `LexerActionType.CHANNEL`.
     ///
     public override func getActionType() -> LexerActionType {
         LexerActionType.channel
@@ -50,8 +50,8 @@ public final class LexerChannelAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#setChannel_ with the
-    /// value provided by _#getChannel_.
+    /// This action is implemented by calling `Lexer.setChannel` with the
+    /// value provided by `getChannel`.
     ///
     public override func execute(_ lexer: Lexer) {
         lexer.setChannel(channel)

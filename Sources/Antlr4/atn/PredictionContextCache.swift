@@ -5,7 +5,7 @@
 ///
 
 ///
-/// Used to cache _org.antlr.v4.runtime.atn.PredictionContext_ objects. Its used for the shared
+/// Used to cache `atn.PredictionContext` objects. Its used for the shared
 /// context cash associated with contexts in DFA states. This cache
 /// can be used for both lexers and parsers.
 ///

@@ -7,14 +7,14 @@
 public class ArrayPredictionContext: PredictionContext {
     ///
     /// Parent can be null only if full ctx mode and we make an array
-    /// from _#EMPTY_ and non-empty. We merge _#EMPTY_ by using null parent and
-    /// returnState == _#EMPTY_RETURN_STATE_.
+    /// from `EMPTY` and non-empty. We merge `EMPTY` by using null parent and
+    /// returnState == `EMPTY_RETURN_STATE`.
     ///
     public private(set) final var parents: [PredictionContext?]
 
     ///
     /// Sorted for merge, no duplicates; if present,
-    /// _#EMPTY_RETURN_STATE_ is always last.
+    /// `EMPTY_RETURN_STATE` is always last.
     ///
     public final let returnStates: [Int]
 

@@ -4,13 +4,13 @@
  */
 
 ///
-/// A _org.antlr.v4.runtime.Token_ object representing an entire subtree matched by a parser
-/// rule; e.g., `<expr>`. These tokens are created for _org.antlr.v4.runtime.tree.pattern.TagChunk_
+/// A `Token` object representing an entire subtree matched by a parser
+/// rule; e.g., `<expr>`. These tokens are created for `tree.pattern.TagChunk`
 /// chunks where the tag corresponds to a parser rule.
 ///
 public class RuleTagToken: Token, CustomStringConvertible {
     ///
-    /// This is the backing field for _#getRuleName_.
+    /// This is the backing field for `getRuleName`.
     ///
     private let ruleName: String
     ///
@@ -19,14 +19,14 @@ public class RuleTagToken: Token, CustomStringConvertible {
     ///
     private let bypassTokenType: Int
     ///
-    /// This is the backing field for _#getLabel_.
+    /// This is the backing field for `getLabel`.
     ///
     private let label: String?
 
     public var visited = false
 
     ///
-    /// Constructs a new instance of _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ with the specified rule
+    /// Constructs a new instance of `tree.pattern.RuleTagToken` with the specified rule
     /// name and bypass token type and no label.
     ///
     /// - Parameter ruleName: The name of the parser rule this rule tag matches.
@@ -40,7 +40,7 @@ public class RuleTagToken: Token, CustomStringConvertible {
     }
 
     ///
-    /// Constructs a new instance of _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ with the specified rule
+    /// Constructs a new instance of `tree.pattern.RuleTagToken` with the specified rule
     /// name, bypass token type, and label.
     ///
     /// - Parameter ruleName: The name of the parser rule this rule tag matches.
@@ -77,7 +77,7 @@ public class RuleTagToken: Token, CustomStringConvertible {
     }
 
     ///
-    /// Rule tag tokens are always placed on the _#DEFAULT_CHANNEL_.
+    /// Rule tag tokens are always placed on the `DEFAULT_CHANNEL`.
     ///
     public func getChannel() -> Int {
         RuleTagToken.DEFAULT_CHANNEL
@@ -104,14 +104,14 @@ public class RuleTagToken: Token, CustomStringConvertible {
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns 0.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns 0.
     ///
     public func getLine() -> Int {
         0
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns -1.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns -1.
     ///
     public func getCharPositionInLine() -> Int {
         -1
@@ -120,35 +120,35 @@ public class RuleTagToken: Token, CustomStringConvertible {
     ///
     ///
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns -1.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns -1.
     ///
     public func getTokenIndex() -> Int {
         -1
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns -1.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns -1.
     ///
     public func getStartIndex() -> Int {
         -1
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns -1.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns -1.
     ///
     public func getStopIndex() -> Int {
         -1
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns `null`.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns `null`.
     ///
     public func getTokenSource() -> TokenSource? {
         nil
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ always returns `null`.
+    /// The implementation for `tree.pattern.RuleTagToken` always returns `null`.
     ///
     public func getInputStream() -> CharStream? {
         nil
@@ -159,7 +159,7 @@ public class RuleTagToken: Token, CustomStringConvertible {
     }
 
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.RuleTagToken_ returns a string of the form
+    /// The implementation for `tree.pattern.RuleTagToken` returns a string of the form
     /// `ruleName:bypassTokenType`.
     ///
     public var description: String {

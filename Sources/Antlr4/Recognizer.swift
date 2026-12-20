@@ -30,7 +30,7 @@ open class Recognizer<ATNInterpreter: ATNSimulator>: RecognizerProtocol {
     ///
     /// Get the vocabulary used by the recognizer.
     ///
-    /// - Returns: A _org.antlr.v4.runtime.Vocabulary_ instance providing information about the
+    /// - Returns: A `Vocabulary` instance providing information about the
     /// vocabulary used by the grammar.
     ///
     open func getVocabulary() -> Vocabulary {
@@ -103,9 +103,9 @@ open class Recognizer<ATNInterpreter: ATNSimulator>: RecognizerProtocol {
     }
 
     ///
-    /// Get the _org.antlr.v4.runtime.atn.ATN_ used by the recognizer for prediction.
+    /// Get the `atn.ATN` used by the recognizer for prediction.
     ///
-    /// - Returns: The _org.antlr.v4.runtime.atn.ATN_ used by the recognizer for prediction.
+    /// - Returns: The `atn.ATN` used by the recognizer for prediction.
     ///
     open func getATN() -> ATN {
         fatalError(#function + " must be overridden")

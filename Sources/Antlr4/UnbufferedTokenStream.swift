@@ -43,7 +43,7 @@ public class UnbufferedTokenStream: TokenStream {
 
     ///
     /// When `numMarkers > 0`, this is the `LT(-1)` token for the
-    /// first token in _#tokens_. Otherwise, this is `null`.
+    /// first token in `tokens`. Otherwise, this is `null`.
     ///
     internal var lastTokenBufferStart: Token!
 
@@ -53,7 +53,7 @@ public class UnbufferedTokenStream: TokenStream {
     /// although the stream size is unknown before the end is reached.
     ///
     /// This value is used to set the token indexes if the stream provides tokens
-    /// that implement _org.antlr.v4.runtime.WritableToken_.
+    /// that implement `WritableToken`.
     ///
     internal var currentTokenIndex = 0
 

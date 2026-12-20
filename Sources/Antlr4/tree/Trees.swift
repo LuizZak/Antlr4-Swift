@@ -42,7 +42,7 @@ public class Trees {
     private init() {
     }
 
-    /// Print out a whole tree in LISP form. _#getNodeText_ is used on the
+    /// Print out a whole tree in LISP form. `getNodeText` is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
     ///
@@ -51,7 +51,7 @@ public class Trees {
         return toStringTree(t, rulsName)
     }
 
-    /// Print out a whole tree in LISP form. _#getNodeText_ is used on the
+    /// Print out a whole tree in LISP form. `getNodeText` is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
     ///
@@ -60,7 +60,7 @@ public class Trees {
         return toStringTree(t, ruleNamesList)
     }
 
-    /// Print out a whole tree in LISP form. _#getNodeText_ is used on the
+    /// Print out a whole tree in LISP form. `getNodeText` is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
     ///

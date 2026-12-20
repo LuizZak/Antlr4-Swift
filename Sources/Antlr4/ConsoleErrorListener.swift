@@ -12,7 +12,7 @@
 
 public final class ConsoleErrorListener: BaseErrorListener, @unchecked Sendable {
     ///
-    /// Provides a default instance of _org.antlr.v4.runtime.ConsoleErrorListener_.
+    /// Provides a default instance of `ConsoleErrorListener`.
     ///
     public static let INSTANCE: ConsoleErrorListener = ConsoleErrorListener()
 

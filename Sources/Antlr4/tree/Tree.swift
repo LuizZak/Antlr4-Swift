@@ -14,9 +14,9 @@ public protocol Tree: AnyObject {
 
     ///
     /// This method returns whatever object represents the data at this note. For
-    /// example, for parse trees, the payload can be a _org.antlr.v4.runtime.Token_ representing
-    /// a leaf node or a _org.antlr.v4.runtime.RuleContext_ object representing a rule
-    /// invocation. For abstract syntax trees (ASTs), this is a _org.antlr.v4.runtime.Token_
+    /// example, for parse trees, the payload can be a `Token` representing
+    /// a leaf node or a `RuleContext` object representing a rule
+    /// invocation. For abstract syntax trees (ASTs), this is a `Token`
     /// object.
     ///
     func getPayload() -> AnyObject

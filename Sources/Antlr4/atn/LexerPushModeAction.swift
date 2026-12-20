@@ -6,7 +6,7 @@
 
 ///
 /// Implements the `pushMode` lexer action by calling
-/// _org.antlr.v4.runtime.Lexer#pushMode_ with the assigned mode.
+/// `Lexer.pushMode` with the assigned mode.
 ///
 /// -  Sam Harwell
 /// -  4.2
@@ -16,7 +16,7 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
 
     ///
     /// Constructs a new `pushMode` action with the specified mode value.
-    /// - parameter mode: The mode value to pass to _org.antlr.v4.runtime.Lexer#pushMode_.
+    /// - parameter mode: The mode value to pass to `Lexer.pushMode`.
     ///
     public init(_ mode: Int) {
         self.mode = mode
@@ -33,7 +33,7 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#pushMode_.
+    /// - returns: This method returns `LexerActionType.pushMode`.
     ///
     public override func getActionType() -> LexerActionType {
         LexerActionType.pushMode
@@ -50,8 +50,8 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#pushMode_ with the
-    /// value provided by _#getMode_.
+    /// This action is implemented by calling `Lexer.pushMode` with the
+    /// value provided by `getMode`.
     ///
     override public func execute(_ lexer: Lexer) {
         lexer.pushMode(mode)

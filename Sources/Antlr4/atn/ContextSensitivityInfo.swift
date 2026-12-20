@@ -13,7 +13,7 @@
 /// In some cases, the unique alternative identified by LL prediction is not
 /// equal to the minimum represented alternative in the conflicting SLL
 /// configuration set. Grammars and inputs which result in this scenario are
-/// unable to use _org.antlr.v4.runtime.atn.PredictionMode#SLL_, which in turn means they cannot use
+/// unable to use `PredictionMode.SLL`, which in turn means they cannot use
 /// the two-stage parsing strategy to improve parsing performance for that
 /// input.
 ///
@@ -24,7 +24,7 @@
 ///
 public class ContextSensitivityInfo: DecisionEventInfo {
     ///
-    /// Constructs a new instance of the _org.antlr.v4.runtime.atn.ContextSensitivityInfo_ class
+    /// Constructs a new instance of the `atn.ContextSensitivityInfo` class
     /// with the specified detailed context sensitivity information.
     ///
     /// - parameter decision: The decision number

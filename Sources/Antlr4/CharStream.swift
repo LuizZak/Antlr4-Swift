@@ -14,7 +14,7 @@ public protocol CharStream: IntStream {
     /// This method returns the text for a range of characters within this input
     /// stream. This method is guaranteed to not throw an exception if the
     /// specified `interval` lies entirely within a marked range. For more
-    /// information about marked ranges, see _org.antlr.v4.runtime.IntStream#mark_.
+    /// information about marked ranges, see `IntStream.mark`.
     /// 
     /// - parameter interval: an interval within the stream
     /// - returns: the text of the specified interval

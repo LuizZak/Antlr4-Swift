@@ -8,7 +8,7 @@
 public protocol ANTLRErrorListener: AnyObject {
     ///
     /// Upon syntax error, notify any interested parties. This is not how to
-    /// recover from errors or compute error messages. _org.antlr.v4.runtime.ANTLRErrorStrategy_
+    /// recover from errors or compute error messages. `ANTLRErrorStrategy`
     /// specifies how to recover from syntax errors and how to compute error
     /// messages. This listener's job is simply to emit a computed message,
     /// though it has enough information to create its own message in many cases.
@@ -53,12 +53,12 @@ public protocol ANTLRErrorListener: AnyObject {
     /// results in an ambiguity.
     ///
     /// Each full-context prediction which does not result in a syntax error
-    /// will call either _#reportContextSensitivity_ or
-    /// _#reportAmbiguity_.
+    /// will call either `reportContextSensitivity` or
+    /// `reportAmbiguity`.
     ///
     /// When `ambigAlts` is not null, it contains the set of potentially
     /// viable alternatives identified by the prediction algorithm. When
-    /// `ambigAlts` is null, use _org.antlr.v4.runtime.atn.ATNConfigSet#getAlts_ to obtain the
+    /// `ambigAlts` is null, use `ATNConfigSet.getAlts` to obtain the
     /// represented alternatives from the `configs` argument.
     ///
     /// When `exact` is `true`, __all__ of the potentially
@@ -69,7 +69,7 @@ public protocol ANTLRErrorListener: AnyObject {
     /// least the __minimum__ potentially viable alternative is truly
     /// viable.
     ///
-    /// When the _org.antlr.v4.runtime.atn.PredictionMode#LL_EXACT_AMBIG_DETECTION_ prediction
+    /// When the `PredictionMode.LL_EXACT_AMBIG_DETECTION` prediction
     /// mode is used, the parser is required to identify exact ambiguities so
     /// `exact` will always be `true`.
     ///
@@ -81,7 +81,7 @@ public protocol ANTLRErrorListener: AnyObject {
     /// - parameter stopIndex: the input input where the ambiguity was identified
     /// - parameter exact: `true` if the ambiguity is exactly known, otherwise
     /// `false`. This is always `true` when
-    /// _org.antlr.v4.runtime.atn.PredictionMode#LL_EXACT_AMBIG_DETECTION_ is used.
+    /// `PredictionMode.LL_EXACT_AMBIG_DETECTION` is used.
     /// - parameter ambigAlts: the potentially ambiguous alternatives, or `null`
     /// to indicate that the potentially ambiguous alternatives are the complete
     /// set of represented alternatives in `configs`
@@ -135,12 +135,12 @@ public protocol ANTLRErrorListener: AnyObject {
     /// unique result.
     ///
     /// Each full-context prediction which does not result in a syntax error
-    /// will call either _#reportContextSensitivity_ or
-    /// _#reportAmbiguity_.
+    /// will call either `reportContextSensitivity` or
+    /// `reportAmbiguity`.
     ///
     /// For prediction implementations that only evaluate full-context
     /// predictions when an SLL conflict is found (including the default
-    /// _org.antlr.v4.runtime.atn.ParserATNSimulator_ implementation), this method reports cases
+    /// `atn.ParserATNSimulator` implementation), this method reports cases
     /// where SLL conflicts were resolved to unique full-context predictions,
     /// i.e. the decision was context-sensitive. This report does not necessarily
     /// indicate a problem, and it may appear even in completely unambiguous
@@ -152,7 +152,7 @@ public protocol ANTLRErrorListener: AnyObject {
     /// is passed as the `prediction` argument.
     ///
     /// Note that the definition of "context sensitivity" in this method
-    /// differs from the concept in _org.antlr.v4.runtime.atn.DecisionInfo#contextSensitivities_.
+    /// differs from the concept in `DecisionInfo.contextSensitivities`.
     /// This method reports all instances where an SLL conflict occurred but LL
     /// parsing produced a unique result, whether or not that unique result
     /// matches the minimum alternative in the SLL conflicting set.

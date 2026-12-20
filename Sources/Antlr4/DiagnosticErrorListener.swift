@@ -7,9 +7,9 @@
 import Foundation
 
 ///
-/// This implementation of _org.antlr.v4.runtime.ANTLRErrorListener_ can be used to identify
+/// This implementation of `ANTLRErrorListener` can be used to identify
 /// certain potential correctness and performance problems in grammars. "Reports"
-/// are made by calling _org.antlr.v4.runtime.Parser#notifyErrorListeners_ with the appropriate
+/// are made by calling `Parser.notifyErrorListeners` with the appropriate
 /// message.
 ///
 /// * __Ambiguities__: These are cases where more than one path through the
@@ -32,7 +32,7 @@ public class DiagnosticErrorListener: BaseErrorListener {
     internal final var exactOnly: Bool
 
     ///
-    /// Initializes a new instance of _org.antlr.v4.runtime.DiagnosticErrorListener_ which only
+    /// Initializes a new instance of `DiagnosticErrorListener` which only
     /// reports exact ambiguities.
     ///
     public convenience override init() {
@@ -40,7 +40,7 @@ public class DiagnosticErrorListener: BaseErrorListener {
     }
 
     ///
-    /// Initializes a new instance of _org.antlr.v4.runtime.DiagnosticErrorListener_, specifying
+    /// Initializes a new instance of `DiagnosticErrorListener`, specifying
     /// whether all ambiguities or only exact ambiguities are reported.
     ///
     /// - parameter exactOnly: `true` to report only exact ambiguities, otherwise

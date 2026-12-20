@@ -5,7 +5,7 @@
 ///
 
 ///
-/// Provides an empty default implementation of _org.antlr.v4.runtime.ANTLRErrorListener_. The
+/// Provides an empty default implementation of `ANTLRErrorListener`. The
 /// default implementation of each method does nothing, but can be overridden as
 /// necessary.
 ///

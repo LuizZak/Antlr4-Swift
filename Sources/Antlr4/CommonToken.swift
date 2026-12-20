@@ -6,69 +6,69 @@
 
 public class CommonToken: WritableToken {
     ///
-    /// This is the backing field for _#getType_ and _#setType_.
+    /// This is the backing field for `getType` and `setType`.
     ///
     internal var type: Int
 
     ///
-    /// This is the backing field for _#getLine_ and _#setLine_.
+    /// This is the backing field for `getLine` and `setLine`.
     ///
     internal var line = 0
 
     ///
-    /// This is the backing field for _#getCharPositionInLine_ and
-    /// _#setCharPositionInLine_.
+    /// This is the backing field for `getCharPositionInLine` and
+    /// `setCharPositionInLine`.
     ///
     internal var charPositionInLine = -1
     // set to invalid position
 
     ///
-    /// This is the backing field for _#getChannel_ and
-    /// _#setChannel_.
+    /// This is the backing field for `getChannel` and
+    /// `setChannel`.
     ///
     internal var channel = DEFAULT_CHANNEL
 
     ///
-    /// This is the backing field for _#getTokenSource_ and
-    /// _#getInputStream_.
+    /// This is the backing field for `getTokenSource` and
+    /// `getInputStream`.
     ///
     ///
     /// These properties share a field to reduce the memory footprint of
-    /// _org.antlr.v4.runtime.CommonToken_. Tokens created by a _org.antlr.v4.runtime.CommonTokenFactory_ from
+    /// `CommonToken`. Tokens created by a `CommonTokenFactory` from
     /// the same source and input stream share a reference to the same
-    /// _org.antlr.v4.runtime.misc.Pair_ containing these values.
+    /// `misc.Pair` containing these values.
     ///
 
     internal let source: TokenSourceAndStream
 
     ///
-    /// This is the backing field for _#getText_ when the token text is
-    /// explicitly set in the constructor or via _#setText_.
+    /// This is the backing field for `getText` when the token text is
+    /// explicitly set in the constructor or via `setText`.
     ///
     /// - seealso: #getText()
     ///
     internal var text: String?
 
     ///
-    /// This is the backing field for _#getTokenIndex_ and
-    /// _#setTokenIndex_.
+    /// This is the backing field for `getTokenIndex` and
+    /// `setTokenIndex`.
     ///
     internal var index = -1
 
     ///
-    /// This is the backing field for _#getStartIndex_ and
-    /// _#setStartIndex_.
+    /// This is the backing field for `getStartIndex` and
+    /// `setStartIndex`.
     ///
     internal var start = 0
 
     ///
-    /// This is the backing field for _#getStopIndex_ and
-    /// _#setStopIndex_.
+    /// This is the backing field for `getStopIndex` and
+    /// `setStopIndex`.
     ///
     internal var stop = 0
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.CommonToken_ with the specified token type.
+    /// Constructs a new `CommonToken` with the specified token type.
     ///
     /// - parameter type: The token type.
     ///
@@ -93,7 +93,7 @@ public class CommonToken: WritableToken {
     }
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.CommonToken_ with the specified token type and
+    /// Constructs a new `CommonToken` with the specified token type and
     /// text.
     ///
     /// - parameter type: The token type.
@@ -107,7 +107,7 @@ public class CommonToken: WritableToken {
     }
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.CommonToken_ as a copy of another _org.antlr.v4.runtime.Token_.
+    /// Constructs a new `CommonToken` as a copy of another `Token`.
     ///
     /// - parameter oldToken: The token to copy.
     ///
@@ -155,7 +155,7 @@ public class CommonToken: WritableToken {
 
     ///
     /// Explicitly set the text for this token. If {code text} is not
-    /// `null`, then _#getText_ will return this value rather than
+    /// `null`, then `getText` will return this value rather than
     /// extracting the text from the input.
     ///
     /// - parameter text: The explicit text of the token, or `null` if the text

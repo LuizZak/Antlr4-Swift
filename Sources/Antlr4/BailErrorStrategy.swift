@@ -6,10 +6,10 @@
 
 ///
 ///
-/// This implementation of _org.antlr.v4.runtime.ANTLRErrorStrategy_ responds to syntax errors
+/// This implementation of `ANTLRErrorStrategy` responds to syntax errors
 /// by immediately canceling the parse operation with a
-/// _org.antlr.v4.runtime.misc.ParseCancellationException_. The implementation ensures that the
-/// _org.antlr.v4.runtime.ParserRuleContext#exception_ field is set for all parse tree nodes
+/// `misc.ParseCancellationException`. The implementation ensures that the
+/// `ParserRuleContext.exception` field is set for all parse tree nodes
 /// that were not completed prior to encountering the error.
 ///
 /// This error strategy is useful in the following scenarios.
@@ -18,12 +18,12 @@
 /// stage of two-stage parsing to immediately terminate if an error is
 /// encountered, and immediately fall back to the second stage. In addition to
 /// avoiding wasted work by attempting to recover from errors here, the empty
-/// implementation of _org.antlr.v4.runtime.BailErrorStrategy#sync_ improves the performance of
+/// implementation of `BailErrorStrategy.sync` improves the performance of
 /// the first stage.
 ///
 /// * __Silent validation:__ When syntax errors are not being
 /// reported or logged, and the parse result is simply ignored if errors occur,
-/// the _org.antlr.v4.runtime.BailErrorStrategy_ avoids wasting work on recovering from errors
+/// the `BailErrorStrategy` avoids wasting work on recovering from errors
 /// when the result will be ignored either way.
 ///
 /// `myparser.setErrorHandler(new BailErrorStrategy());`
@@ -37,9 +37,9 @@ open class BailErrorStrategy: DefaultErrorStrategy {
 
     ///
     /// Instead of recovering from exception `e`, re-throw it wrapped
-    /// in a _org.antlr.v4.runtime.misc.ParseCancellationException_ so it is not caught by the
+    /// in a `misc.ParseCancellationException` so it is not caught by the
     /// rule function catches.  Use _Exception#getCause()_ to get the
-    /// original _org.antlr.v4.runtime.RecognitionException_.
+    /// original `RecognitionException`.
     ///
     override open func recover(_ recognizer: Parser, _ e: RecognitionException) throws {
         var context = recognizer.getContext()

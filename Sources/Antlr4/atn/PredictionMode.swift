@@ -21,11 +21,11 @@ public enum PredictionMode {
     ///
     /// When using this prediction mode, the parser will either return a correct
     /// parse tree (i.e. the same parse tree that would be returned with the
-    /// _#LL_ prediction mode), or it will report a syntax error. If a
-    /// syntax error is encountered when using the _#SLL_ prediction mode,
+    /// `LL` prediction mode), or it will report a syntax error. If a
+    /// syntax error is encountered when using the `SLL` prediction mode,
     /// it may be due to either an actual syntax error in the input or indicate
     /// that the particular combination of grammar and input requires the more
-    /// powerful _#LL_ prediction abilities to complete successfully.
+    /// powerful `LL` prediction abilities to complete successfully.
     ///
     ///
     /// This prediction mode does not provide any guarantees for prediction
@@ -55,7 +55,7 @@ public enum PredictionMode {
 
     ///
     /// The LL(*) prediction mode with exact ambiguity detection. In addition to
-    /// the correctness guarantees provided by the _#LL_ prediction mode,
+    /// the correctness guarantees provided by the `LL` prediction mode,
     /// this prediction mode instructs the prediction algorithm to determine the
     /// complete and exact set of ambiguous alternatives for every ambiguous
     /// decision encountered while parsing.
@@ -144,7 +144,7 @@ public enum PredictionMode {
     /// This means that SLL termination detection can totally ignore semantic
     /// predicates.
     ///
-    /// Implementation-wise, _org.antlr.v4.runtime.atn.ATNConfigSet_ combines stack contexts but not
+    /// Implementation-wise, `atn.ATNConfigSet` combines stack contexts but not
     /// semantic predicate contexts so we might see two configurations like the
     /// following.
     ///
@@ -158,9 +158,9 @@ public enum PredictionMode {
     /// `(s, 1, x, {`), (s, 1, x', {p}), (s, 2, x'', {})}
     ///
     /// If the configuration set has predicates (as indicated by
-    /// _org.antlr.v4.runtime.atn.ATNConfigSet#hasSemanticContext_), this algorithm makes a copy of
+    /// `ATNConfigSet.hasSemanticContext`), this algorithm makes a copy of
     /// the configurations to strip out all of the predicates so that a standard
-    /// _org.antlr.v4.runtime.atn.ATNConfigSet_ will merge everything ignoring predicates.
+    /// `atn.ATNConfigSet` will merge everything ignoring predicates.
     ///
     public static func hasSLLConflictTerminatingPrediction(_ mode: PredictionMode,_ configs: ATNConfigSet) -> Bool {
         var configs = configs
@@ -196,13 +196,13 @@ public enum PredictionMode {
 
     ///
     /// Checks if any configuration in `configs` is in a
-    /// _org.antlr.v4.runtime.atn.RuleStopState_. Configurations meeting this condition have reached
+    /// `atn.RuleStopState`. Configurations meeting this condition have reached
     /// the end of the decision rule (local context) or end of start rule (full
     /// context).
     ///
     /// - parameter configs: the configuration set to test
     /// - returns: `true` if any configuration in `configs` is in a
-    /// _org.antlr.v4.runtime.atn.RuleStopState_, otherwise `false`
+    /// `atn.RuleStopState`, otherwise `false`
     ///
     public static func hasConfigInRuleStopState(_ configs: ATNConfigSet) -> Bool {
         configs.hasConfigInRuleStopState
@@ -210,13 +210,13 @@ public enum PredictionMode {
 
     ///
     /// Checks if all configurations in `configs` are in a
-    /// _org.antlr.v4.runtime.atn.RuleStopState_. Configurations meeting this condition have reached
+    /// `atn.RuleStopState`. Configurations meeting this condition have reached
     /// the end of the decision rule (local context) or end of start rule (full
     /// context).
     ///
     /// - parameter configs: the configuration set to test
     /// - returns: `true` if all configurations in `configs` are in a
-    /// _org.antlr.v4.runtime.atn.RuleStopState_, otherwise `false`
+    /// `atn.RuleStopState`, otherwise `false`
     ///
     public static func allConfigsInRuleStopStates(_ configs: ATNConfigSet) -> Bool {
         configs.allConfigsInRuleStopStates
@@ -237,8 +237,8 @@ public enum PredictionMode {
     /// The basic idea is to split the set of configurations `C`, into
     /// conflicting subsets `(s, _, ctx, _)` and singleton subsets with
     /// non-conflicting configurations. Two configurations conflict if they have
-    /// identical _org.antlr.v4.runtime.atn.ATNConfig#state_ and _org.antlr.v4.runtime.atn.ATNConfig#context_ values
-    /// but different _org.antlr.v4.runtime.atn.ATNConfig#alt_ value, e.g. `(s, i, ctx, _)`
+    /// identical `ATNConfig.state` and `ATNConfig.context` values
+    /// but different `ATNConfig.alt` value, e.g. `(s, i, ctx, _)`
     /// and `(s, j, ctx, _)` for `i!=j`.
     ///
     /// Reduce these configuration subsets to the set of possible alternatives.
@@ -429,7 +429,7 @@ public enum PredictionMode {
     ///
     /// Returns the unique alternative predicted by all alternative subsets in
     /// `altsets`. If no such alternative exists, this method returns
-    /// _org.antlr.v4.runtime.atn.ATN#INVALID_ALT_NUMBER_.
+    /// `ATN.INVALID_ALT_NUMBER`.
     ///
     /// - parameter altsets: a collection of alternative subsets
     ///

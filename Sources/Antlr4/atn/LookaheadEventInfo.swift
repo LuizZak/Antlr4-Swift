@@ -12,7 +12,7 @@
 ///
 public class LookaheadEventInfo: DecisionEventInfo {
     ///
-    /// Constructs a new instance of the _org.antlr.v4.runtime.atn.LookaheadEventInfo_ class with
+    /// Constructs a new instance of the `atn.LookaheadEventInfo` class with
     /// the specified detailed lookahead information.
     ///
     /// - parameter decision: The decision number

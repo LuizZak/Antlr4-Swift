@@ -5,7 +5,7 @@
 ///
 
 ///
-/// Implements the `mode` lexer action by calling _org.antlr.v4.runtime.Lexer#mode_ with
+/// Implements the `mode` lexer action by calling `Lexer.mode` with
 /// the assigned mode.
 ///
 /// -  Sam Harwell
@@ -16,7 +16,7 @@ public final class LexerModeAction: LexerAction, CustomStringConvertible {
 
     ///
     /// Constructs a new `mode` action with the specified mode value.
-    /// - parameter mode: The mode value to pass to _org.antlr.v4.runtime.Lexer#mode_.
+    /// - parameter mode: The mode value to pass to `Lexer.mode`.
     ///
     public init(_ mode: Int) {
         self.mode = mode
@@ -33,7 +33,7 @@ public final class LexerModeAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#MODE_.
+    /// - returns: This method returns `LexerActionType.MODE`.
     ///
     public override func getActionType() -> LexerActionType {
         LexerActionType.mode
@@ -50,8 +50,8 @@ public final class LexerModeAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#mode_ with the
-    /// value provided by _#getMode_.
+    /// This action is implemented by calling `Lexer.mode` with the
+    /// value provided by `getMode`.
     ///
     override public func execute(_ lexer: Lexer) {
         lexer.mode(mode)

@@ -19,18 +19,18 @@
 ///
 public class DecisionInfo: CustomStringConvertible {
     ///
-    /// The decision number, which is an index into _org.antlr.v4.runtime.atn.ATN#decisionToState_.
+    /// The decision number, which is an index into `ATN.decisionToState`.
     ///
     public private(set) final var decision: Int
 
     ///
-    /// The total number of times _org.antlr.v4.runtime.atn.ParserATNSimulator#adaptivePredict_ was
+    /// The total number of times `ParserATNSimulator.adaptivePredict` was
     /// invoked for this decision.
     ///
     public var invocations: Int64 = 0
 
     ///
-    /// The total time spent in _org.antlr.v4.runtime.atn.ParserATNSimulator#adaptivePredict_ for
+    /// The total time spent in `ParserATNSimulator.adaptivePredict` for
     /// this decision, in nanoseconds.
     ///
     ///
@@ -40,7 +40,7 @@ public class DecisionInfo: CustomStringConvertible {
     /// implementation that provides precise results from
     /// _System#nanoTime()_, and perform profiling in a separate process
     /// which is warmed up by parsing the input prior to profiling. If desired,
-    /// call _org.antlr.v4.runtime.atn.ATNSimulator#clearDFA_ to reset the DFA cache to its initial
+    /// call `ATNSimulator.clearDFA` to reset the DFA cache to its initial
     /// state before starting the profiling measurement pass.
     ///
     public var timeInPrediction: Int64 = 0
@@ -48,8 +48,8 @@ public class DecisionInfo: CustomStringConvertible {
     ///
     /// The sum of the lookahead required for SLL prediction for this decision.
     /// Note that SLL prediction is used before LL prediction for performance
-    /// reasons even when _org.antlr.v4.runtime.atn.PredictionMode#LL_ or
-    /// _org.antlr.v4.runtime.atn.PredictionMode#LL_EXACT_AMBIG_DETECTION_ is used.
+    /// reasons even when `PredictionMode.LL` or
+    /// `PredictionMode.LL_EXACT_AMBIG_DETECTION` is used.
     ///
     public var SLL_TotalLook: Int64 = 0
 
@@ -68,8 +68,8 @@ public class DecisionInfo: CustomStringConvertible {
     public var SLL_MaxLook: Int64 = 0
 
     ///
-    /// Gets the _org.antlr.v4.runtime.atn.LookaheadEventInfo_ associated with the event where the
-    /// _#SLL_MaxLook_ value was set.
+    /// Gets the `atn.LookaheadEventInfo` associated with the event where the
+    /// `SLL_MaxLook` value was set.
     ///
     public var SLL_MaxLookEvent: LookaheadEventInfo!
 
@@ -84,8 +84,8 @@ public class DecisionInfo: CustomStringConvertible {
     /// Gets the minimum lookahead required for any single LL prediction to
     /// complete for this decision. An LL prediction completes when the algorithm
     /// reaches a unique prediction, a conflict state (for
-    /// _org.antlr.v4.runtime.atn.PredictionMode#LL_, an ambiguity state (for
-    /// _org.antlr.v4.runtime.atn.PredictionMode#LL_EXACT_AMBIG_DETECTION_, or a syntax error.
+    /// `PredictionMode.LL`, an ambiguity state (for
+    /// `PredictionMode.LL_EXACT_AMBIG_DETECTION`, or a syntax error.
     ///
     public var LL_MinLook: Int64 = 0
 
@@ -93,19 +93,19 @@ public class DecisionInfo: CustomStringConvertible {
     /// Gets the maximum lookahead required for any single LL prediction to
     /// complete for this decision. An LL prediction completes when the algorithm
     /// reaches a unique prediction, a conflict state (for
-    /// _org.antlr.v4.runtime.atn.PredictionMode#LL_, an ambiguity state (for
-    /// _org.antlr.v4.runtime.atn.PredictionMode#LL_EXACT_AMBIG_DETECTION_, or a syntax error.
+    /// `PredictionMode.LL`, an ambiguity state (for
+    /// `PredictionMode.LL_EXACT_AMBIG_DETECTION`, or a syntax error.
     ///
     public var LL_MaxLook: Int64 = 0
 
     ///
-    /// Gets the _org.antlr.v4.runtime.atn.LookaheadEventInfo_ associated with the event where the
-    /// _#LL_MaxLook_ value was set.
+    /// Gets the `atn.LookaheadEventInfo` associated with the event where the
+    /// `LL_MaxLook` value was set.
     ///
     public var LL_MaxLookEvent: LookaheadEventInfo!
 
     ///
-    /// A collection of _org.antlr.v4.runtime.atn.ContextSensitivityInfo_ instances describing the
+    /// A collection of `atn.ContextSensitivityInfo` instances describing the
     /// context sensitivities encountered during LL prediction for this decision.
     ///
     /// - seealso: org.antlr.v4.runtime.atn.ContextSensitivityInfo
@@ -113,8 +113,8 @@ public class DecisionInfo: CustomStringConvertible {
     public final var contextSensitivities: Array<ContextSensitivityInfo> = Array<ContextSensitivityInfo>()
 
     ///
-    /// A collection of _org.antlr.v4.runtime.atn.ErrorInfo_ instances describing the parse errors
-    /// identified during calls to _org.antlr.v4.runtime.atn.ParserATNSimulator#adaptivePredict_ for
+    /// A collection of `atn.ErrorInfo` instances describing the parse errors
+    /// identified during calls to `ParserATNSimulator.adaptivePredict` for
     /// this decision.
     ///
     /// - seealso: org.antlr.v4.runtime.atn.ErrorInfo
@@ -122,7 +122,7 @@ public class DecisionInfo: CustomStringConvertible {
     public final var errors: Array<ErrorInfo> = Array<ErrorInfo>()
 
     ///
-    /// A collection of _org.antlr.v4.runtime.atn.AmbiguityInfo_ instances describing the
+    /// A collection of `atn.AmbiguityInfo` instances describing the
     /// ambiguities encountered during LL prediction for this decision.
     ///
     /// - seealso: org.antlr.v4.runtime.atn.AmbiguityInfo
@@ -130,7 +130,7 @@ public class DecisionInfo: CustomStringConvertible {
     public final var ambiguities: Array<AmbiguityInfo> = Array<AmbiguityInfo>()
 
     ///
-    /// A collection of _org.antlr.v4.runtime.atn.PredicateEvalInfo_ instances describing the
+    /// A collection of `atn.PredicateEvalInfo` instances describing the
     /// results of evaluating individual predicates during prediction for this
     /// decision.
     ///
@@ -173,11 +173,11 @@ public class DecisionInfo: CustomStringConvertible {
     /// state, resulting in fallback to LL prediction.
     ///
     /// Note that this value is not related to whether or not
-    /// _org.antlr.v4.runtime.atn.PredictionMode#SLL_ may be used successfully with a particular
+    /// `PredictionMode.SLL` may be used successfully with a particular
     /// grammar. If the ambiguity resolution algorithm applied to the SLL
     /// conflicts for this decision produce the same result as LL prediction for
-    /// this decision, _org.antlr.v4.runtime.atn.PredictionMode#SLL_ would produce the same overall
-    /// parsing result as _org.antlr.v4.runtime.atn.PredictionMode#LL_.
+    /// this decision, `PredictionMode.SLL` would produce the same overall
+    /// parsing result as `PredictionMode.LL`.
     ///
     public var LL_Fallback: Int64 = 0
 
@@ -212,7 +212,7 @@ public class DecisionInfo: CustomStringConvertible {
     public var LL_DFATransitions: Int64 = 0
 
     ///
-    /// Constructs a new instance of the _org.antlr.v4.runtime.atn.DecisionInfo_ class to contain
+    /// Constructs a new instance of the `atn.DecisionInfo` class to contain
     /// statistics for a particular decision.
     ///
     /// - parameter decision: The decision number

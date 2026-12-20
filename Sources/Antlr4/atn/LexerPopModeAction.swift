@@ -5,10 +5,10 @@
 ///
 
 ///
-/// Implements the `popMode` lexer action by calling _org.antlr.v4.runtime.Lexer#popMode_.
+/// Implements the `popMode` lexer action by calling `Lexer.popMode`.
 ///
 /// The `popMode` command does not have any parameters, so this action is
-/// implemented as a singleton instance exposed by _#INSTANCE_.
+/// implemented as a singleton instance exposed by `INSTANCE`.
 ///
 /// -  Sam Harwell
 /// -  4.2
@@ -28,7 +28,7 @@ public final class LexerPopModeAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#popMode_.
+    /// - returns: This method returns `LexerActionType.popMode`.
     ///
     override public func getActionType() -> LexerActionType {
         LexerActionType.popMode
@@ -45,7 +45,7 @@ public final class LexerPopModeAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#popMode_.
+    /// This action is implemented by calling `Lexer.popMode`.
     ///
     public override func execute(_ lexer: Lexer) throws {
         try lexer.popMode()

@@ -149,35 +149,35 @@
 ///
 /// All instances of the same parser share the same decision DFAs through a
 /// static field. Each instance gets its own ATN simulator but they share the
-/// same _#decisionToDFA_ field. They also share a
-/// _org.antlr.v4.runtime.atn.PredictionContextCache_ object that makes sure that all
-/// _org.antlr.v4.runtime.atn.PredictionContext_ objects are shared among the DFA states. This makes
+/// same `decisionToDFA` field. They also share a
+/// `atn.PredictionContextCache` object that makes sure that all
+/// `atn.PredictionContext` objects are shared among the DFA states. This makes
 /// a big size difference.
 ///
 ///
 /// __THREAD SAFETY__
 ///
 ///
-/// The _org.antlr.v4.runtime.atn.ParserATNSimulator_ locks on the _#decisionToDFA_ field when
-/// it adds a new DFA object to that array. _#addDFAEdge_
+/// The `atn.ParserATNSimulator` locks on the `decisionToDFA` field when
+/// it adds a new DFA object to that array. `addDFAEdge`
 /// locks on the DFA for the current decision when setting the
-/// _org.antlr.v4.runtime.dfa.DFAState#edges_ field. _#addDFAState_ locks on
+/// `.DFAState.edges` field. `addDFAState` locks on
 /// the DFA for the current decision when looking up a DFA state to see if it
 /// already exists. We must make sure that all requests to add DFA states that
 /// are equivalent result in the same shared DFA object. This is because lots of
 /// threads will be trying to update the DFA at once. The
-/// _#addDFAState_ method also locks inside the DFA lock
+/// `addDFAState` method also locks inside the DFA lock
 /// but this time on the shared context cache when it rebuilds the
-/// configurations' _org.antlr.v4.runtime.atn.PredictionContext_ objects using cached
+/// configurations' `atn.PredictionContext` objects using cached
 /// subgraphs/nodes. No other locking occurs, even during DFA simulation. This is
 /// safe as long as we can guarantee that all threads referencing
-/// `s.edge[t]` get the same physical target _org.antlr.v4.runtime.dfa.DFAState_, or
+/// `s.edge[t]` get the same physical target `dfa.DFAState`, or
 /// `null`. Once into the DFA, the DFA simulation does not reference the
-/// _org.antlr.v4.runtime.dfa.DFA#states_ map. It follows the _org.antlr.v4.runtime.dfa.DFAState#edges_ field to new
-/// targets. The DFA simulator will either find _org.antlr.v4.runtime.dfa.DFAState#edges_ to be
+/// `.DFA.states` map. It follows the `.DFAState.edges` field to new
+/// targets. The DFA simulator will either find `.DFAState.edges` to be
 /// `null`, to be non-`null` and `dfa.edges[t]` null, or
 /// `dfa.edges[t]` to be non-null. The
-/// _#addDFAEdge_ method could be racing to set the field
+/// `addDFAEdge` method could be racing to set the field
 /// but in either case the DFA simulator works; if `null`, and requests ATN
 /// simulation. It could also race trying to get `dfa.edges[t]`, but either
 /// way it will work because it's not doing a test and set operation.
@@ -190,11 +190,11 @@
 /// Sam pointed out that if SLL does not give a syntax error, then there is no
 /// point in doing full LL, which is slower. We only have to try LL if we get a
 /// syntax error. For maximum speed, Sam starts the parser set to pure SLL
-/// mode with the _org.antlr.v4.runtime.BailErrorStrategy_:
+/// mode with the `BailErrorStrategy`:
 ///
 ///
 /// parser._org.antlr.v4.runtime.Parser#getInterpreter() getInterpreter()_._#setPredictionMode setPredictionMode_`(`_PredictionMode#SLL_`)`;
-/// parser._org.antlr.v4.runtime.Parser#setErrorHandler setErrorHandler_(new _org.antlr.v4.runtime.BailErrorStrategy_());
+/// parser._org.antlr.v4.runtime.Parser#setErrorHandler setErrorHandler_(new `BailErrorStrategy`());
 ///
 ///
 ///
@@ -569,7 +569,7 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     /// - returns: The computed target DFA state for the given input symbol
     /// `t`. If `t` does not lead to a valid DFA state, this method
-    /// returns _#ERROR_.
+    /// returns `ERROR`.
     ///
    func computeTargetState(_ dfa: DFA, _ previousD: DFAState, _ t: Int) throws -> DFAState {
         guard let reach = try computeReachSet(previousD.configs, t, false) else {
@@ -909,12 +909,12 @@ open class ParserATNSimulator: ATNSimulator {
 
     ///
     /// Return a configuration set containing only the configurations from
-    /// `configs` which are in a _org.antlr.v4.runtime.atn.RuleStopState_. If all
+    /// `configs` which are in a `atn.RuleStopState`. If all
     /// configurations in `configs` are already in a rule stop state, this
     /// method simply returns `configs`.
     ///
     /// When `lookToEndOfRule` is true, this method uses
-    /// _org.antlr.v4.runtime.atn.ATN#nextTokens_ for each configuration in `configs` which is
+    /// `ATN.nextTokens` for each configuration in `configs` which is
     /// not already in a rule stop state to see if a rule stop state is reachable
     /// from the configuration via epsilon-only transitions.
     ///
@@ -1055,14 +1055,14 @@ open class ParserATNSimulator: ATNSimulator {
 
     ///
     /// This method transforms the start state computed by
-    /// _#computeStartState_ to the special start state used by a
+    /// `computeStartState` to the special start state used by a
     /// precedence DFA for a particular precedence value. The transformation
     /// process applies the following changes to the start state's configuration
     /// set.
     ///
     /// * Evaluate the precedence predicates for each configuration using
-    /// _org.antlr.v4.runtime.atn.SemanticContext#evalPrecedence_.
-    /// * When _org.antlr.v4.runtime.atn.ATNConfig#isPrecedenceFilterSuppressed_ is `false`,
+    /// `SemanticContext.evalPrecedence`.
+    /// * When `ATNConfig.isPrecedenceFilterSuppressed` is `false`,
     /// remove all configurations which predict an alternative greater than 1,
     /// for which another configuration that predicts alternative 1 is in the
     /// same ATN state with the same prediction context. This transformation is
@@ -1077,7 +1077,7 @@ open class ParserATNSimulator: ATNSimulator {
     /// in a state that is also reachable via alternative 1 is by nesting calls
     /// to the left-recursive rule, with the outer calls not being at the
     /// preferred precedence level. The
-    /// _org.antlr.v4.runtime.atn.ATNConfig#isPrecedenceFilterSuppressed_ property marks ATN
+    /// `ATNConfig.isPrecedenceFilterSuppressed` property marks ATN
     /// configurations which do not meet this condition, and therefore are not
     /// eligible for elimination during the filtering process.
     ///
@@ -1098,10 +1098,10 @@ open class ParserATNSimulator: ATNSimulator {
     /// from being eliminated by the filter.
     ///
     /// - parameter configs: The configuration set computed by
-    /// _#computeStartState_ as the start state for the DFA.
+    /// `computeStartState` as the start state for the DFA.
     /// - returns: The transformed configuration set representing the start state
     /// for a precedence DFA at a particular precedence level (determined by
-    /// calling _org.antlr.v4.runtime.Parser#getPrecedence_).
+    /// calling `Parser.getPrecedence`).
     ///
     final internal func applyPrecedenceFilter(_ configs: ATNConfigSet) throws -> ATNConfigSet {
         try configs.applyPrecedenceFilter(&mergeCache,parser,_outerContext)
@@ -1168,13 +1168,13 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     /// This method is used to improve the localization of error messages by
     /// choosing an alternative rather than throwing a
-    /// _org.antlr.v4.runtime.NoViableAltException_ in particular prediction scenarios where the
-    /// _#ERROR_ state was reached during ATN simulation.
+    /// `NoViableAltException` in particular prediction scenarios where the
+    /// `ERROR` state was reached during ATN simulation.
     ///
     /// The default implementation of this method uses the following
     /// algorithm to identify an ATN configuration which successfully parsed the
     /// decision entry rule. Choosing such an alternative ensures that the
-    /// _org.antlr.v4.runtime.ParserRuleContext_ returned by the calling rule will be complete
+    /// `ParserRuleContext` returned by the calling rule will be complete
     /// and valid, and the syntax error will be reported later at a more
     /// localized location.
     ///
@@ -1182,28 +1182,28 @@ open class ParserATNSimulator: ATNSimulator {
     /// they are semantically valid if predicated, return the min associated alt.
     /// * Else, if a semantically invalid but syntactically valid path exist
     /// or paths exist, return the minimum associated alt.
-    /// * Otherwise, return _org.antlr.v4.runtime.atn.ATN#INVALID_ALT_NUMBER_.
+    /// * Otherwise, return `ATN.INVALID_ALT_NUMBER`.
     ///
     /// In some scenarios, the algorithm described above could predict an
-    /// alternative which will result in a _org.antlr.v4.runtime.FailedPredicateException_ in
+    /// alternative which will result in a `FailedPredicateException` in
     /// the parser. Specifically, this could occur if the __only__ configuration
     /// capable of successfully parsing to the end of the decision rule is
     /// blocked by a semantic predicate. By choosing this alternative within
-    /// _#adaptivePredict_ instead of throwing a
-    /// _org.antlr.v4.runtime.NoViableAltException_, the resulting
-    /// _org.antlr.v4.runtime.FailedPredicateException_ in the parser will identify the specific
+    /// `adaptivePredict` instead of throwing a
+    /// `NoViableAltException`, the resulting
+    /// `FailedPredicateException` in the parser will identify the specific
     /// predicate which is preventing the parser from successfully parsing the
     /// decision rule, which helps developers identify and correct logic errors
     /// in semantic predicates.
     ///
     /// - parameter configs: The ATN configurations which were valid immediately before
-    /// the _#ERROR_ state was reached
+    /// the `ERROR` state was reached
     /// - parameter outerContext: The is the \gamma_0 initial parser context from the paper
     /// or the parser stack at the instant before prediction commences.
     ///
-    /// - returns: The value to return from _#adaptivePredict_, or
-    /// _org.antlr.v4.runtime.atn.ATN#INVALID_ALT_NUMBER_ if a suitable alternative was not
-    /// identified and _#adaptivePredict_ should report an error instead.
+    /// - returns: The value to return from `adaptivePredict`, or
+    /// `ATN.INVALID_ALT_NUMBER` if a suitable alternative was not
+    /// identified and `adaptivePredict` should report an error instead.
     ///
     final internal func getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule(
         _ configs: ATNConfigSet,
@@ -1298,10 +1298,10 @@ open class ParserATNSimulator: ATNSimulator {
     /// evaluate the following but it may change in the future:
     ///
     /// * Precedence predicates (represented by
-    /// _org.antlr.v4.runtime.atn.SemanticContext.PrecedencePredicate_) are not currently evaluated
+    /// `atn.SemanticContext.PrecedencePredicate`) are not currently evaluated
     /// through this method.
-    /// * Operator predicates (represented by _org.antlr.v4.runtime.atn.SemanticContext.AND_ and
-    /// _org.antlr.v4.runtime.atn.SemanticContext.OR_) are evaluated as a single semantic
+    /// * Operator predicates (represented by `atn.SemanticContext.AND` and
+    /// `atn.SemanticContext.OR`) are evaluated as a single semantic
     /// context, rather than evaluating the operands individually.
     /// Implementations which require evaluation results from individual
     /// predicates should override this method to explicitly handle evaluation of
@@ -1824,7 +1824,7 @@ open class ParserATNSimulator: ATNSimulator {
     /// Gets a _java.util.BitSet_ containing the alternatives in `configs`
     /// which are part of one or more conflicting alternative subsets.
     ///
-    /// - parameter configs: The _org.antlr.v4.runtime.atn.ATNConfigSet_ to analyze.
+    /// - parameter configs: The `atn.ATNConfigSet` to analyze.
     /// - returns: The alternatives in `configs` which are part of one or more
     /// conflicting alternative subsets. If `configs` does not contain any
     /// conflicting subsets, this method returns an empty _java.util.BitSet_.
@@ -1941,21 +1941,21 @@ open class ParserATNSimulator: ATNSimulator {
 
     ///
     /// Add an edge to the DFA, if possible. This method calls
-    /// _#addDFAState_ to ensure the `to` state is present in the
+    /// `addDFAState` to ensure the `to` state is present in the
     /// DFA. If `from` is `null`, or if `t` is outside the
     /// range of edges that can be represented in the DFA tables, this method
     /// returns without adding the edge to the DFA.
     ///
     /// If `to` is `null`, this method returns `null`.
-    /// Otherwise, this method returns the _org.antlr.v4.runtime.dfa.DFAState_ returned by calling
-    /// _#addDFAState_ for the `to` state.
+    /// Otherwise, this method returns the `dfa.DFAState` returned by calling
+    /// `addDFAState` for the `to` state.
     ///
     /// - parameter dfa: The DFA
     /// - parameter from: The source state for the edge
     /// - parameter t: The input symbol
     /// - parameter to: The target state for the edge
     ///
-    /// - returns: the result of calling _#addDFAState_ on `to`
+    /// - returns: the result of calling `addDFAState` on `to`
     ///
     @discardableResult
     private final func addDFAEdge(
@@ -1993,7 +1993,7 @@ open class ParserATNSimulator: ATNSimulator {
     /// is already in the DFA, the existing state is returned. Otherwise this
     /// method returns `D` after adding it to the DFA.
     ///
-    /// If `D` is _#ERROR_, this method returns _#ERROR_ and
+    /// If `D` is `ERROR`, this method returns `ERROR` and
     /// does not change the DFA.
     ///
     /// - parameter dfa: The dfa

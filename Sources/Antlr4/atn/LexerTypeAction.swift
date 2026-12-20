@@ -5,7 +5,7 @@
 ///
 
 ///
-/// Implements the `type` lexer action by calling _org.antlr.v4.runtime.Lexer#setType_
+/// Implements the `type` lexer action by calling `Lexer.setType`
 /// with the assigned type.
 ///
 /// -  Sam Harwell
@@ -16,7 +16,7 @@ public class LexerTypeAction: LexerAction, CustomStringConvertible {
 
     ///
     /// Constructs a new `type` action with the specified token type value.
-    /// - parameter type: The type to assign to the token using _org.antlr.v4.runtime.Lexer#setType_.
+    /// - parameter type: The type to assign to the token using `Lexer.setType`.
     ///
     public init(_ type: Int) {
         self.type = type
@@ -32,7 +32,7 @@ public class LexerTypeAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#TYPE_.
+    /// - returns: This method returns `LexerActionType.TYPE`.
     ///
     public override func getActionType() -> LexerActionType {
         LexerActionType.type
@@ -49,8 +49,8 @@ public class LexerTypeAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#setType_ with the
-    /// value provided by _#getType_.
+    /// This action is implemented by calling `Lexer.setType` with the
+    /// value provided by `getType`.
     ///
     public override func execute(_ lexer: Lexer) {
         lexer.setType(type)

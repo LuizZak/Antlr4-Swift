@@ -20,7 +20,7 @@ public protocol IntSet {
     mutating func add(_ el: Int)
 
     ///
-    /// Modify the current _org.antlr.v4.runtime.misc.IntSet_ object to contain all elements that are
+    /// Modify the current `misc.IntSet` object to contain all elements that are
     /// present in itself, the specified `set`, or both.
     ///
     /// - parameter set: The set to add to the current set. A `null` argument is
@@ -32,21 +32,21 @@ public protocol IntSet {
     mutating func addAll(_ set: IntSet?) -> IntSet
 
     ///
-    /// Return a new _org.antlr.v4.runtime.misc.IntSet_ object containing all elements that are
+    /// Return a new `misc.IntSet` object containing all elements that are
     /// present in both the current set and the specified set `a`.
     ///
     /// - parameter a: The set to intersect with the current set. A `null`
     /// argument is treated as though it were an empty set.
-    /// - returns: A new _org.antlr.v4.runtime.misc.IntSet_ instance containing the intersection of the
+    /// - returns: A new `misc.IntSet` instance containing the intersection of the
     /// current set and `a`. The value `null` may be returned in
     /// place of an empty result set.
     ///
     func and(_ a: IntSet?) -> IntSet?
 
     ///
-    /// Return a new _org.antlr.v4.runtime.misc.IntSet_ object containing all elements that are
+    /// Return a new `misc.IntSet` object containing all elements that are
     /// present in `elements` but not present in the current set. The
-    /// following expressions are equivalent for input non-null _org.antlr.v4.runtime.misc.IntSet_
+    /// following expressions are equivalent for input non-null `misc.IntSet`
     /// instances `x` and `y`.
     ///
     /// * `x.complement(y)`
@@ -54,40 +54,40 @@ public protocol IntSet {
     ///
     /// - parameter elements: The set to compare with the current set. A `null`
     /// argument is treated as though it were an empty set.
-    /// - returns: A new _org.antlr.v4.runtime.misc.IntSet_ instance containing the elements present in
+    /// - returns: A new `misc.IntSet` instance containing the elements present in
     /// `elements` but not present in the current set. The value
     /// `null` may be returned in place of an empty result set.
     ///
     func complement(_ elements: IntSet?) -> IntSet?
 
     ///
-    /// Return a new _org.antlr.v4.runtime.misc.IntSet_ object containing all elements that are
+    /// Return a new `misc.IntSet` object containing all elements that are
     /// present in the current set, the specified set `a`, or both.
     ///
     ///
     /// This method is similar to _#addAll(org.antlr.v4.runtime.misc.IntSet)_, but returns a new
-    /// _org.antlr.v4.runtime.misc.IntSet_ instance instead of modifying the current set.
+    /// `misc.IntSet` instance instead of modifying the current set.
     ///
     /// - parameter a: The set to union with the current set. A `null` argument
     /// is treated as though it were an empty set.
-    /// - returns: A new _org.antlr.v4.runtime.misc.IntSet_ instance containing the union of the current
+    /// - returns: A new `misc.IntSet` instance containing the union of the current
     /// set and `a`. The value `null` may be returned in place of an
     /// empty result set.
     ///
     func or(_ a: IntSet) -> IntSet
 
     ///
-    /// Return a new _org.antlr.v4.runtime.misc.IntSet_ object containing all elements that are
+    /// Return a new `misc.IntSet` object containing all elements that are
     /// present in the current set but not present in the input set `a`.
     /// The following expressions are equivalent for input non-null
-    /// _org.antlr.v4.runtime.misc.IntSet_ instances `x` and `y`.
+    /// `misc.IntSet` instances `x` and `y`.
     ///
     /// * `y.subtract(x)`
     /// * `x.complement(y)`
     ///
     /// - parameter a: The set to compare with the current set. A `null`
     /// argument is treated as though it were an empty set.
-    /// - returns: A new _org.antlr.v4.runtime.misc.IntSet_ instance containing the elements present in
+    /// - returns: A new `misc.IntSet` instance containing the elements present in
     /// `elements` but not present in the current set. The value
     /// `null` may be returned in place of an empty result set.
     ///
@@ -110,11 +110,11 @@ public protocol IntSet {
     func isNil() -> Bool
 
     ///
-    /// Returns the single value contained in the set, if _#size_ is 1;
-    /// otherwise, returns _org.antlr.v4.runtime.Token#INVALID_TYPE_.
+    /// Returns the single value contained in the set, if `size` is 1;
+    /// otherwise, returns `Token.INVALID_TYPE`.
     ///
-    /// - returns: the single value contained in the set, if _#size_ is 1;
-    /// otherwise, returns _org.antlr.v4.runtime.Token#INVALID_TYPE_.
+    /// - returns: the single value contained in the set, if `size` is 1;
+    /// otherwise, returns `Token.INVALID_TYPE`.
     ///
     func getSingleElement() -> Int
 

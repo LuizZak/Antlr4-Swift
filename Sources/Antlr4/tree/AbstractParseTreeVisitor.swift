@@ -10,7 +10,7 @@ open class AbstractParseTreeVisitor<T>: ParseTreeVisitor<T> {
     }
 
     ///
-    /// The default implementation calls _org.antlr.v4.runtime.tree.ParseTree#accept_ on the
+    /// The default implementation calls `.ParseTree.accept` on the
     /// specified tree.
     ///
     open override func visit(_ tree: ParseTree) -> T? {
@@ -80,17 +80,17 @@ open class AbstractParseTreeVisitor<T>: ParseTreeVisitor<T> {
 
     ///
     /// Aggregates the results of visiting multiple children of a node. After
-    /// either all children are visited or _#shouldVisitNextChild_ returns
+    /// either all children are visited or `shouldVisitNextChild` returns
     /// `false`, the aggregate value is returned as the result of
-    /// _#visitChildren_.
+    /// `visitChildren`.
     ///
     /// The default implementation returns `nextResult`, meaning
-    /// _#visitChildren_ will return the result of the last child visited
+    /// `visitChildren` will return the result of the last child visited
     /// (or return the initial value if the node has no children).
     ///
     /// - Parameter aggregate: The previous aggregate value. In the default
     /// implementation, the aggregate value is initialized to
-    /// _#defaultResult_, which is passed as the `aggregate` argument
+    /// `defaultResult`, which is passed as the `aggregate` argument
     /// to this method after the first child node is visited.
     /// - Parameter nextResult: The result of the immediately preceeding call to visit
     /// a child node.
@@ -103,10 +103,10 @@ open class AbstractParseTreeVisitor<T>: ParseTreeVisitor<T> {
 
     ///
     /// This method is called after visiting each child in
-    /// _#visitChildren_. This method is first called before the first
+    /// `visitChildren`. This method is first called before the first
     /// child is visited; at that point `currentResult` will be the initial
     /// value (in the default implementation, the initial value is returned by a
-    /// call to _#defaultResult_. This method is not called after the last
+    /// call to `defaultResult`. This method is not called after the last
     /// child is visited.
     ///
     /// The default implementation always returns `true`, indicating that
@@ -116,14 +116,14 @@ open class AbstractParseTreeVisitor<T>: ParseTreeVisitor<T> {
     /// child has the potential to determine the result of the visit operation as
     /// a whole.
     ///
-    /// - Parameter node: The _org.antlr.v4.runtime.tree.RuleNode_ whose children are currently being
+    /// - Parameter node: The `tree.RuleNode` whose children are currently being
     /// visited.
     /// - Parameter currentResult: The current aggregate result of the children visited
     /// to the current point.
     ///
     /// - Returns: `true` to continue visiting children. Otherwise return
     /// `false` to stop visiting children and immediately return the
-    /// current aggregate result from _#visitChildren_.
+    /// current aggregate result from `visitChildren`.
     ///
     open func shouldVisitNextChild(_ node: RuleNode, _ currentResult: T?) -> Bool {
         true

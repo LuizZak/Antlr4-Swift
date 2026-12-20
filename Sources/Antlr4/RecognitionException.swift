@@ -11,7 +11,7 @@
 ///
 public class RecognitionException {
     ///
-    /// The _org.antlr.v4.runtime.Recognizer_ where this exception originated.
+    /// The `Recognizer` where this exception originated.
     ///
     private final var recognizer: RecognizerProtocol?
 
@@ -20,8 +20,8 @@ public class RecognitionException {
     private final var input: IntStream?
 
     ///
-    /// The current _org.antlr.v4.runtime.Token_ when an error occurred. Since not all streams
-    /// support accessing symbols by index, we have to track the _org.antlr.v4.runtime.Token_
+    /// The current `Token` when an error occurred. Since not all streams
+    /// support accessing symbols by index, we have to track the `Token`
     /// instance itself.
     ///
     private var offendingToken: Token!
@@ -48,9 +48,9 @@ public class RecognitionException {
 
     ///
     /// Get the ATN state number the parser was in at the time the error
-    /// occurred. For _org.antlr.v4.runtime.NoViableAltException_ and
-    /// _org.antlr.v4.runtime.LexerNoViableAltException_ exceptions, this is the
-    /// _org.antlr.v4.runtime.atn.DecisionState_ number. For others, it is the state whose outgoing
+    /// occurred. For `NoViableAltException` and
+    /// `LexerNoViableAltException` exceptions, this is the
+    /// `atn.DecisionState` number. For others, it is the state whose outgoing
     /// edge we couldn't match.
     ///
     /// If the state number is not known, this method returns -1.
@@ -82,11 +82,11 @@ public class RecognitionException {
     }
 
     ///
-    /// Gets the _org.antlr.v4.runtime.RuleContext_ at the time this exception was thrown.
+    /// Gets the `RuleContext` at the time this exception was thrown.
     ///
     /// If the context is not available, this method returns `null`.
     ///
-    /// - Returns: The _org.antlr.v4.runtime.RuleContext_ at the time this exception was thrown.
+    /// - Returns: The `RuleContext` at the time this exception was thrown.
     /// If the context is not available, this method returns `null`.
     ///
     public func getCtx() -> RuleContext? {
@@ -120,7 +120,7 @@ public class RecognitionException {
     }
 
     ///
-    /// Gets the _org.antlr.v4.runtime.Recognizer_ where this exception occurred.
+    /// Gets the `Recognizer` where this exception occurred.
     ///
     /// If the recognizer is not available, this method returns `null`.
     ///

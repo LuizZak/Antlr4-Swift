@@ -5,31 +5,31 @@
 ///
 
 ///
-/// Provides an implementation of _org.antlr.v4.runtime.TokenSource_ as a wrapper around a list
-/// of _org.antlr.v4.runtime.Token_ objects.
+/// Provides an implementation of `TokenSource` as a wrapper around a list
+/// of `Token` objects.
 ///
-/// If the final token in the list is an _org.antlr.v4.runtime.Token#EOF_ token, it will be used
-/// as the EOF token for every call to _#nextToken_ after the end of the
+/// If the final token in the list is an `Token.EOF` token, it will be used
+/// as the EOF token for every call to `nextToken` after the end of the
 /// list is reached. Otherwise, an EOF token will be created.
 ///
 public class ListTokenSource: TokenSource {
     ///
-    /// The wrapped collection of _org.antlr.v4.runtime.Token_ objects to return.
+    /// The wrapped collection of `Token` objects to return.
     ///
     internal let tokens: [Token]
 
     ///
     /// The name of the input source. If this value is `null`, a call to
-    /// _#getSourceName_ should return the source name used to create the
-    /// the next token in _#tokens_ (or the previous token if the end of
+    /// `getSourceName` should return the source name used to create the
+    /// the next token in `tokens` (or the previous token if the end of
     /// the input has been reached).
     ///
     private let sourceName: String?
 
     ///
-    /// The index into _#tokens_ of token to return by the next call to
-    /// _#nextToken_. The end of the input is indicated by this value
-    /// being greater than or equal to the number of items in _#tokens_.
+    /// The index into `tokens` of token to return by the next call to
+    /// `nextToken`. The end of the input is indicated by this value
+    /// being greater than or equal to the number of items in `tokens`.
     ///
     internal var i = 0
 
@@ -39,31 +39,31 @@ public class ListTokenSource: TokenSource {
     internal var eofToken: Token?
 
     ///
-    /// This is the backing field for _#getTokenFactory_ and
+    /// This is the backing field for `getTokenFactory` and
     /// _setTokenFactory_.
     ///
     private var _factory = CommonTokenFactory.DEFAULT
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.ListTokenSource_ instance from the specified
-    /// collection of _org.antlr.v4.runtime.Token_ objects.
+    /// Constructs a new `ListTokenSource` instance from the specified
+    /// collection of `Token` objects.
     ///
-    /// - parameter tokens: The collection of _org.antlr.v4.runtime.Token_ objects to provide as a
-    /// _org.antlr.v4.runtime.TokenSource_.
+    /// - parameter tokens: The collection of `Token` objects to provide as a
+    /// `TokenSource`.
     ///
     public convenience init(_ tokens: [Token]) {
         self.init(tokens, nil)
     }
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.ListTokenSource_ instance from the specified
-    /// collection of _org.antlr.v4.runtime.Token_ objects and source name.
+    /// Constructs a new `ListTokenSource` instance from the specified
+    /// collection of `Token` objects and source name.
     ///
-    /// - parameter tokens: The collection of _org.antlr.v4.runtime.Token_ objects to provide as a
-    /// _org.antlr.v4.runtime.TokenSource_.
-    /// - parameter sourceName: The name of the _org.antlr.v4.runtime.TokenSource_. If this value is
-    /// `null`, _#getSourceName_ will attempt to infer the name from
-    /// the next _org.antlr.v4.runtime.Token_ (or the previous token if the end of the input has
+    /// - parameter tokens: The collection of `Token` objects to provide as a
+    /// `TokenSource`.
+    /// - parameter sourceName: The name of the `TokenSource`. If this value is
+    /// `null`, `getSourceName` will attempt to infer the name from
+    /// the next `Token` (or the previous token if the end of the input has
     /// been reached).
     ///
     public init(_ tokens: [Token], _ sourceName: String?) {

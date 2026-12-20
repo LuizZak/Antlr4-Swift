@@ -11,7 +11,7 @@
 /// chunks in preparation for creating a token stream by
 /// _org.antlr.v4.runtime.tree.pattern.ParseTreePatternMatcher#tokenize(String)_. From there, we get a parse
 /// tree from with _org.antlr.v4.runtime.tree.pattern.ParseTreePatternMatcher#compile(String, int)_. These
-/// chunks are converted to _org.antlr.v4.runtime.tree.pattern.RuleTagToken_, _org.antlr.v4.runtime.tree.pattern.TokenTagToken_, or the
+/// chunks are converted to `tree.pattern.RuleTagToken`, `tree.pattern.TokenTagToken`, or the
 /// regular tokens of the text surrounding the tags.
 ///
 public class Chunk: Equatable {

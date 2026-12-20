@@ -37,7 +37,7 @@ public protocol TokenFactory {
 public class TokenSourceAndStream {
     ///
     /// An empty TokenSourceAndStream which is used as the default value of
-    /// _#source_ for tokens that do not have a source.
+    /// `source` for tokens that do not have a source.
     ///
     public static var EMPTY: TokenSourceAndStream {
         TokenSourceAndStream()

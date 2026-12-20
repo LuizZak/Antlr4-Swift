@@ -4,23 +4,23 @@
  */
 
 ///
-/// A _org.antlr.v4.runtime.Token_ object representing a token of a particular type; e.g.,
-/// `<ID>`. These tokens are created for _org.antlr.v4.runtime.tree.pattern.TagChunk_ chunks where the
+/// A `Token` object representing a token of a particular type; e.g.,
+/// `<ID>`. These tokens are created for `tree.pattern.TagChunk` chunks where the
 /// tag corresponds to a lexer rule or token type.
 ///
 public class TokenTagToken: CommonToken {
     ///
-    /// This is the backing field for _#getTokenName_.
+    /// This is the backing field for `getTokenName`.
     ///
     private let tokenName: String
 
     ///
-    /// This is the backing field for _#getLabel_.
+    /// This is the backing field for `getLabel`.
     ///
     private let label: String?
 
     ///
-    /// Constructs a new instance of _org.antlr.v4.runtime.tree.pattern.TokenTagToken_ for an unlabeled tag
+    /// Constructs a new instance of `tree.pattern.TokenTagToken` for an unlabeled tag
     /// with the specified token name and type.
     ///
     /// - Parameter tokenName: The token name.
@@ -31,7 +31,7 @@ public class TokenTagToken: CommonToken {
     }
 
     ///
-    /// Constructs a new instance of _org.antlr.v4.runtime.tree.pattern.TokenTagToken_ with the specified
+    /// Constructs a new instance of `tree.pattern.TokenTagToken` with the specified
     /// token name, type, and label.
     ///
     /// - Parameter tokenName: The token name.
@@ -66,7 +66,7 @@ public class TokenTagToken: CommonToken {
     ///
     ///
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.TokenTagToken_ returns the token tag
+    /// The implementation for `tree.pattern.TokenTagToken` returns the token tag
     /// formatted with `<` and `>` delimiters.
     ///
     override public func getText() -> String {
@@ -80,7 +80,7 @@ public class TokenTagToken: CommonToken {
     ///
     ///
     ///
-    /// The implementation for _org.antlr.v4.runtime.tree.pattern.TokenTagToken_ returns a string of the form
+    /// The implementation for `tree.pattern.TokenTagToken` returns a string of the form
     /// `tokenName:type`.
     ///
     override public var description: String {

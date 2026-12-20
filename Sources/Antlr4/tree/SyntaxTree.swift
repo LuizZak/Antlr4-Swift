@@ -9,12 +9,12 @@
 ///
 public protocol SyntaxTree: Tree {
     ///
-    /// Return an _org.antlr.v4.runtime.misc.Interval_ indicating the index in the
-    /// _org.antlr.v4.runtime.TokenStream_ of the first and last token associated with this
+    /// Return an `misc.Interval` indicating the index in the
+    /// `TokenStream` of the first and last token associated with this
     /// subtree. If this node is a leaf, then the interval represents a single
     /// token.
     ///
-    /// If source interval is unknown, this returns _org.antlr.v4.runtime.misc.Interval#INVALID_.
+    /// If source interval is unknown, this returns `.Interval.INVALID`.
     ///
     func getSourceInterval() -> Interval
 }

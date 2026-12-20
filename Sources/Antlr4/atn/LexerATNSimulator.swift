@@ -17,7 +17,7 @@ open class LexerATNSimulator: ATNSimulator {
     ///
     /// When we hit an accept state in either the DFA or the ATN, we
     /// have to notify the character stream to start buffering characters
-    /// via _org.antlr.v4.runtime.IntStream#mark_ and record the current state. The current sim state
+    /// via `IntStream.mark` and record the current state. The current sim state
     /// includes the current index into the input, the current line,
     /// and current character position in that line. Note that the Lexer is
     /// tracking the starting line and characterization of the token. These
@@ -264,7 +264,7 @@ open class LexerATNSimulator: ATNSimulator {
     ///
     /// - returns: The computed target DFA state for the given input symbol
     /// `t`. If `t` does not lead to a valid DFA state, this method
-    /// returns _#ERROR_.
+    /// returns `ERROR`.
     ///
     internal func computeTargetState(_ input: CharStream, _ s: DFAState, _ t: Int) throws -> DFAState {
         let reach = ATNConfigSet(true, isOrdered: true)
@@ -582,13 +582,13 @@ open class LexerATNSimulator: ATNSimulator {
     /// Evaluate a predicate specified in the lexer.
     ///
     /// If `speculative` is `true`, this method was called before
-    /// _#consume_ for the matched character. This method should call
-    /// _#consume_ before evaluating the predicate to ensure position
-    /// sensitive values, including _org.antlr.v4.runtime.Lexer#getText_, _org.antlr.v4.runtime.Lexer#getLine_,
-    /// and _org.antlr.v4.runtime.Lexer#getCharPositionInLine_, properly reflect the current
+    /// `consume` for the matched character. This method should call
+    /// `consume` before evaluating the predicate to ensure position
+    /// sensitive values, including `Lexer.getText`, `Lexer.getLine`,
+    /// and `Lexer.getCharPositionInLine`, properly reflect the current
     /// lexer state. This method should restore `input` and the simulator
     /// to the original state before returning (i.e. undo the actions made by the
-    /// call to _#consume_.
+    /// call to `consume`.
     ///
     /// - parameter input: The input stream.
     /// - parameter ruleIndex: The rule containing the predicate.

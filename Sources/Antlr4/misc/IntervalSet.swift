@@ -5,7 +5,7 @@
 ///
 
 ///
-/// This class implements the _org.antlr.v4.runtime.misc.IntSet_ backed by a sorted array of
+/// This class implements the `misc.IntSet` backed by a sorted array of
 /// non-overlapping intervals. It is particularly efficient for representing
 /// large collections of numbers, where the majority of elements appear as part
 /// of a sequential range of numbers that are all part of the set. For example,
@@ -408,7 +408,7 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
     /// Returns the maximum value contained in the set.
     ///
     /// - returns: the maximum value contained in the set. If the set is empty, this
-    /// method returns _org.antlr.v4.runtime.Token#INVALID_TYPE_.
+    /// method returns `Token.INVALID_TYPE`.
     ///
     public func getMaxElement() -> Int {
         if isNil() {
@@ -423,7 +423,7 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
     /// Returns the minimum value contained in the set.
     ///
     /// - returns: the minimum value contained in the set. If the set is empty, this
-    /// method returns _org.antlr.v4.runtime.Token#INVALID_TYPE_.
+    /// method returns `Token.INVALID_TYPE`.
     ///
     public func getMinElement() -> Int {
         if isNil() {

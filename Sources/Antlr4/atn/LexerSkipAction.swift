@@ -5,19 +5,18 @@
 ///
 
 ///
-/// Implements the `skip` lexer action by calling _org.antlr.v4.runtime.Lexer#skip_.
+/// Implements the `skip` lexer action by calling `Lexer.skip`.
 ///
 /// The `skip` command does not have any parameters, so this action is
-/// implemented as a singleton instance exposed by _#INSTANCE_.
+/// implemented as a singleton instance exposed by `INSTANCE`.
 ///
 /// -  Sam Harwell
 /// -  4.2
 ///
-public final class LexerSkipAction: LexerAction, CustomStringConvertible {
+public final class LexerSkipAction: LexerAction, CustomStringConvertible, @unchecked Sendable {
     ///
     /// Provides a singleton instance of this parameterless lexer action.
     ///
-    nonisolated(unsafe)
     public static let INSTANCE: LexerSkipAction = LexerSkipAction()
 
     ///
@@ -28,7 +27,7 @@ public final class LexerSkipAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns _org.antlr.v4.runtime.atn.LexerActionType#SKIP_.
+    /// - returns: This method returns `LexerActionType.SKIP`.
     ///
     override public func getActionType() -> LexerActionType {
         LexerActionType.skip
@@ -45,7 +44,7 @@ public final class LexerSkipAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling _org.antlr.v4.runtime.Lexer#skip_.
+    /// This action is implemented by calling `Lexer.skip`.
     ///
     override public func execute(_ lexer: Lexer) {
         lexer.skip()

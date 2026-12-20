@@ -11,7 +11,7 @@
 /// Note that we could record the parser call stack at the time this event
 /// occurred but in the presence of left recursive rules, the stack is kind of
 /// meaningless. It's better to look at the individual configurations for their
-/// individual stacks. Of course that is a _org.antlr.v4.runtime.atn.PredictionContext_ object
+/// individual stacks. Of course that is a `atn.PredictionContext` object
 /// not a parse tree node and so it does not have information about the extent
 /// (start...stop) of the various subtrees. Examining the stack tops of all
 /// configurations provide the return states for the rule invocations.

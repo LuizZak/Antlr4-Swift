@@ -17,12 +17,12 @@
 ///
 public class ErrorInfo: DecisionEventInfo {
     ///
-    /// Constructs a new instance of the _org.antlr.v4.runtime.atn.ErrorInfo_ class with the
+    /// Constructs a new instance of the `atn.ErrorInfo` class with the
     /// specified detailed syntax error information.
     ///
     /// - parameter decision: The decision number
     /// - parameter configs: The final configuration set reached during prediction
-    /// prior to reaching the _org.antlr.v4.runtime.atn.ATNSimulator#ERROR_ state
+    /// prior to reaching the `ATNSimulator.ERROR` state
     /// - parameter input: The input token stream
     /// - parameter startIndex: The start index for the current prediction
     /// - parameter stopIndex: The index at which the syntax error was identified

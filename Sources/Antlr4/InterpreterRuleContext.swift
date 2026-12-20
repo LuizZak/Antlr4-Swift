@@ -5,20 +5,20 @@
 ///
 
 ///
-/// This class extends _org.antlr.v4.runtime.ParserRuleContext_ by allowing the value of
-/// _#getRuleIndex_ to be explicitly set for the context.
+/// This class extends `ParserRuleContext` by allowing the value of
+/// `getRuleIndex` to be explicitly set for the context.
 ///
 ///
-/// _org.antlr.v4.runtime.ParserRuleContext_ does not include field storage for the rule index
+/// `ParserRuleContext` does not include field storage for the rule index
 /// since the context classes created by the code generator override the
-/// _#getRuleIndex_ method to return the correct value for that context.
+/// `getRuleIndex` method to return the correct value for that context.
 /// Since the parser interpreter does not use the context classes generated for a
 /// parser, this class (with slightly more memory overhead per node) is used to
 /// provide equivalent functionality.
 ///
 public class InterpreterRuleContext: ParserRuleContext {
     ///
-    /// This is the backing field for _#getRuleIndex_.
+    /// This is the backing field for `getRuleIndex`.
     ///
     private var ruleIndex: Int = -1
 
@@ -27,7 +27,7 @@ public class InterpreterRuleContext: ParserRuleContext {
     }
 
     ///
-    /// Constructs a new _org.antlr.v4.runtime.InterpreterRuleContext_ with the specified
+    /// Constructs a new `InterpreterRuleContext` with the specified
     /// parent, invoking state, and rule index.
     ///
     /// - parameter parent: The parent context.
@@ -48,8 +48,8 @@ public class InterpreterRuleContext: ParserRuleContext {
     }
 
     ///
-    /// Copy a _org.antlr.v4.runtime.ParserRuleContext_ or _org.antlr.v4.runtime.InterpreterRuleContext_
-    /// stack to a _org.antlr.v4.runtime.InterpreterRuleContext_ tree.
+    /// Copy a `ParserRuleContext` or `InterpreterRuleContext`
+    /// stack to a `InterpreterRuleContext` tree.
     /// Return _null_ if `ctx` is null.
     ///
     public static func fromParserRuleContext(_ ctx: ParserRuleContext?) -> InterpreterRuleContext? {

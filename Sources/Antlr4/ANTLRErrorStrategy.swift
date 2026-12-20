@@ -18,7 +18,7 @@
 /// * A predicate evaluated to false
 ///
 /// Implementations of this interface report syntax errors by calling
-/// _org.antlr.v4.runtime.Parser#notifyErrorListeners_.
+/// `Parser.notifyErrorListeners`.
 ///
 /// TODO: what to do about lexers
 ///
@@ -31,17 +31,17 @@ public protocol ANTLRErrorStrategy {
 
     ///
     /// This method is called when an unexpected symbol is encountered during an
-    /// inline match operation, such as _org.antlr.v4.runtime.Parser#match_. If the error
+    /// inline match operation, such as `Parser.match`. If the error
     /// strategy successfully recovers from the match failure, this method
-    /// returns the _org.antlr.v4.runtime.Token_ instance which should be treated as the
+    /// returns the `Token` instance which should be treated as the
     /// successful result of the match.
     ///
     /// This method handles the consumption of any tokens - the caller should
-    /// __not__ call _org.antlr.v4.runtime.Parser#consume_ after a successful recovery.
+    /// __not__ call `Parser.consume` after a successful recovery.
     ///
     /// Note that the calling code will not report an error if this method
     /// returns successfully. The error strategy implementation is responsible
-    /// for calling _org.antlr.v4.runtime.Parser#notifyErrorListeners_ as appropriate.
+    /// for calling `Parser.notifyErrorListeners` as appropriate.
     ///
     /// - parameter recognizer: the parser instance
     /// - throws: _RecognitionException_ if the error strategy was not able to
@@ -52,7 +52,7 @@ public protocol ANTLRErrorStrategy {
 
     ///
     /// This method is called to recover from exception `e`. This method is
-    /// called after _#reportError_ by the default exception handler
+    /// called after `reportError` by the default exception handler
     /// generated for a rule method.
     ///
     /// - seealso: #reportError
@@ -67,14 +67,14 @@ public protocol ANTLRErrorStrategy {
     ///
     /// This method provides the error handler with an opportunity to handle
     /// syntactic or semantic errors in the input stream before they result in a
-    /// _org.antlr.v4.runtime.RecognitionException_.
+    /// `RecognitionException`.
     ///
-    /// The generated code currently contains calls to _#sync_ after
+    /// The generated code currently contains calls to `sync` after
     /// entering the decision state of a closure block (`(...)*` or
     /// `(...)+`).
     ///
     /// For an implementation based on Jim Idle's "magic sync" mechanism, see
-    /// _org.antlr.v4.runtime.DefaultErrorStrategy#sync_.
+    /// `DefaultErrorStrategy.sync`.
     ///
     /// - seealso: org.antlr.v4.runtime.DefaultErrorStrategy#sync
     ///
@@ -87,7 +87,7 @@ public protocol ANTLRErrorStrategy {
 
     ///
     /// Tests whether or not recognizer} is in the process of recovering
-    /// from an error. In error recovery mode, _org.antlr.v4.runtime.Parser#consume_ adds
+    /// from an error. In error recovery mode, `Parser.consume` adds
     /// symbols to the parse tree by calling
     /// _Parser#createErrorNode(ParserRuleContext, Token)_ then
     /// _ParserRuleContext#addErrorNode(ErrorNode)_ instead of
@@ -108,7 +108,7 @@ public protocol ANTLRErrorStrategy {
     func reportMatch(_ recognizer: Parser)
 
     ///
-    /// Report any kind of _org.antlr.v4.runtime.RecognitionException_. This method is called by
+    /// Report any kind of `RecognitionException`. This method is called by
     /// the default exception handler generated for a rule method.
     ///
     /// - parameter recognizer: the parser instance

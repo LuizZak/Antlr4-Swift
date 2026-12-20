@@ -5,7 +5,7 @@
 ///
 
 ///
-/// Specialized _java.util.Set_`<`_org.antlr.v4.runtime.atn.ATNConfig_`>` that can track
+/// Specialized _java.util.Set_`<``atn.ATNConfig``>` that can track
 /// info about the set, with support for combining similar configurations using a
 /// graph-structured stack.
 ///
@@ -81,12 +81,12 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     ///
     /// Adding a new config means merging contexts with existing configs for
     /// `(s, i, pi, _)`, where `s` is the
-    /// _org.antlr.v4.runtime.atn.ATNConfig#state_, `i` is the _org.antlr.v4.runtime.atn.ATNConfig#alt_, and
-    /// `pi` is the _org.antlr.v4.runtime.atn.ATNConfig#semanticContext_. We use
+    /// `ATNConfig.state`, `i` is the `ATNConfig.alt`, and
+    /// `pi` is the `ATNConfig.semanticContext`. We use
     /// `(s,i,pi)` as key.
     ///
-    /// This method updates _#dipsIntoOuterContext_ and
-    /// _#hasSemanticContext_ when necessary.
+    /// This method updates `dipsIntoOuterContext` and
+    /// `hasSemanticContext` when necessary.
     ///
     /// - precondition: current set is not read-only.
     ///

@@ -5,12 +5,12 @@
 ///
 
 ///
-/// This default implementation of _org.antlr.v4.runtime.TokenFactory_ creates
-/// _org.antlr.v4.runtime.CommonToken_ objects.
+/// This default implementation of `TokenFactory` creates
+/// `CommonToken` objects.
 ///
 public class CommonTokenFactory: TokenFactory {
     ///
-    /// The default _org.antlr.v4.runtime.CommonTokenFactory_ instance.
+    /// The default `CommonTokenFactory` instance.
     ///
     ///
     /// This token factory does not explicitly copy token text when constructing
@@ -21,14 +21,14 @@ public class CommonTokenFactory: TokenFactory {
     }
 
     ///
-    /// Indicates whether _org.antlr.v4.runtime.CommonToken#setText_ should be called after
+    /// Indicates whether `CommonToken.setText` should be called after
     /// constructing tokens to explicitly set the text. This is useful for cases
     /// where the input stream might not be able to provide arbitrary substrings
     /// of text from the input after the lexer creates a token (e.g. the
-    /// implementation of _org.antlr.v4.runtime.CharStream#getText_ in
-    /// _org.antlr.v4.runtime.UnbufferedCharStream_ throws an
+    /// implementation of `CharStream.getText` in
+    /// `UnbufferedCharStream` throws an
     /// _UnsupportedOperationException_). Explicitly setting the token text
-    /// allows _org.antlr.v4.runtime.Token#getText_ to be called at any time regardless of the
+    /// allows `Token.getText` to be called at any time regardless of the
     /// input stream implementation.
     ///
     ///
@@ -38,25 +38,25 @@ public class CommonTokenFactory: TokenFactory {
     internal let copyText: Bool
 
     ///
-    /// Constructs a _org.antlr.v4.runtime.CommonTokenFactory_ with the specified value for
-    /// _#copyText_.
+    /// Constructs a `CommonTokenFactory` with the specified value for
+    /// `copyText`.
     ///
     ///
-    /// When `copyText` is `false`, the _#DEFAULT_ instance
+    /// When `copyText` is `false`, the `DEFAULT` instance
     /// should be used instead of constructing a new instance.
     ///
-    /// - parameter copyText: The value for _#copyText_.
+    /// - parameter copyText: The value for `copyText`.
     ///
     public init(_ copyText: Bool) {
         self.copyText = copyText
     }
 
     ///
-    /// Constructs a _org.antlr.v4.runtime.CommonTokenFactory_ with _#copyText_ set to
+    /// Constructs a `CommonTokenFactory` with `copyText` set to
     /// `false`.
     ///
     ///
-    /// The _#DEFAULT_ instance should be used instead of calling this
+    /// The `DEFAULT` instance should be used instead of calling this
     /// directly.
     ///
     public convenience init() {

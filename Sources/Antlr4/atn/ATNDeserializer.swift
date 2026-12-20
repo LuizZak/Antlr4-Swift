@@ -309,8 +309,8 @@ public class ATNDeserializer {
     }
 
     ///
-    /// Analyze the _org.antlr.v4.runtime.atn.StarLoopEntryState_ states in the specified ATN to set
-    /// the _org.antlr.v4.runtime.atn.StarLoopEntryState#precedenceRuleDecision_ field to the
+    /// Analyze the `atn.StarLoopEntryState` states in the specified ATN to set
+    /// the `StarLoopEntryState.precedenceRuleDecision` field to the
     /// correct value.
     ///
     /// - parameter atn: The ATN.

@@ -36,7 +36,7 @@ public final class DFAState: Hashable, CustomStringConvertible {
 
     ///
     /// `edges[symbol]` points to target of symbol. Shift up by 1 so (-1)
-    /// _org.antlr.v4.runtime.Token#EOF_ maps to `edges[0]`.
+    /// `Token.EOF` maps to `edges[0]`.
     ///
     public internal(set) var edges: [DFAState?]!
 
@@ -44,8 +44,8 @@ public final class DFAState: Hashable, CustomStringConvertible {
 
     ///
     /// if accept state, what ttype do we match or alt do we predict?
-    /// This is set to _org.antlr.v4.runtime.atn.ATN#INVALID_ALT_NUMBER_ when _#predicates_`!=null` or
-    /// _#requiresFullContext_.
+    /// This is set to `ATN.INVALID_ALT_NUMBER` when `predicates``!=null` or
+    /// `requiresFullContext`.
     ///
     public internal(set) var prediction = ATN.INVALID_ALT_NUMBER
 
@@ -54,7 +54,7 @@ public final class DFAState: Hashable, CustomStringConvertible {
     ///
     /// Indicates that this state was created during SLL prediction that
     /// discovered a conflict between the configurations in the state. Future
-    /// _org.antlr.v4.runtime.atn.ParserATNSimulator#execATN_ invocations immediately jumped doing
+    /// `ParserATNSimulator.execATN` invocations immediately jumped doing
     /// full context prediction if this field is true.
     ///
     public internal(set) var requiresFullContext = false
@@ -62,15 +62,15 @@ public final class DFAState: Hashable, CustomStringConvertible {
     ///
     /// During SLL parsing, this is a list of predicates associated with the
     /// ATN configurations of the DFA state. When we have predicates,
-    /// _#requiresFullContext_ is `false` since full context prediction evaluates predicates
-    /// on-the-fly. If this is not null, then _#prediction_ is
-    /// _org.antlr.v4.runtime.atn.ATN#INVALID_ALT_NUMBER_.
+    /// `requiresFullContext` is `false` since full context prediction evaluates predicates
+    /// on-the-fly. If this is not null, then `prediction` is
+    /// `ATN.INVALID_ALT_NUMBER`.
     ///
-    /// We only use these for non-_#requiresFullContext_ but conflicting states. That
+    /// We only use these for non-`requiresFullContext` but conflicting states. That
     /// means we know from the context (it's $ or we don't dip into outer
     /// context) that it's an ambiguity not a conflict.
     ///
-    /// This list is computed by _org.antlr.v4.runtime.atn.ParserATNSimulator#predicateDFAState_.
+    /// This list is computed by `ParserATNSimulator.predicateDFAState`.
     ///
     public internal(set) var predicates: [PredPrediction]?
 
@@ -123,7 +123,7 @@ public final class DFAState: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// Two _org.antlr.v4.runtime.dfa.DFAState_ instances are equal if their ATN configuration sets
+    /// Two `dfa.DFAState` instances are equal if their ATN configuration sets
     /// are the same. This method is used to see if a state already exists.
     ///
     /// Because the number of alternatives and number of ATN configurations are
@@ -131,9 +131,9 @@ public final class DFAState: Hashable, CustomStringConvertible {
     /// This is necessary to show that the algorithm terminates.
     ///
     /// Cannot test the DFA state numbers here because in
-    /// _org.antlr.v4.runtime.atn.ParserATNSimulator#addDFAState_ we need to know if any other state
+    /// `ParserATNSimulator.addDFAState` we need to know if any other state
     /// exists that has this exact set of ATN configurations. The
-    /// _#stateNumber_ is irrelevant.
+    /// `stateNumber` is irrelevant.
     ///
     public static func == (lhs: DFAState, rhs: DFAState) -> Bool {
         if lhs === rhs {

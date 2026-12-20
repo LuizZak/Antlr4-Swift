@@ -20,7 +20,7 @@ open class ParseTreeVisitor<T> {
     ///
     /// Visit a parse tree, and return a user-defined result of the operation.
     ///
-    /// - Parameter tree: The _org.antlr.v4.runtime.tree.ParseTree_ to visit.
+    /// - Parameter tree: The `tree.ParseTree` to visit.
     /// - Returns: The result of visiting the parse tree.
     ///
     open func visit(_ tree: ParseTree) -> T? {
@@ -31,7 +31,7 @@ open class ParseTreeVisitor<T> {
     /// Visit the children of a node, and return a user-defined result of the
     /// operation.
     ///
-    /// - Parameter node: The _org.antlr.v4.runtime.tree.RuleNode_ whose children should be visited.
+    /// - Parameter node: The `tree.RuleNode` whose children should be visited.
     /// - Returns: The result of visiting the children of the node.
     ///
     open func visitChildren(_ node: RuleNode) -> T? {
@@ -41,7 +41,7 @@ open class ParseTreeVisitor<T> {
     ///
     /// Visit a terminal node, and return a user-defined result of the operation.
     ///
-    /// - Parameter node: The _org.antlr.v4.runtime.tree.TerminalNode_ to visit.
+    /// - Parameter node: The `tree.TerminalNode` to visit.
     /// - Returns: The result of visiting the node.
     ///
     open func visitTerminal(_ node: TerminalNode) -> T? {
@@ -51,7 +51,7 @@ open class ParseTreeVisitor<T> {
     ///
     /// Visit an error node, and return a user-defined result of the operation.
     ///
-    /// - Parameter node: The _org.antlr.v4.runtime.tree.ErrorNode_ to visit.
+    /// - Parameter node: The `tree.ErrorNode` to visit.
     /// - Returns: The result of visiting the node.
     ///
     open func visitErrorNode(_ node: ErrorNode) -> T? {

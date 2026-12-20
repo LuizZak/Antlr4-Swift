@@ -56,9 +56,9 @@ extension Token {
     /// user-defined token channel.
     ///
     ///
-    /// The non-negative numbers less than _#MIN_USER_CHANNEL_VALUE_ are
-    /// assigned to the predefined channels _#DEFAULT_CHANNEL_ and
-    /// _#HIDDEN_CHANNEL_.
+    /// The non-negative numbers less than `MIN_USER_CHANNEL_VALUE` are
+    /// assigned to the predefined channels `DEFAULT_CHANNEL` and
+    /// `HIDDEN_CHANNEL`.
     ///
     /// - seealso: org.antlr.v4.runtime.Token#getChannel()
     ///

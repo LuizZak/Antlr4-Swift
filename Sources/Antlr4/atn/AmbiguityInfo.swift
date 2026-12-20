@@ -16,7 +16,7 @@
 /// determine that the SLL conflict is truly an ambiguity. For example, if none
 /// of the ATN configurations in the conflicting SLL configuration set have
 /// traversed a global follow transition (i.e.
-/// _org.antlr.v4.runtime.atn.ATNConfig#reachesIntoOuterContext_ is 0 for all configurations), then
+/// `ATNConfig.reachesIntoOuterContext` is 0 for all configurations), then
 /// the result of SLL prediction for that input is known to be equivalent to the
 /// result of LL prediction for that input.
 ///
@@ -24,7 +24,7 @@
 /// In some cases, the minimum represented alternative in the conflicting LL
 /// configuration set is not equal to the minimum represented alternative in the
 /// conflicting SLL configuration set. Grammars and inputs which result in this
-/// scenario are unable to use _org.antlr.v4.runtime.atn.PredictionMode#SLL_, which in turn means
+/// scenario are unable to use `PredictionMode.SLL`, which in turn means
 /// they cannot use the two-stage parsing strategy to improve parsing performance
 /// for that input.
 ///
@@ -40,7 +40,7 @@ public class AmbiguityInfo: DecisionEventInfo {
     public let ambigAlts: BitSet
 
     ///
-    /// Constructs a new instance of the _org.antlr.v4.runtime.atn.AmbiguityInfo_ class with the
+    /// Constructs a new instance of the `atn.AmbiguityInfo` class with the
     /// specified detailed ambiguity information.
     ///
     /// - parameter decision: The decision number

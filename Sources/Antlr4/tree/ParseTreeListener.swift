@@ -4,7 +4,7 @@
  */
 
 /// This interface describes the minimal core of methods triggered
-/// by _org.antlr.v4.runtime.tree.ParseTreeWalker_. E.g.,
+/// by `tree.ParseTreeWalker`. E.g.,
 ///
 /// ParseTreeWalker walker = new ParseTreeWalker();
 /// walker.walk(myParseTreeListener, myParseTree); <-- triggers events in your listener

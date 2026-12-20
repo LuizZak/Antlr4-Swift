@@ -7,7 +7,7 @@
 ///
 /// Start of `(A|B|...)+` loop. Technically a decision state, but
 /// we don't use for code generation; somebody might need it, so I'm defining
-/// it for completeness. In reality, the _org.antlr.v4.runtime.atn.PlusLoopbackState_ node is the
+/// it for completeness. In reality, the `atn.PlusLoopbackState` node is the
 /// real decision-making note for `A+`.
 ///
 public final class PlusBlockStartState: BlockStartState {

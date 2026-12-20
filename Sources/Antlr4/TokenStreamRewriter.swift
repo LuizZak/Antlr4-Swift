@@ -13,7 +13,7 @@
 /// are done lazily--only if you convert the buffer to a _String_ with
 /// _org.antlr.v4.runtime.TokenStream#getText()_. This is very efficient because you are not
 /// moving data around all the time. As the buffer of tokens is converted to
-/// strings, the _#getText()_ method(s) scan the input token stream and
+/// strings, the `getText()` method(s) scan the input token stream and
 /// check to see if there is an operation at the current index. If so, the
 /// operation is done and then normal _String_ rendering continues on the
 /// buffer. This is like having multiple Turing machine instruction streams
@@ -23,16 +23,16 @@
 /// This rewriter makes no modifications to the token stream. It does not ask the
 /// stream to fill itself up nor does it advance the input cursor. The token
 /// stream _org.antlr.v4.runtime.TokenStream#index()_ will return the same value before and
-/// after any _#getText()_ call.
+/// after any `getText()` call.
 ///
 ///
 /// The rewriter only works on tokens that you have in the buffer and ignores the
 /// current input cursor. If you are buffering tokens on-demand, calling
-/// _#getText()_ halfway through the input will only do rewrites for those
+/// `getText()` halfway through the input will only do rewrites for those
 /// tokens in the first half of the file.
 ///
 ///
-/// Since the operations are done lazily at _#getText_-time, operations do
+/// Since the operations are done lazily at `getText`-time, operations do
 /// not screw up the token index values. That is, an insert operation at token
 /// index `i` does not change the index values for tokens
 /// `i`+1..n-1.

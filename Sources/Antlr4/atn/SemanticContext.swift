@@ -11,8 +11,8 @@ import Foundation
 /// an ATN configuration is valid.  It's either a single predicate,
 /// a conjunction `p1&&p2`, or a sum of products `p1||p2`.
 ///
-/// I have scoped the _org.antlr.v4.runtime.atn.SemanticContext.AND_, _org.antlr.v4.runtime.atn.SemanticContext.OR_, and _org.antlr.v4.runtime.atn.SemanticContext.Predicate_ subclasses of
-/// _org.antlr.v4.runtime.atn.SemanticContext_ within the scope of this outer class.
+/// I have scoped the `atn.SemanticContext.AND`, `atn.SemanticContext.OR`, and `atn.SemanticContext.Predicate` subclasses of
+/// `atn.SemanticContext` within the scope of this outer class.
 ///
 public class SemanticContext: Hashable, CustomStringConvertible {
     ///
@@ -39,13 +39,13 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     /// - parameter parserCallStack:
     /// - returns: The simplified semantic context after precedence predicates are
     /// evaluated, which will be one of the following values.
-    /// * _#NONE_: if the predicate simplifies to `true` after
+    /// * `NONE`: if the predicate simplifies to `true` after
     /// precedence predicates are evaluated.
     /// * `null`: if the predicate simplifies to `false` after
     /// precedence predicates are evaluated.
     /// * `this`: if the semantic context is not changed as a result of
     /// precedence predicate evaluation.
-    /// * A non-`null` _org.antlr.v4.runtime.atn.SemanticContext_: the new simplified
+    /// * A non-`null` `atn.SemanticContext`: the new simplified
     /// semantic context after precedence predicates are evaluated.
     ///
     public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
@@ -62,7 +62,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
 
     public class Empty: SemanticContext {
         //
-        /// The default _org.antlr.v4.runtime.atn.SemanticContext_, which is semantically equivalent to
+        /// The default `atn.SemanticContext`, which is semantically equivalent to
         /// a predicate of the form `{true?}.
         ///
         nonisolated(unsafe)
@@ -168,7 +168,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         ///
         /// Gets the operands for the semantic context operator.
         ///
-        /// - returns: a collection of _org.antlr.v4.runtime.atn.SemanticContext_ operands for the
+        /// - returns: a collection of `atn.SemanticContext` operands for the
         /// operator.
         ///
         /// -  4.3

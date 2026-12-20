@@ -45,7 +45,7 @@ public class ATN {
     public internal(set) final var ruleToTokenType: [Int]!
 
     ///
-    /// For lexer ATNs, this is an array of _org.antlr.v4.runtime.atn.LexerAction_ objects which may
+    /// For lexer ATNs, this is an array of `atn.LexerAction` objects which may
     /// be referenced by action transitions in the ATN.
     ///
     public internal(set) final var lexerActions: [LexerAction]!
@@ -74,7 +74,7 @@ public class ATN {
 
     ///
     /// Compute the set of valid tokens that can occur starting in `s` and
-    /// staying in same rule. _org.antlr.v4.runtime.Token#EPSILON_ is in set if we reach end of
+    /// staying in same rule. `Token.EPSILON` is in set if we reach end of
     /// rule.
     ///
     public func nextTokens(_ s: ATNState) -> IntervalSet {
@@ -123,11 +123,11 @@ public class ATN {
     /// considers the complete parser context, but does not evaluate semantic
     /// predicates (i.e. all predicates encountered during the calculation are
     /// assumed true). If a path in the ATN exists from the starting state to the
-    /// _org.antlr.v4.runtime.atn.RuleStopState_ of the outermost context without matching any
-    /// symbols, _org.antlr.v4.runtime.Token#EOF_ is added to the returned set.
+    /// `atn.RuleStopState` of the outermost context without matching any
+    /// symbols, `Token.EOF` is added to the returned set.
     ///
     /// If `context` is `null`, it is treated as
-    /// _org.antlr.v4.runtime.ParserRuleContext#EMPTY_.
+    /// `ParserRuleContext.EMPTY`.
     ///
     /// - parameter stateNumber: the ATN state number
     /// - parameter context: the full parse context

@@ -5,54 +5,54 @@
 ///
 
 ///
-/// This implementation of _org.antlr.v4.runtime.TokenStream_ loads tokens from a
-/// _org.antlr.v4.runtime.TokenSource_ on-demand, and places the tokens in a buffer to provide
+/// This implementation of `TokenStream` loads tokens from a
+/// `TokenSource` on-demand, and places the tokens in a buffer to provide
 /// access to any previous token by index.
 ///
 ///
-/// This token stream ignores the value of _org.antlr.v4.runtime.Token#getChannel_. If your
+/// This token stream ignores the value of `Token.getChannel`. If your
 /// parser requires the token stream filter tokens to only those on a particular
-/// channel, such as _org.antlr.v4.runtime.Token#DEFAULT_CHANNEL_ or
-/// _org.antlr.v4.runtime.Token#HIDDEN_CHANNEL_, use a filtering token stream such a
-/// _org.antlr.v4.runtime.CommonTokenStream_.
+/// channel, such as `Token.DEFAULT_CHANNEL` or
+/// `Token.HIDDEN_CHANNEL`, use a filtering token stream such a
+/// `CommonTokenStream`.
 ///
 public class BufferedTokenStream: TokenStream {
     ///
-    /// The _org.antlr.v4.runtime.TokenSource_ from which tokens for this stream are fetched.
+    /// The `TokenSource` from which tokens for this stream are fetched.
     ///
     internal var tokenSource: TokenSource
 
     ///
     /// A collection of all tokens fetched from the token source. The list is
-    /// considered a complete view of the input once _#fetchedEOF_ is set
+    /// considered a complete view of the input once `fetchedEOF` is set
     /// to `true`.
     ///
     internal var tokens = [Token]()
 
     ///
-    /// The index into _#tokens_ of the current token (next token to
-    /// _#consume_). _#tokens_`[`_#p_`]` should be
+    /// The index into `tokens` of the current token (next token to
+    /// `consume`). `tokens``[``p``]` should be
     /// _#LT LT(1)_.
     ///
     /// This field is set to -1 when the stream is first constructed or when
-    /// _#setTokenSource_ is called, indicating that the first token has
+    /// `setTokenSource` is called, indicating that the first token has
     /// not yet been fetched from the token source. For additional information,
-    /// see the documentation of _org.antlr.v4.runtime.IntStream_ for a description of
+    /// see the documentation of `IntStream` for a description of
     /// Initializing Methods.
     ///
     internal var p = -1
 
     ///
-    /// Indicates whether the _org.antlr.v4.runtime.Token#EOF_ token has been fetched from
-    /// _#tokenSource_ and added to _#tokens_. This field improves
+    /// Indicates whether the `Token.EOF` token has been fetched from
+    /// `tokenSource` and added to `tokens`. This field improves
     /// performance for the following cases:
     ///
-    /// * _#consume_: The lookahead check in _#consume_ to prevent
+    /// * `consume`: The lookahead check in `consume` to prevent
     /// consuming the EOF symbol is optimized by checking the values of
-    /// _#fetchedEOF_ and _#p_ instead of calling _#LA_.
+    /// `fetchedEOF` and `p` instead of calling `LA`.
     ///
-    /// * _#fetch_: The check to prevent adding multiple EOF symbols into
-    /// _#tokens_ is trivial with this field.
+    /// * `fetch`: The check to prevent adding multiple EOF symbols into
+    /// `tokens` is trivial with this field.
     ///
     internal var fetchedEOF = false
 
@@ -227,7 +227,7 @@ public class BufferedTokenStream: TokenStream {
     /// exception is thrown in this method, the current stream index should not be
     /// changed.
     ///
-    /// For example, _org.antlr.v4.runtime.CommonTokenStream_ overrides this method to ensure that
+    /// For example, `CommonTokenStream` overrides this method to ensure that
     /// the seek target is always an on-channel token.
     ///
     /// - parameter i: The target token index.

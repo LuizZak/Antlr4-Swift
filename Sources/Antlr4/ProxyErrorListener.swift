@@ -4,7 +4,7 @@
  */
 
 ///
-/// This implementation of _org.antlr.v4.runtime.ANTLRErrorListener_ dispatches all calls to a
+/// This implementation of `ANTLRErrorListener` dispatches all calls to a
 /// collection of delegate listeners. This reduces the effort required to support multiple
 /// listeners.
 ///

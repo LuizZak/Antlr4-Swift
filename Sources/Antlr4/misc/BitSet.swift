@@ -1008,7 +1008,7 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
     ///
     /// Attempts to reduce internal storage used for the bits in this bit set.
     /// Calling this method may, but is not required to, affect the value
-    /// returned by a subsequent call to the _#size()_ method.
+    /// returned by a subsequent call to the `size()` method.
     ///
     private mutating func trimToSize() {
         if wordsInUse != words.count {

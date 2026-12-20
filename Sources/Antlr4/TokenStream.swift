@@ -4,13 +4,13 @@
  */
 
 ///
-/// An _org.antlr.v4.runtime.IntStream_ whose symbols are _org.antlr.v4.runtime.Token_ instances.
+/// An `IntStream` whose symbols are `Token` instances.
 ///
 public protocol TokenStream: IntStream {
     ///
-    /// Get the _org.antlr.v4.runtime.Token_ instance associated with the value returned by
+    /// Get the `Token` instance associated with the value returned by
     /// _#LA LA(k)_. This method has the same pre- and post-conditions as
-    /// _org.antlr.v4.runtime.IntStream#LA_. In addition, when the preconditions of this method
+    /// `IntStream.LA`. In addition, when the preconditions of this method
     /// are met, the return value is non-null and the value of
     /// `LT(k).getType()==LA(k)`.
     ///
@@ -19,11 +19,11 @@ public protocol TokenStream: IntStream {
     func LT(_ k: Int) throws -> Token?
 
     ///
-    /// Gets the _org.antlr.v4.runtime.Token_ at the specified `index` in the stream. When
+    /// Gets the `Token` at the specified `index` in the stream. When
     /// the preconditions of this method are met, the return value is non-null.
     ///
     /// The preconditions for this method are the same as the preconditions of
-    /// _org.antlr.v4.runtime.IntStream#seek_. If the behavior of `seek(index)` is
+    /// `IntStream.seek`. If the behavior of `seek(index)` is
     /// unspecified for the current state and given `index`, then the
     /// behavior of this method is also unspecified.
     ///
@@ -39,7 +39,7 @@ public protocol TokenStream: IntStream {
     func get(_ index: Int) throws -> Token
 
     ///
-    /// Gets the underlying _org.antlr.v4.runtime.TokenSource_ which provides tokens for this
+    /// Gets the underlying `TokenSource` which provides tokens for this
     /// stream.
     ///
     func getTokenSource() -> TokenSource
@@ -47,7 +47,7 @@ public protocol TokenStream: IntStream {
     ///
     /// Return the text of all tokens within the specified `interval`. This
     /// method behaves like the following code (including potential exceptions
-    /// for violating preconditions of _#get_, but may be optimized by the
+    /// for violating preconditions of `get`, but may be optimized by the
     /// specific implementation.
     ///
     ///
@@ -69,7 +69,7 @@ public protocol TokenStream: IntStream {
     ///
     /// Return the text of all tokens in the stream. This method behaves like the
     /// following code, including potential exceptions from the calls to
-    /// _org.antlr.v4.runtime.IntStream#size_ and _#getText(org.antlr.v4.runtime.misc.Interval)_, but may be
+    /// `IntStream.size` and _#getText(org.antlr.v4.runtime.misc.Interval)_, but may be
     /// optimized by the specific implementation.
     ///
     ///
@@ -109,7 +109,7 @@ public protocol TokenStream: IntStream {
     /// this stream, or if the `stop` occurred before the `start`
     /// token, the behavior is unspecified.
     ///
-    /// For streams which ensure that the _org.antlr.v4.runtime.Token#getTokenIndex_ method is
+    /// For streams which ensure that the `Token.getTokenIndex` method is
     /// accurate for all of its provided tokens, this method behaves like the
     /// following code. Other streams may implement this method in other ways
     /// provided the behavior is consistent with this at a high level.

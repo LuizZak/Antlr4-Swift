@@ -4,37 +4,37 @@
  */
 
 ///
-/// Represents the result of matching a _org.antlr.v4.runtime.tree.ParseTree_ against a tree pattern.
+/// Represents the result of matching a `tree.ParseTree` against a tree pattern.
 ///
 public struct ParseTreeMatch: CustomStringConvertible {
     ///
-    /// This is the backing field for _#getTree()_.
+    /// This is the backing field for `getTree()`.
     ///
     private let tree: ParseTree
 
     ///
-    /// This is the backing field for _#getPattern()_.
+    /// This is the backing field for `getPattern()`.
     ///
     private let pattern: ParseTreePattern
 
     ///
-    /// This is the backing field for _#getLabels()_.
+    /// This is the backing field for `getLabels()`.
     ///
     private let labels: MultiMap<String, ParseTree>
 
     ///
-    /// This is the backing field for _#getMismatchedNode()_.
+    /// This is the backing field for `getMismatchedNode()`.
     ///
     private let mismatchedNode: ParseTree?
 
     ///
-    /// Constructs a new instance of _org.antlr.v4.runtime.tree.pattern.ParseTreeMatch_ from the specified
+    /// Constructs a new instance of `tree.pattern.ParseTreeMatch` from the specified
     /// parse tree and pattern.
     ///
     /// - Parameter tree: The parse tree to match against the pattern.
     /// - Parameter pattern: The parse tree pattern.
     /// - Parameter labels: A mapping from label names to collections of
-    /// _org.antlr.v4.runtime.tree.ParseTree_ objects located by the tree pattern matching process.
+    /// `tree.ParseTree` objects located by the tree pattern matching process.
     /// - Parameter mismatchedNode: The first node which failed to match the tree
     /// pattern during the matching process.
     ///
@@ -62,7 +62,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     ///
     /// - Parameter label: The label to check.
     ///
-    /// - Returns: The last _org.antlr.v4.runtime.tree.ParseTree_ to match a tag with the specified
+    /// - Returns: The last `tree.ParseTree` to match a tag with the specified
     /// label, or `null` if no parse tree matched a tag with the label.
     ///
     public func get(_ label: String) -> ParseTree? {
@@ -90,7 +90,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     ///
     /// - Parameter label: The label.
     ///
-    /// - Returns: A collection of all _org.antlr.v4.runtime.tree.ParseTree_ nodes matching tags with
+    /// - Returns: A collection of all `tree.ParseTree` nodes matching tags with
     /// the specified `label`. If no nodes matched the label, an empty list
     /// is returned.
     ///
@@ -149,7 +149,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     ///
     /// Get the parse tree we are trying to match to a pattern.
     ///
-    /// - Returns: The _org.antlr.v4.runtime.tree.ParseTree_ we are trying to match to a pattern.
+    /// - Returns: The `tree.ParseTree` we are trying to match to a pattern.
     ///
     public func getTree() -> ParseTree {
         tree

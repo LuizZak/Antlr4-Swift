@@ -17,16 +17,16 @@
 ///
 public class TagChunk: Chunk, CustomStringConvertible {
     ///
-    /// This is the backing field for _#getTag_.
+    /// This is the backing field for `getTag`.
     ///
     private let tag: String
     ///
-    /// This is the backing field for _#getLabel_.
+    /// This is the backing field for `getLabel`.
     ///
     private let label: String?
 
     ///
-    /// Construct a new instance of _org.antlr.v4.runtime.tree.pattern.TagChunk_ using the specified tag and
+    /// Construct a new instance of `tree.pattern.TagChunk` using the specified tag and
     /// no label.
     ///
     /// - Parameter tag: The tag, which should be the name of a parser rule or token
@@ -40,11 +40,11 @@ public class TagChunk: Chunk, CustomStringConvertible {
     }
 
     ///
-    /// Construct a new instance of _org.antlr.v4.runtime.tree.pattern.TagChunk_ using the specified label
+    /// Construct a new instance of `tree.pattern.TagChunk` using the specified label
     /// and tag.
     ///
     /// - Parameter label: The label for the tag. If this is `null`, the
-    /// _org.antlr.v4.runtime.tree.pattern.TagChunk_ represents an unlabeled tag.
+    /// `tree.pattern.TagChunk` represents an unlabeled tag.
     /// - Parameter tag: The tag, which should be the name of a parser rule or token
     /// type.
     ///
