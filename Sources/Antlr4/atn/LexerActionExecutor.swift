@@ -15,14 +15,14 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-public class LexerActionExecutor: Hashable {
-    fileprivate final var lexerActions: [LexerAction]
+public final class LexerActionExecutor: Hashable, Sendable {
+    fileprivate final let lexerActions: [LexerAction]
 
     ///
     /// Caches the result of `hashCode` since the hash code is an element
     /// of the performance-critical `LexerATNConfig.hashCode` operation.
     ///
-    fileprivate final var hashCode: Int
+    fileprivate final let hashCode: Int
 
     public var hashValue: Int {
         hashCode
@@ -181,18 +181,8 @@ public class LexerActionExecutor: Hashable {
         if lhs === rhs {
             return true
         }
-        if lhs.lexerActions.count != rhs.lexerActions.count {
-            return false
-        }
 
-        let length = lhs.lexerActions.count
-
-        for i in 0..<length {
-            if !(lhs.lexerActions[i] == rhs.lexerActions[i]) {
-                return false
-            }
-        }
-
-        return lhs.hashCode == rhs.hashCode
+        return lhs.lexerActions == rhs.lexerActions
+            && lhs.hashCode == rhs.hashCode
     }
 }

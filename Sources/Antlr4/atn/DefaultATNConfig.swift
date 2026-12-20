@@ -30,7 +30,7 @@ import Foundation
 //
 //}
 //
-//public func ==(lhs: DefaultATNConfig, rhs: DefaultATNConfig) -> Bool {
+//public func == (lhs: DefaultATNConfig, rhs: DefaultATNConfig) -> Bool {
 //
 //    if lhs === rhs {
 //        return true
@@ -60,7 +60,7 @@ import Foundation
 //
 //}
 //
-//public func ==(lhs: DefaultATNConfig, rhs: DefaultATNConfig) -> Bool {
+//public func == (lhs: DefaultATNConfig, rhs: DefaultATNConfig) -> Bool {
 //
 //    if lhs === rhs {
 //        return true

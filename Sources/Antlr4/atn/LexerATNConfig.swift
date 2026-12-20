@@ -89,7 +89,7 @@ public class LexerATNConfig: ATNConfig {
     }
 
     //useless
-    public static func ==(lhs: LexerATNConfig, rhs: LexerATNConfig) -> Bool {
+    public static func == (lhs: LexerATNConfig, rhs: LexerATNConfig) -> Bool {
         if lhs === rhs {
             return true
         }

@@ -177,7 +177,7 @@ public class ATNConfig: Hashable, CustomStringConvertible {
     /// the same state, they predict the same alternative, and
     /// syntactic/semantic contexts are the same.
     ///
-    public static func ==(lhs: ATNConfig, rhs: ATNConfig) -> Bool {
+    public static func == (lhs: ATNConfig, rhs: ATNConfig) -> Bool {
         if lhs === rhs {
             return true
         }

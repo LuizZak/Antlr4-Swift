@@ -197,7 +197,7 @@ public class ATNState: Hashable, CustomStringConvertible {
     }
 }
 
-public func ==(lhs: ATNState, rhs: ATNState) -> Bool {
+public func == (lhs: ATNState, rhs: ATNState) -> Bool {
     if lhs === rhs {
         return true
     }
