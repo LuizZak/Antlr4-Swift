@@ -99,11 +99,6 @@ public class ATNState: Hashable, CustomStringConvertible {
 
     public static let INVALID_STATE_NUMBER: Int = -1
 
-    ///
-    /// Which ATN are we in?
-    ///
-    public final var atn: ATN? = nil
-
     public internal(set) final var stateNumber: Int = INVALID_STATE_NUMBER
 
     public internal(set) final var ruleIndex: Int?
@@ -121,6 +116,8 @@ public class ATNState: Hashable, CustomStringConvertible {
     ///
     public internal(set) final var nextTokenWithinRule: IntervalSet?
 
+    public init() {
+    }
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(stateNumber)
@@ -194,14 +191,13 @@ public class ATNState: Hashable, CustomStringConvertible {
     public final func setRuleIndex(_ ruleIndex: Int) {
         self.ruleIndex = ruleIndex
     }
-}
 
-public func == (lhs: ATNState, rhs: ATNState) -> Bool {
-    if lhs === rhs {
-        return true
+    public static func == (lhs: ATNState, rhs: ATNState) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+        // are these states same object?
+        return lhs.stateNumber == rhs.stateNumber
     }
-    // are these states same object?
-    return lhs.stateNumber == rhs.stateNumber
-
 }
 

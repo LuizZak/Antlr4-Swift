@@ -92,7 +92,7 @@ public class LL1Analyzer {
     public func LOOK(_ s: ATNState, _ stopState: ATNState?, _ ctx: RuleContext?) -> IntervalSet {
         var r = IntervalSet()
         let seeThruPreds = true // ignore preds; get all lookahead
-        let lookContext = ctx != nil ? PredictionContext.fromRuleContext(s.atn!, ctx) : nil
+        let lookContext = ctx != nil ? PredictionContext.fromRuleContext(atn, ctx) : nil
         var config = Set<ATNConfig>()
         var bitSet = BitSet()
         _LOOK(s, stopState, lookContext, &r, &config, &bitSet, seeThruPreds, true)
