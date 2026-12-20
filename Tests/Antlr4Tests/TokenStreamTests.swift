@@ -6,10 +6,6 @@ import XCTest
 import Antlr4
 
 class TokenStreamTests: XCTestCase {
-    static let allTests = [
-        ("testBufferedTokenStreamClearFetchEOFWithNewSource", testBufferedTokenStreamClearFetchEOFWithNewSource)
-    ]
-
     /// Test fetchEOF reset after setTokenSource
     func testBufferedTokenStreamClearFetchEOFWithNewSource() throws {
         let inputStream1 = ANTLRInputStream("A")
@@ -28,5 +24,4 @@ class TokenStreamTests: XCTestCase {
         XCTAssertEqual(VisitorBasicLexer.A, try tokenStream.get(1).getType())
         XCTAssertEqual(Lexer.EOF, try tokenStream.get(2).getType())
     }
-
 }
