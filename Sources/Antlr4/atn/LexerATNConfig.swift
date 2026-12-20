@@ -80,10 +80,8 @@ public class LexerATNConfig: ATNConfig {
     }
 
     public override func hash(into hasher: inout Hasher) {
-        hasher.combine(state.stateNumber)
-        hasher.combine(alt)
-        hasher.combine(context)
-        hasher.combine(semanticContext)
+        super.hash(into: &hasher)
+
         hasher.combine(passedThroughNonGreedyDecision)
         hasher.combine(lexerActionExecutor)
     }
@@ -118,6 +116,6 @@ public class LexerATNConfig: ATNConfig {
             return false
         }
 
-        return  lhs.semanticContext == rhs.semanticContext
+        return lhs.semanticContext == rhs.semanticContext
     }
 }

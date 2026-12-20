@@ -45,7 +45,7 @@ public class Transition {
         "SET",
         "NOT_SET",
         "WILDCARD",
-        "PRECEDENCE"
+        "PRECEDENCE",
     ]
 
     public static let serializationTypes: Dictionary<String, Int> = [

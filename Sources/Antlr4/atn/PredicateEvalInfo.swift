@@ -64,6 +64,7 @@ public class PredicateEvalInfo: DecisionEventInfo {
         self.semctx = semctx
         self.evalResult = evalResult
         self.predictedAlt = predictedAlt
+
         super.init(decision, ATNConfigSet(), input, startIndex, stopIndex, fullCtx)
     }
 }

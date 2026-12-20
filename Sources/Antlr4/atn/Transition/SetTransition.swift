@@ -10,6 +10,10 @@
 public class SetTransition: Transition, CustomStringConvertible {
     public let set: IntervalSet
 
+    public var description: String {
+        return set.description
+    }
+
     // TODO (sam): should we really allow null here?
     public init(_ target: ATNState, _ set: IntervalSet) {
         self.set = set
@@ -27,9 +31,5 @@ public class SetTransition: Transition, CustomStringConvertible {
 
     override public func matches(_ symbol: Int, _ minVocabSymbol: Int, _ maxVocabSymbol: Int) -> Bool {
         set.contains(symbol)
-    }
-
-    public var description: String {
-        return set.description
     }
 }
