@@ -2,11 +2,13 @@
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
 
-import XCTest
+import Testing
 import Antlr4
 
-class TokenStreamRewriterTests: XCTestCase {
-    func testInsertBeforeIndex0() throws {
+@Suite(.serialized)
+struct TokenStreamRewriterTests {
+    @Test
+    func insertBeforeIndex0() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -15,10 +17,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(0, "0")
         let result = try tokens.getText()
         let expecting = "0abc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testInsertAfterLastIndex() throws {
+    @Test
+    func insertAfterLastIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -27,9 +30,10 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertAfter(2, "x")
         let result = try tokens.getText()
         let expecting = "abcx"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
+    @Test
     func test2InsertBeforeAfterMiddleIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
@@ -40,10 +44,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertAfter(1, "x")
         let result = try tokens.getText()
         let expecting = "axbxc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceIndex0() throws {
+    @Test
+    func replaceIndex0() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -52,10 +57,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(0, "x")
         let result = try tokens.getText()
         let expecting = "xbc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceLastIndex() throws {
+    @Test
+    func replaceLastIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -64,10 +70,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(2, "x")
         let result = try tokens.getText()
         let expecting = "abx"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceMiddleIndex() throws {
+    @Test
+    func replaceMiddleIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -76,10 +83,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(1, "x")
         let result = try tokens.getText()
         let expecting = "axc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testToStringStartStop() throws {
+    @Test
+    func toStringStartStop() throws {
         // Tokens: 0123456789
         // Input:  x = 3 * 0
         let input = ANTLRInputStream("x = 3 * 0;")
@@ -94,22 +102,23 @@ class TokenStreamRewriterTests: XCTestCase {
 
         var result = try tokens.getTokenStream().getText()
         var expecting = "x = 3 * 0;"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText()
         expecting = "x = 0;"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(0, 9))
         expecting = "x = 0;"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(4, 8))
         expecting = "0"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testToStringStartStop2() throws {
+    @Test
+    func toStringStartStop2() throws {
         // Tokens: 012345678901234567
         // Input:  x = 3 * 0 + 2 * 0;
         let input = ANTLRInputStream("x = 3 * 0 + 2 * 0;")
@@ -120,7 +129,7 @@ class TokenStreamRewriterTests: XCTestCase {
 
         var result = try tokens.getTokenStream().getText()
         var expecting = "x = 3 * 0 + 2 * 0;"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         // replace 3 * 0 with 0
         try tokens.replace(4, 8, "0")
@@ -128,36 +137,37 @@ class TokenStreamRewriterTests: XCTestCase {
 
         result = try tokens.getText()
         expecting = "x = 0 + 2 * 0;"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(0, 17))
         expecting = "x = 0 + 2 * 0;"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(4, 8))
         expecting = "0"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(0, 8))
         expecting = "x = 0"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(12, 16))
         expecting = "2 * 0"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         tokens.insertAfter(17, "// comment")
         result = try tokens.getText(Interval.of(12, 18))
         expecting = "2 * 0;// comment"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
 
         result = try tokens.getText(Interval.of(0, 8))
         try stream.fill()
         // try again after insert at end
         expecting = "x = 0"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
+    @Test
     func test2ReplaceMiddleIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
@@ -168,9 +178,10 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(1, "y")
         let result = try tokens.getText()
         let expecting = "ayc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
+    @Test
     func test2ReplaceMiddleIndex1InsertBefore() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
@@ -182,10 +193,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(1, "y")
         let result = try tokens.getText()
         let expecting = "_ayc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceThenDeleteMiddleIndex() throws {
+    @Test
+    func replaceThenDeleteMiddleIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -195,10 +207,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.delete(1)
         let result = try tokens.getText()
         let expecting = "ac"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testInsertInPriorReplace() throws {
+    @Test
+    func insertInPriorReplace() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -209,15 +222,16 @@ class TokenStreamRewriterTests: XCTestCase {
 
         do {
             _ = try tokens.getText()
-            XCTFail("Expected exception not thrown.")
+            fail("Expected exception not thrown.")
         } catch ANTLRError.illegalArgument(let msg) {
             let expecting = "insert op <InsertBeforeOp@[@1,1:1='b',<2>,1:1]:\"0\"> within boundaries of previous <ReplaceOp@[@0,0:0='a',<1>,1:0]..[@2,2:2='c',<3>,1:2]:\"x\">"
 
-            XCTAssertEqual(expecting, msg)
+            assertEquals(expecting, msg)
         }
     }
 
-    func testInsertThenReplaceSameIndex() throws {
+    @Test
+    func insertThenReplaceSameIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -227,9 +241,10 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(0, "x")
         let result = try tokens.getText()
         let expecting = "0xbc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
+    @Test
     func test2InsertMiddleIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
@@ -240,9 +255,10 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(1, "y")
         let result = try tokens.getText()
         let expecting = "ayxbc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
+    @Test
     func test2InsertThenReplaceIndex0() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
@@ -254,10 +270,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(0, "z")
         let result = try tokens.getText()
         let expecting = "yxzbc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceThenInsertBeforeLastIndex() throws {
+    @Test
+    func replaceThenInsertBeforeLastIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -267,10 +284,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(2, "y")
         let result = try tokens.getText()
         let expecting = "abyx"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testInsertThenReplaceLastIndex() throws {
+    @Test
+    func insertThenReplaceLastIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -280,10 +298,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(2, "x")
         let result = try tokens.getText()
         let expecting = "abyx"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceThenInsertAfterLastIndex() throws {
+    @Test
+    func replaceThenInsertAfterLastIndex() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -293,10 +312,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertAfter(2, "y")
         let result = try tokens.getText()
         let expecting = "abxy"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceThenInsertAtLeftEdge() throws {
+    @Test
+    func replaceThenInsertAtLeftEdge() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -306,10 +326,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(2, "y")
         let result = try tokens.getText()
         let expecting = "abyxba"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceRangeThenInsertAtRightEdge() throws {
+    @Test
+    func replaceRangeThenInsertAtRightEdge() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -320,15 +341,16 @@ class TokenStreamRewriterTests: XCTestCase {
 
         do {
             _ = try tokens.getText()
-            XCTFail("Expected exception not thrown.")
+            fail("Expected exception not thrown.")
         } catch ANTLRError.illegalArgument(let msg) {
             let expecting = "insert op <InsertBeforeOp@[@4,4:4='c',<3>,1:4]:\"y\"> within boundaries of previous <ReplaceOp@[@2,2:2='c',<3>,1:2]..[@4,4:4='c',<3>,1:4]:\"x\">"
 
-            XCTAssertEqual(expecting, msg)
+            assertEquals(expecting, msg)
         }
     }
 
-    func testReplaceRangeThenInsertAfterRightEdge() throws {
+    @Test
+    func replaceRangeThenInsertAfterRightEdge() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -338,10 +360,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertAfter(4, "y")
         let result = try tokens.getText()
         let expecting = "abxyba"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceAll() throws {
+    @Test
+    func replaceAll() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -350,10 +373,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(0, 6, "x")
         let result = try tokens.getText()
         let expecting = "x"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceSubsetThenFetch() throws {
+    @Test
+    func replaceSubsetThenFetch() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -362,10 +386,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(2, 4, "xyz")
         let result = try tokens.getText(Interval.of(0, 6))
         let expecting = "abxyzba"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testReplaceThenReplaceSuperset() throws {
+    @Test
+    func replaceThenReplaceSuperset() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -376,14 +401,15 @@ class TokenStreamRewriterTests: XCTestCase {
 
         do {
             _ = try tokens.getText()
-            XCTFail("Expected exception not thrown.")
+            fail("Expected exception not thrown.")
         } catch ANTLRError.illegalArgument(let msg) {
             let expecting = "replace op boundaries of <ReplaceOp@[@3,3:3='c',<3>,1:3]..[@5,5:5='b',<2>,1:5]:\"foo\"> overlap with previous <ReplaceOp@[@2,2:2='c',<3>,1:2]..[@4,4:4='c',<3>,1:4]:\"xyz\">"
-            XCTAssertEqual(expecting, msg)
+            assertEquals(expecting, msg)
         }
     }
 
-    func testReplaceThenReplaceLowerIndexedSuperset() throws {
+    @Test
+    func replaceThenReplaceLowerIndexedSuperset() throws {
         let input = ANTLRInputStream("abcccba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -394,14 +420,15 @@ class TokenStreamRewriterTests: XCTestCase {
 
         do {
             _ = try tokens.getText()
-            XCTFail("Expected exception not thrown.")
+            fail("Expected exception not thrown.")
         } catch ANTLRError.illegalArgument(let msg) {
             let expecting = "replace op boundaries of <ReplaceOp@[@1,1:1='b',<2>,1:1]..[@3,3:3='c',<3>,1:3]:\"foo\"> overlap with previous <ReplaceOp@[@2,2:2='c',<3>,1:2]..[@4,4:4='c',<3>,1:4]:\"xyz\">"
-            XCTAssertEqual(expecting, msg)
+            assertEquals(expecting, msg)
         }
     }
 
-    func testReplaceSingleMiddleThenOverlappingSuperset() throws {
+    @Test
+    func replaceSingleMiddleThenOverlappingSuperset() throws {
         let input = ANTLRInputStream("abcba")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -411,10 +438,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(0, 3, "foo")
         let result = try tokens.getText()
         let expecting = "fooa"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testCombineInserts() throws {
+    @Test
+    func combineInserts() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -424,10 +452,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(0, "y")
         let result = try tokens.getText()
         let expecting = "yxabc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testCombine3Inserts() throws {
+    @Test
+    func combine3Inserts() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -438,10 +467,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(1, "z")
         let result = try tokens.getText()
         let expecting = "yazxbc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testCombineInsertOnLeftWithReplace() throws {
+    @Test
+    func combineInsertOnLeftWithReplace() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -453,10 +483,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try stream.fill()
         let result = try tokens.getText()
         let expecting = "zfoo"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testCombineInsertOnLeftWithDelete() throws {
+    @Test
+    func combineInsertOnLeftWithDelete() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -470,10 +501,11 @@ class TokenStreamRewriterTests: XCTestCase {
         let expecting = "z"
         // make sure combo is not znull
         try stream.fill()
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testDisjointInserts() throws {
+    @Test
+    func disjointInserts() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -485,10 +517,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try stream.fill()
         let result = try tokens.getText()
         let expecting = "zaxbyc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testOverlappingReplace() throws {
+    @Test
+    func overlappingReplace() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -500,10 +533,11 @@ class TokenStreamRewriterTests: XCTestCase {
         // wipes prior nested replace
         let result = try tokens.getText()
         let expecting = "bar"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testOverlappingReplace2() throws {
+    @Test
+    func overlappingReplace2() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -516,14 +550,15 @@ class TokenStreamRewriterTests: XCTestCase {
 
         do {
             _ = try tokens.getText()
-            XCTFail("Expected exception not thrown.")
+            fail("Expected exception not thrown.")
         } catch ANTLRError.illegalArgument(let msg) {
             let expecting = "replace op boundaries of <ReplaceOp@[@1,1:1='b',<2>,1:1]..[@2,2:2='c',<3>,1:2]:\"foo\"> overlap with previous <ReplaceOp@[@0,0:0='a',<1>,1:0]..[@3,3:3='c',<3>,1:3]:\"bar\">"
-            XCTAssertEqual(expecting, msg)
+            assertEquals(expecting, msg)
         }
     }
 
-    func testOverlappingReplace3() throws {
+    @Test
+    func overlappingReplace3() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -535,10 +570,11 @@ class TokenStreamRewriterTests: XCTestCase {
         // wipes prior nested replace
         let result = try tokens.getText()
         let expecting = "barc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testOverlappingReplace4() throws {
+    @Test
+    func overlappingReplace4() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -550,10 +586,11 @@ class TokenStreamRewriterTests: XCTestCase {
         // wipes prior nested replace
         let result = try tokens.getText()
         let expecting = "abar"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testDropIdenticalReplace() throws {
+    @Test
+    func dropIdenticalReplace() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -565,10 +602,11 @@ class TokenStreamRewriterTests: XCTestCase {
         // drop previous, identical
         let result = try tokens.getText()
         let expecting = "afooc"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testDropPrevCoveredInsert() throws {
+    @Test
+    func dropPrevCoveredInsert() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -580,10 +618,11 @@ class TokenStreamRewriterTests: XCTestCase {
         // kill prev insert
         let result = try tokens.getText()
         let expecting = "afoofoo"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testLeaveAloneDisjointInsert() throws {
+    @Test
+    func leaveAloneDisjointInsert() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -593,10 +632,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.replace(2, 3, "foo")
         let result = try tokens.getText()
         let expecting = "axbfoo"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testLeaveAloneDisjointInsert2() throws {
+    @Test
+    func leaveAloneDisjointInsert2() throws {
         let input = ANTLRInputStream("abcc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -606,10 +646,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(1, "x")
         let result = try tokens.getText()
         let expecting = "axbfoo"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testInsertBeforeTokenThenDeleteThatToken() throws {
+    @Test
+    func insertBeforeTokenThenDeleteThatToken() throws {
         let input = ANTLRInputStream("abc")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -619,10 +660,11 @@ class TokenStreamRewriterTests: XCTestCase {
         try tokens.delete(2)
         let result = try tokens.getText()
         let expecting = "aby"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testDistinguishBetweenInsertAfterAndInsertBeforeToPreserverOrder() throws {
+    @Test
+    func distinguishBetweenInsertAfterAndInsertBeforeToPreserverOrder() throws {
         let input = ANTLRInputStream("aa")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -634,10 +676,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertAfter(1, "</b>")
         let result = try tokens.getText()
         let expecting = "<b>a</b><b>a</b>" // fails with <b>a<b></b>a</b>"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testDistinguishBetweenInsertAfterAndInsertBeforeToPreserverOrder2() throws {
+    @Test
+    func distinguishBetweenInsertAfterAndInsertBeforeToPreserverOrder2() throws {
         let input = ANTLRInputStream("aa")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -651,10 +694,11 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertAfter(1, "</b>")
         let result = try tokens.getText()
         let expecting = "<b><p>a</p></b><b>a</b>"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 
-    func testPreservesOrderOfContiguousInserts() throws {
+    @Test
+    func preservesOrderOfContiguousInserts() throws {
         let input = ANTLRInputStream("ab")
         let lexer = LexerA(input)
         let stream = CommonTokenStream(lexer)
@@ -669,6 +713,6 @@ class TokenStreamRewriterTests: XCTestCase {
         tokens.insertBefore(1, "!")
         let result = try tokens.getText()
         let expecting = "<div><b><p>a</p></b></div>!b"
-        XCTAssertEqual(expecting, result)
+        assertEquals(expecting, result)
     }
 }

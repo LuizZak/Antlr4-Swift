@@ -13,7 +13,8 @@ struct ThreadingTests {
     ///
     /// This test verifies parallel execution of the parser
     ///
-    func testParallelExecution() throws {
+    @Test
+    func parallelExecution() throws {
         let input = [
             "2 * 8 - 4",
             "2 + 8 / 4",

@@ -2,20 +2,21 @@
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
 
-import XCTest
+import Testing
 import Antlr4
 
-class VisitorTests: XCTestCase {
+struct VisitorTests {
     ///
     /// This test verifies the basic behavior of visitors, with an emphasis on
     /// {@link AbstractParseTreeVisitor#visitTerminal}.
     ///
-    func testVisitTerminalNode() throws {
+    @Test
+    func visitTerminalNode() throws {
         let lexer = VisitorBasicLexer(ANTLRInputStream("A"))
         let parser = try VisitorBasicParser(CommonTokenStream(lexer))
 
         let context = try parser.s()
-        XCTAssertEqual("(s A <EOF>)", context.toStringTree(parser))
+        assertEquals("(s A <EOF>)", context.toStringTree(parser))
 
         class Visitor: VisitorBasicBaseVisitor<String> {
             override func visitTerminal(_ node: TerminalNode) -> String? {
@@ -38,14 +39,15 @@ class VisitorTests: XCTestCase {
             [@1,1:0='<EOF>',<-1>,1:1]
 
             """
-        XCTAssertEqual(expected, result)
+        assertEquals(expected, result)
     }
 
     ///
     /// This test verifies the basic behavior of visitors, with an emphasis on
     /// {@link AbstractParseTreeVisitor#visitErrorNode}.
     ///
-    func testVisitErrorNode() throws {
+    @Test
+    func visitErrorNode() throws {
         let lexer = VisitorBasicLexer(ANTLRInputStream(""))
         let parser = try VisitorBasicParser(CommonTokenStream(lexer))
 
@@ -70,9 +72,9 @@ class VisitorTests: XCTestCase {
 
         let context = try parser.s()
         let errors = errorListener.errors
-        XCTAssertEqual("(s <missing 'A'> <EOF>)", context.toStringTree(parser))
-        XCTAssertEqual(1, errors.count)
-        XCTAssertEqual("line 1:0 missing 'A' at '<EOF>'", errors[0])
+        assertEquals("(s <missing 'A'> <EOF>)", context.toStringTree(parser))
+        assertEquals(1, errors.count)
+        assertEquals("line 1:0 missing 'A' at '<EOF>'", errors[0])
 
         class Visitor: VisitorBasicBaseVisitor<String> {
             override func visitErrorNode(_ node: ErrorNode) -> String? {
@@ -91,7 +93,7 @@ class VisitorTests: XCTestCase {
         let visitor = Visitor()
         let result = visitor.visit(context)
         let expected = "Error encountered: [@-1,-1:-1='<missing 'A'>',<1>,1:0]"
-        XCTAssertEqual(expected, result)
+        assertEquals(expected, result)
     }
 
     ///
@@ -99,13 +101,14 @@ class VisitorTests: XCTestCase {
     /// {@link ParseTreeVisitor#visit} after {@link AbstractParseTreeVisitor#shouldVisitNextChild} returns
     /// {@code false}.
     ///
-    func testShouldNotVisitEOF() throws {
+    @Test
+    func shouldNotVisitEOF() throws {
         let input = "A"
         let lexer = VisitorBasicLexer(ANTLRInputStream(input))
         let parser = try VisitorBasicParser(CommonTokenStream(lexer))
 
         let context = try parser.s()
-        XCTAssertEqual("(s A <EOF>)", context.toStringTree(parser))
+        assertEquals("(s A <EOF>)", context.toStringTree(parser))
 
         class Visitor: VisitorBasicBaseVisitor<String> {
             override func visitTerminal(_ node: TerminalNode) -> String? {
@@ -120,7 +123,7 @@ class VisitorTests: XCTestCase {
         let visitor = Visitor()
         let result = visitor.visit(context)
         let expected = "[@0,0:0='A',<1>,1:0]\n"
-        XCTAssertEqual(expected, result)
+        assertEquals(expected, result)
     }
 
     ///
@@ -128,17 +131,18 @@ class VisitorTests: XCTestCase {
     /// child. It also verifies that {@link AbstractParseTreeVisitor#defaultResult} provides the default return value for
     /// visiting a tree.
     ///
-    func testShouldNotVisitTerminal() throws {
+    @Test
+    func shouldNotVisitTerminal() throws {
         let input = "A"
         let lexer = VisitorBasicLexer(ANTLRInputStream(input))
         let parser = try VisitorBasicParser(CommonTokenStream(lexer))
 
         let context = try parser.s()
-        XCTAssertEqual("(s A <EOF>)", context.toStringTree(parser))
+        assertEquals("(s A <EOF>)", context.toStringTree(parser))
 
         class Visitor: VisitorBasicBaseVisitor<String> {
             override func visitTerminal(_ node: TerminalNode) -> String? {
-                XCTFail()
+                fail()
                 return nil
             }
 
@@ -154,19 +158,20 @@ class VisitorTests: XCTestCase {
         let visitor = Visitor()
         let result = visitor.visit(context)
         let expected = "default result"
-        XCTAssertEqual(expected, result)
+        assertEquals(expected, result)
     }
 
     ///
     /// This test verifies that the visitor correctly dispatches calls for labeled outer alternatives.
     ///
-    func testCalculatorVisitor() throws {
+    @Test
+    func calculatorVisitor() throws {
         let input = "2 + 8 / 2"
         let lexer = VisitorCalcLexer(ANTLRInputStream(input))
         let parser = try VisitorCalcParser(CommonTokenStream(lexer))
 
         let context = try parser.s()
-        XCTAssertEqual("(s (expr (expr 2) + (expr (expr 8) / (expr 2))) <EOF>)", context.toStringTree(parser))
+        assertEquals("(s (expr (expr 2) + (expr (expr 8) / (expr 2))) <EOF>)", context.toStringTree(parser))
 
         class Visitor: VisitorCalcBaseVisitor<Int> {
             override func visitS(_ ctx: VisitorCalcParser.SContext) -> Int? {
@@ -201,6 +206,6 @@ class VisitorTests: XCTestCase {
         let visitor = Visitor()
         let result = visitor.visit(context)
         let expected = 6
-        XCTAssertEqual(expected, result!)
+        assertEquals(expected, result!)
     }
 }

@@ -4,42 +4,46 @@
 
 import Foundation
 
-import XCTest
+import Testing
 import Antlr4
 
-class ANTLRInputStreamTests: XCTestCase {
-    func testASCIICharactersString() {
+struct ANTLRInputStreamTests {
+    @Test
+    func aSCIICharactersString() {
         let inputStream = ANTLRInputStream("Cat")
-        XCTAssertEqual(inputStream.LA(1), 0x0043)
-        XCTAssertEqual(inputStream.LA(2), 0x0061)
-        XCTAssertEqual(inputStream.LA(3), 0x0074)
+        assertEquals(inputStream.LA(1), 0x0043)
+        assertEquals(inputStream.LA(2), 0x0061)
+        assertEquals(inputStream.LA(3), 0x0074)
     }
 
-    func testBasicMultilingualPlaneCharactersString() {
+    @Test
+    func basicMultilingualPlaneCharactersString() {
         // Three Japanese hiragana characters.
         let inputStream = ANTLRInputStream("\u{3053}\u{306D}\u{3053}")
-        XCTAssertEqual(inputStream.LA(1), 0x3053)
-        XCTAssertEqual(inputStream.LA(2), 0x306D)
-        XCTAssertEqual(inputStream.LA(3), 0x3053)
+        assertEquals(inputStream.LA(1), 0x3053)
+        assertEquals(inputStream.LA(2), 0x306D)
+        assertEquals(inputStream.LA(3), 0x3053)
     }
 
-    func testSupplementaryMultilingualPlaneCharactersString() {
+    @Test
+    func supplementaryMultilingualPlaneCharactersString() {
         // Three "Cat", "Cat Face", and "Grinning Cat with Smiling Eyes" emojis
         let inputStream = ANTLRInputStream("\u{1F408}\u{1F431}\u{1F638}")
-        XCTAssertEqual(inputStream.LA(1), 0x1F408)
-        XCTAssertEqual(inputStream.LA(2), 0x1F431)
-        XCTAssertEqual(inputStream.LA(3), 0x1F638)
+        assertEquals(inputStream.LA(1), 0x1F408)
+        assertEquals(inputStream.LA(2), 0x1F431)
+        assertEquals(inputStream.LA(3), 0x1F638)
     }
 
-    func testGraphemeCharactersString() {
+    @Test
+    func graphemeCharactersString() {
         // One "Family (Man, Woman, Girl, Boy)" emoji
         let inputStream = ANTLRInputStream("\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}")
-        XCTAssertEqual(inputStream.LA(1), 0x1F468)
-        XCTAssertEqual(inputStream.LA(2), 0x200D)
-        XCTAssertEqual(inputStream.LA(3), 0x1F469)
-        XCTAssertEqual(inputStream.LA(4), 0x200D)
-        XCTAssertEqual(inputStream.LA(5), 0x1F467)
-        XCTAssertEqual(inputStream.LA(6), 0x200D)
-        XCTAssertEqual(inputStream.LA(7), 0x1F466)
+        assertEquals(inputStream.LA(1), 0x1F468)
+        assertEquals(inputStream.LA(2), 0x200D)
+        assertEquals(inputStream.LA(3), 0x1F469)
+        assertEquals(inputStream.LA(4), 0x200D)
+        assertEquals(inputStream.LA(5), 0x1F467)
+        assertEquals(inputStream.LA(6), 0x200D)
+        assertEquals(inputStream.LA(7), 0x1F466)
     }
 }

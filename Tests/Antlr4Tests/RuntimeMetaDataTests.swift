@@ -3,11 +3,12 @@
 /// can be found in the LICENSE.txt file in the project root.
 
 import Foundation
-import XCTest
+import Testing
 import Antlr4
 
-class RuntimeMetaDataTests: XCTestCase {
-    func testGetMajorMinorVersion() {
+struct RuntimeMetaDataTests {
+    @Test
+    func getMajorMinorVersion() {
         doGetMajorMinorVersionTest("", "")
         doGetMajorMinorVersionTest("4", "4")
         doGetMajorMinorVersionTest("4.", "4.")
@@ -37,5 +38,5 @@ class RuntimeMetaDataTests: XCTestCase {
 }
 
 private func doGetMajorMinorVersionTest(_ input: String, _ expected: String) {
-    XCTAssertEqual(RuntimeMetaData.getMajorMinorVersion(input), expected)
+    assertEquals(RuntimeMetaData.getMajorMinorVersion(input), expected)
 }

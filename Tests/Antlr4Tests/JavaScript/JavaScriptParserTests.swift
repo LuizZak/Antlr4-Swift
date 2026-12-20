@@ -1,5 +1,5 @@
+import Foundation
 import Testing
-import XCTest
 
 @testable import Antlr4
 
@@ -69,7 +69,7 @@ struct JavaScriptParserTests {
 
         if record {
             try serialized.write(to: outputUrl, atomically: true, encoding: .utf8)
-            XCTFail("Successfully recorded sample at \(outputUrl).")
+            fail("Successfully recorded sample at \(outputUrl).")
         } else {
             let output = try String(contentsOf: outputUrl, encoding: .utf8)
             if serialized != output {

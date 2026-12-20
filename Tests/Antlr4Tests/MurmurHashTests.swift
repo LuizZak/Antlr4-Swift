@@ -6,11 +6,12 @@
 /// public domain.
 /// https://stackoverflow.com/questions/14747343/murmurhash3-test-vectors
 
-import XCTest
+import Testing
 import Antlr4
 
-class MurmurHashTests: XCTestCase {
-    func testMurmurHash() {
+struct MurmurHashTests {
+    @Test
+    func murmurHash() {
         doMurmurHashTest("", 0, 0) //empty string with zero seed should give zero
         doMurmurHashTest("", 1, 0x514E28B7)
         doMurmurHashTest("", 0xffffffff, 0x81F16F39) //make sure seed value is handled unsigned
@@ -42,5 +43,5 @@ class MurmurHashTests: XCTestCase {
 }
 
 private func doMurmurHashTest(_ input: String, _ seed: UInt32, _ expected: UInt32) {
-    XCTAssertEqual(MurmurHash.hashString(input, seed), expected)
+    assertEquals(MurmurHash.hashString(input, seed), expected)
 }

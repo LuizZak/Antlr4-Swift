@@ -3,23 +3,28 @@
 /// can be found in the LICENSE.txt file in the project root.
 
 import Foundation
-import XCTest
+import Testing
 import Antlr4
 
-class ParseTreePatternMatcherTests: XCTestCase {
-    func testSplit() throws {
+struct ParseTreePatternMatcherTests {
+    @Test
+    func split() throws {
         try doSplitTest("", [TextChunk("")])
         try doSplitTest("Foo", [TextChunk("Foo")])
-        try doSplitTest("<ID> = <e:expr> ;",
-                        [TagChunk("ID"), TextChunk(" = "), TagChunk("e", "expr"), TextChunk(" ;")])
-        try doSplitTest("\\<ID\\> = <e:expr> ;",
-                        [TextChunk("<ID> = "), TagChunk("e", "expr"), TextChunk(" ;")])
+        try doSplitTest(
+            "<ID> = <e:expr> ;",
+            [TagChunk("ID"), TextChunk(" = "), TagChunk("e", "expr"), TextChunk(" ;")]
+        )
+        try doSplitTest(
+            "\\<ID\\> = <e:expr> ;",
+            [TextChunk("<ID> = "), TagChunk("e", "expr"), TextChunk(" ;")]
+        )
     }
 }
 
 private func doSplitTest(_ input: String, _ expected: [Chunk]) throws {
     let matcher = try makeMatcher()
-    XCTAssertEqual(try matcher.split(input), expected)
+    assertEquals(try matcher.split(input), expected)
 }
 
 private func makeMatcher() throws -> ParseTreePatternMatcher {

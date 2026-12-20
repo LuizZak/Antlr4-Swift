@@ -3,11 +3,12 @@
 /// can be found in the LICENSE.txt file in the project root.
 
 import Foundation
-import XCTest
+import Testing
 @testable import Antlr4
 
-class StringExtensionTests: XCTestCase {
-    func testLastIndex() {
+struct StringExtensionTests {
+    @Test
+    func lastIndex() {
         doLastIndexTest("", "", nil)
         doLastIndexTest("a", "", nil)
         doLastIndexTest("a", "a", 0)
@@ -25,5 +26,5 @@ private func doLastIndexTest(_ str: String, _ target: String, _ expectedOffset: 
     } else {
         expectedIdx = nil
     }
-    XCTAssertEqual(str.lastIndex(of: target), expectedIdx)
+    assertEquals(str.lastIndex(of: target), expectedIdx)
 }

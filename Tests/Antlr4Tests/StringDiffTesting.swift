@@ -1,5 +1,4 @@
 import Testing
-import XCTest
 
 public protocol DiffTestCaseFailureReporter {
     func _recordFailure(
