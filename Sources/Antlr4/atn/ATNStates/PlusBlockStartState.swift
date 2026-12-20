@@ -11,9 +11,9 @@
 /// real decision-making note for `A+`.
 ///
 public final class PlusBlockStartState: BlockStartState {
-    public var loopBackState: PlusLoopbackState?
+    internal var loopBackState: PlusLoopbackState?
 
     override public func getStateType() -> Int {
-        return ATNState.PLUS_BLOCK_START
+        ATNState.PLUS_BLOCK_START
     }
 }

@@ -5,7 +5,7 @@
 ///
 
 public final class StarLoopEntryState: DecisionState {
-    public var loopBackState: StarLoopbackState?
+    internal var loopBackState: StarLoopbackState?
 
     ///
     /// Indicates whether this state can benefit from a precedence DFA during SLL
@@ -17,7 +17,7 @@ public final class StarLoopEntryState: DecisionState {
     ///
     /// - seealso: org.antlr.v4.runtime.dfa.DFA#isPrecedenceDfa()
     ///
-    public var precedenceRuleDecision: Bool = false
+    internal(set) public var precedenceRuleDecision: Bool = false
 
     override public func getStateType() -> Int {
         ATNState.STAR_LOOP_ENTRY

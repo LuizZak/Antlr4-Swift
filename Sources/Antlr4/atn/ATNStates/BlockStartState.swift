@@ -8,5 +8,5 @@
 /// The start of a regular `(...)` block.
 ///
 public class BlockStartState: DecisionState {
-    public var endState: BlockEndState?
+    internal var endState: BlockEndState?
 }

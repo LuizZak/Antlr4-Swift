@@ -8,7 +8,7 @@
 /// Mark the end of a * or + loop.
 ///
 public final class LoopEndState: ATNState {
-    public var loopBackState: ATNState?
+    internal var loopBackState: ATNState?
 
     override public func getStateType() -> Int {
         ATNState.LOOP_END

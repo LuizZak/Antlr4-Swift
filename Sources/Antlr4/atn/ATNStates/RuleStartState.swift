@@ -5,8 +5,8 @@
 ///
 
 public final class RuleStartState: ATNState {
-    public var stopState: RuleStopState?
-    public var isPrecedenceRule: Bool = false
+    internal var stopState: RuleStopState?
+    internal(set) public var isPrecedenceRule: Bool = false
     //Synonymous with rule being left recursive; consider renaming.
 
     override public func getStateType() -> Int {

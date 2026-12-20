@@ -5,6 +5,6 @@
 ///
 
 public class DecisionState: ATNState {
-    public var decision: Int = -1
-    public var nonGreedy: Bool = false
+    internal(set) public var decision: Int = -1
+    internal(set) public var nonGreedy: Bool = false
 }
