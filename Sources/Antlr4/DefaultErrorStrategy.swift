@@ -154,7 +154,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
         if lastErrorStates == nil {
             lastErrorStates = IntervalSet()
         }
-        lastErrorStates!.add(recognizer.getState())
+        lastErrorStates?.add(recognizer.getState())
         let followSet = getErrorRecoverySet(recognizer)
         try consumeUntil(recognizer, followSet)
     }
@@ -713,7 +713,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     open func getErrorRecoverySet(_ recognizer: Parser) -> IntervalSet {
         let atn = recognizer.getInterpreter().atn
         var ctx: RuleContext? = recognizer._ctx
-        let recoverSet = IntervalSet()
+        var recoverSet = IntervalSet()
         while let ctxWrap = ctx, ctxWrap.invokingState >= 0 {
             // compute what follows who invoked us
             let invokingState = atn.states[ctxWrap.invokingState]!

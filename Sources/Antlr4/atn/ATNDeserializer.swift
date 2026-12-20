@@ -205,8 +205,7 @@ public class ATNDeserializer {
         for _ in 0..<nsets {
             let nintervals = data[p]
             p += 1
-            let set = IntervalSet()
-            sets.append(set)
+            var set = IntervalSet()
 
             let containsEof = (data[p] != 0)
             p += 1
@@ -217,6 +216,8 @@ public class ATNDeserializer {
             for _ in 0..<nintervals {
                 set.add(readUnicode(data, &p), readUnicode(data, &p))
             }
+
+            sets.append(set)
         }
     }
 

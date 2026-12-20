@@ -16,27 +16,15 @@
 /// the range _Integer#MIN_VALUE_ to _Integer#MAX_VALUE_
 /// (inclusive).
 ///
-public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
-    nonisolated(unsafe)
-    public static let COMPLETE_CHAR_SET: IntervalSet = {
-        let set = IntervalSet.of(Lexer.MIN_CHAR_VALUE, Lexer.MAX_CHAR_VALUE)
-        set.makeReadonly()
-        return set
-    }()
+public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
+    public static let COMPLETE_CHAR_SET: IntervalSet = IntervalSet.of(Lexer.MIN_CHAR_VALUE, Lexer.MAX_CHAR_VALUE)
 
-    nonisolated(unsafe)
-    public static let EMPTY_SET: IntervalSet = {
-        let set = IntervalSet()
-        set.makeReadonly()
-        return set
-    }()
+    public static let EMPTY_SET: IntervalSet = IntervalSet()
 
     ///
     /// The list of sorted, disjoint intervals.
     ///
     internal var intervals: [Interval]
-
-    internal var readonly = false
 
     ///
     /// public func equals(obj : AnyObject) -> Bool {
@@ -54,9 +42,8 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         self.intervals = intervals
     }
 
-    public convenience init(_ set: IntervalSet) {
-        self.init()
-        addAll(set)
+    public init(_ set: IntervalSet) {
+        intervals = set.intervals
     }
 
     public init(_ els: Int...) {
@@ -74,16 +61,14 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     /// Create a set with all ints within range [a..b] (inclusive)
     ///
     public static func of(_ a: Int, _ b: Int) -> IntervalSet {
-        let s = IntervalSet()
+        var s = IntervalSet()
 
         s.add(a, b)
 
         return s
     }
 
-    public func clear() throws {
-        precondition(!readonly, "can't alter readonly IntervalSet")
-
+    public mutating func clear() throws {
         intervals.removeAll()
     }
 
@@ -91,9 +76,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     /// Add a single element to the set.  An isolated element is stored
     /// as a range el..el.
     ///
-    public func add(_ el: Int) {
-        precondition(!readonly, "can't alter readonly IntervalSet")
-
+    public mutating func add(_ el: Int) {
         add(el, el)
     }
 
@@ -105,14 +88,12 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     /// If this is {1..5, 10..20}, adding 6..7 yields
     /// {1..5, 6..7, 10..20}.  Adding 4..8 yields {1..8, 10..20}.
     ///
-    public func add(_ a: Int, _ b: Int) {
+    public mutating func add(_ a: Int, _ b: Int) {
         add(Interval.of(a, b))
     }
 
     // copy on write so we can cache a..a intervals and sets of that
-    internal func add(_ addition: Interval) {
-        precondition(!readonly, "can't alter readonly IntervalSet")
-
+    internal mutating func add(_ addition: Interval) {
         if addition.b < addition.a {
             return
         }
@@ -170,7 +151,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     /// combine all sets in the array returned the or'd value
     ///
     public func or(_ sets: [IntervalSet]) -> IntSet {
-        let r = IntervalSet()
+        var r = IntervalSet()
         for s in sets {
             r.addAll(s)
         }
@@ -178,9 +159,9 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     }
 
     @discardableResult
-    public func addAll(_ set: IntSet?) -> IntSet {
+    public mutating func addAll(_ set: IntSet?) -> IntSet {
         guard let set = set else {
-             return self
+            return self
         }
 
         if let other = set as? IntervalSet {
@@ -225,7 +206,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
             return subtract(self, a)
         }
 
-        let other = IntervalSet()
+        var other = IntervalSet()
         other.addAll(a)
         return subtract(self, other)
     }
@@ -240,7 +221,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
             return IntervalSet()
         }
 
-        let result = IntervalSet(left)
+        var result = IntervalSet(left)
 
         guard let right = right, !right.isNil() else {
             // right set has no elements; just return the copy of the current set
@@ -310,7 +291,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     }
 
     public func or(_ a: IntSet) -> IntSet {
-        let o = IntervalSet()
+        var o = IntervalSet()
         o.addAll(self)
         o.addAll(a)
         return o
@@ -347,7 +328,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
                             intersection = IntervalSet()
                         }
 
-                        intersection!.add(mine.intersection(theirs))
+                        intersection?.add(mine.intersection(theirs))
                         j += 1
                     } else {
                         if theirs.properlyContains(mine) {
@@ -355,7 +336,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
                             if intersection == nil {
                                 intersection = IntervalSet()
                             }
-                            intersection!.add(mine.intersection(theirs))
+                            intersection?.add(mine.intersection(theirs))
                             i += 1
                         } else {
                             if !mine.disjoint(theirs) {
@@ -363,7 +344,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
                                 if intersection == nil {
                                     intersection = IntervalSet()
                                 }
-                                intersection!.add(mine.intersection(theirs))
+                                intersection?.add(mine.intersection(theirs))
                                 // Move the iterator of lower range [a..b], but not
                                 // the upper range as it may contain elements that will collide
                                 // with the next iterator. So, if mine=[0..115] and
@@ -459,20 +440,12 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         intervals
     }
 
-    public func hash(into hasher: inout Hasher) {
-        for interval in intervals {
-            hasher.combine(interval.a)
-            hasher.combine(interval.b)
-        }
-    }
-
     ///
     /// Are two IntervalSets equal?  Because all intervals are sorted
     /// and disjoint, equals is a simple linear walk over both lists
     /// to make sure they are the same.  Interval.equals() is used
     /// by the List.equals() method to check the ranges.
     ///
-
     public func toString(_ elemAreChar: Bool) -> String {
         if intervals.isEmpty {
             return "{}"
@@ -617,9 +590,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         return -1
     }
 
-    public func remove(_ el: Int) {
-        precondition(!readonly, "can't alter readonly IntervalSet")
-
+    public mutating func remove(_ el: Int) {
         var idx = intervals.startIndex
         while idx < intervals.endIndex {
             defer { intervals.formIndex(after: &idx) }
@@ -660,17 +631,5 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
                 add(el + 1, oldb) // add [x+1..b]
             }
         }
-    }
-
-    public func isReadonly() -> Bool {
-        readonly
-    }
-
-    public func makeReadonly() {
-        readonly = true
-    }
-
-    public static func == (lhs: IntervalSet, rhs: IntervalSet) -> Bool {
-        lhs.intervals == rhs.intervals
     }
 }

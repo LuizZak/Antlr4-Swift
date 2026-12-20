@@ -17,7 +17,7 @@ public protocol IntSet {
     ///
     /// - precondition: current set is not read-only.
     ///
-    func add(_ el: Int)
+    mutating func add(_ el: Int)
 
     ///
     /// Modify the current _org.antlr.v4.runtime.misc.IntSet_ object to contain all elements that are
@@ -29,7 +29,7 @@ public protocol IntSet {
     ///
     /// - precondition: current set is not read-only.
     ///
-    func addAll(_ set: IntSet?) -> IntSet
+    mutating func addAll(_ set: IntSet?) -> IntSet
 
     ///
     /// Return a new _org.antlr.v4.runtime.misc.IntSet_ object containing all elements that are
@@ -134,7 +134,7 @@ public protocol IntSet {
     ///
     /// - precondition: current set is not read-only.
     ///
-    func remove(_ el: Int)
+    mutating func remove(_ el: Int)
 
     ///
     /// Return a list containing the elements represented by the current set. The
