@@ -1,70 +1,70 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
+///
 
 
-/// 
-/// 
+///
+///
 /// The following images show the relation of states and
 /// `ATNState.transitions` for various grammar constructs.
-/// 
-/// 
+///
+///
 /// * Solid edges marked with an &#0949; indicate a required
 /// `atn.EpsilonTransition`.
-/// 
+///
 /// * Dashed edges indicate locations where any transition derived from
 /// `atn.Transition` might appear.
-/// 
+///
 /// * Dashed nodes are place holders for either a sequence of linked
 /// `atn.BasicState` states or the inclusion of a block representing a nested
 /// construct in one of the forms below.
-/// 
+///
 /// * Nodes showing multiple outgoing alternatives with a `...` support
 /// any number of alternatives (one or more). Nodes without the `...` only
 /// support the exact number of alternatives shown in the diagram.
-/// 
-/// 
+///
+///
 /// ## Basic Blocks
-/// 
+///
 /// ### Rule
-/// 
-/// 
-/// 
+///
+///
+///
 /// ## Block of 1 or more alternatives
-/// 
-/// 
-/// 
+///
+///
+///
 /// ## Greedy Loops
-/// 
+///
 /// ### Greedy Closure: `(...)*`
-/// 
-/// 
-/// 
+///
+///
+///
 /// ### Greedy Positive Closure: `(...)+`
-/// 
-/// 
-/// 
+///
+///
+///
 /// ### Greedy Optional: `(...)?`
-/// 
-/// 
-/// 
+///
+///
+///
 /// ## Non-Greedy Loops
-/// 
+///
 /// ### Non-Greedy Closure: `(...)*?`
-/// 
-/// 
-/// 
+///
+///
+///
 /// ### Non-Greedy Positive Closure: `(...)+?`
-/// 
-/// 
-/// 
+///
+///
+///
 /// ### Non-Greedy Optional: `(...)??`
-/// 
-/// 
-/// 
-/// 
+///
+///
+///
+///
 public class ATNState: Hashable, CustomStringConvertible {
     // constants for serialization
     public static let INVALID_TYPE: Int = 0
@@ -81,9 +81,8 @@ public class ATNState: Hashable, CustomStringConvertible {
     public static let PLUS_LOOP_BACK: Int = 11
     public static let LOOP_END: Int = 12
 
-    public static let serializationNames: Array<String> =
-
-    ["INVALID",
+    public static let serializationNames: Array<String> = [
+        "INVALID",
         "BASIC",
         "RULE_START",
         "BLOCK_START",
@@ -95,14 +94,14 @@ public class ATNState: Hashable, CustomStringConvertible {
         "STAR_LOOP_BACK",
         "STAR_LOOP_ENTRY",
         "PLUS_LOOP_BACK",
-        "LOOP_END"]
-
+        "LOOP_END",
+    ]
 
     public static let INVALID_STATE_NUMBER: Int = -1
 
-    /// 
+    ///
     /// Which ATN are we in?
-    /// 
+    ///
     public final var atn: ATN? = nil
 
     public internal(set) final var stateNumber: Int = INVALID_STATE_NUMBER
@@ -112,14 +111,14 @@ public class ATNState: Hashable, CustomStringConvertible {
 
     public private(set) final var epsilonOnlyTransitions: Bool = false
 
-    /// 
+    ///
     /// Track the transitions emanating from this ATN state.
-    /// 
+    ///
     internal private(set) final var transitions = [Transition]()
 
-    /// 
+    ///
     /// Used to cache lookahead during parsing, not used during construction
-    /// 
+    ///
     public internal(set) final var nextTokenWithinRule: IntervalSet?
 
 
