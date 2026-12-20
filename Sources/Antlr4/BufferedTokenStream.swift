@@ -1,82 +1,75 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
+///
 
-
-
-/// 
+///
 /// This implementation of _org.antlr.v4.runtime.TokenStream_ loads tokens from a
 /// _org.antlr.v4.runtime.TokenSource_ on-demand, and places the tokens in a buffer to provide
 /// access to any previous token by index.
-/// 
-/// 
+///
+///
 /// This token stream ignores the value of _org.antlr.v4.runtime.Token#getChannel_. If your
 /// parser requires the token stream filter tokens to only those on a particular
 /// channel, such as _org.antlr.v4.runtime.Token#DEFAULT_CHANNEL_ or
 /// _org.antlr.v4.runtime.Token#HIDDEN_CHANNEL_, use a filtering token stream such a
 /// _org.antlr.v4.runtime.CommonTokenStream_.
 ///
-
 public class BufferedTokenStream: TokenStream {
-    /// 
+    ///
     /// The _org.antlr.v4.runtime.TokenSource_ from which tokens for this stream are fetched.
-    /// 
+    ///
     internal var tokenSource: TokenSource
 
-    /// 
+    ///
     /// A collection of all tokens fetched from the token source. The list is
     /// considered a complete view of the input once _#fetchedEOF_ is set
     /// to `true`.
-    /// 
+    ///
     internal var tokens = [Token]()
 
-    /// 
+    ///
     /// The index into _#tokens_ of the current token (next token to
     /// _#consume_). _#tokens_`[`_#p_`]` should be
     /// _#LT LT(1)_.
-    /// 
+    ///
     /// This field is set to -1 when the stream is first constructed or when
     /// _#setTokenSource_ is called, indicating that the first token has
     /// not yet been fetched from the token source. For additional information,
     /// see the documentation of _org.antlr.v4.runtime.IntStream_ for a description of
     /// Initializing Methods.
-    /// 
+    ///
     internal var p = -1
 
-    /// 
+    ///
     /// Indicates whether the _org.antlr.v4.runtime.Token#EOF_ token has been fetched from
     /// _#tokenSource_ and added to _#tokens_. This field improves
     /// performance for the following cases:
-    /// 
+    ///
     /// * _#consume_: The lookahead check in _#consume_ to prevent
     /// consuming the EOF symbol is optimized by checking the values of
     /// _#fetchedEOF_ and _#p_ instead of calling _#LA_.
-    /// 
+    ///
     /// * _#fetch_: The check to prevent adding multiple EOF symbols into
     /// _#tokens_ is trivial with this field.
-    /// 
+    ///
     internal var fetchedEOF = false
-
 
     public init(_ tokenSource: TokenSource) {
         self.tokenSource = tokenSource
     }
 
-
     public func getTokenSource() -> TokenSource {
-        return tokenSource
+        tokenSource
     }
-
 
     public func index() -> Int {
-        return p
+        p
     }
 
-
     public func mark() -> Int {
-        return 0
+        0
     }
 
     public func release(_ marker: Int) {
@@ -87,17 +80,14 @@ public class BufferedTokenStream: TokenStream {
         try seek(0)
     }
 
-
     public func seek(_ index: Int) throws {
         try lazyInit()
         p = try adjustSeekIndex(index)
     }
 
-
     public func size() -> Int {
-        return tokens.count
+        tokens.count
     }
-
 
     public func consume() throws {
         var skipEofCheck: Bool
@@ -124,13 +114,13 @@ public class BufferedTokenStream: TokenStream {
         }
     }
 
-    /// 
+    ///
     /// Make sure index `i` in tokens has a token.
-    /// 
+    ///
     /// - returns: `true` if a token is located at index `i`, otherwise
     /// `false`.
     /// - seealso: #get(int i)
-    /// 
+    ///
     @discardableResult
     internal func sync(_ i: Int) throws -> Bool {
         assert(i >= 0, "Expected: i>=0")
@@ -144,11 +134,11 @@ public class BufferedTokenStream: TokenStream {
         return true
     }
 
-    /// 
+    ///
     /// Add `n` elements to buffer.
-    /// 
+    ///
     /// - returns: The actual number of elements added to the buffer.
-    /// 
+    ///
     internal func fetch(_ n: Int) throws -> Int {
         if fetchedEOF {
             return 0
@@ -177,9 +167,9 @@ public class BufferedTokenStream: TokenStream {
         return tokens[i]
     }
 
-    /// 
+    ///
     /// Get all tokens from start...stop inclusively
-    /// 
+    ///
     public func get(_ start: Int,_ stop: Int) throws -> Array<Token>? {
         var stop = stop
         if start < 0 || stop < 0 {
@@ -201,7 +191,7 @@ public class BufferedTokenStream: TokenStream {
     }
 
     public func LA(_ i: Int) throws -> Int {
-        return try LT(i)!.getType()
+        try LT(i)!.getType()
     }
 
     internal func LB(_ k: Int) throws -> Token? {
@@ -210,7 +200,6 @@ public class BufferedTokenStream: TokenStream {
         }
         return tokens[p - k]
     }
-
 
     public func LT(_ k: Int) throws -> Token? {
         try lazyInit()
@@ -231,21 +220,21 @@ public class BufferedTokenStream: TokenStream {
         return tokens[i]
     }
 
-    /// 
+    ///
     /// Allowed derived classes to modify the behavior of operations which change
     /// the current stream position by adjusting the target token index of a seek
     /// operation. The default implementation simply returns `i`. If an
     /// exception is thrown in this method, the current stream index should not be
     /// changed.
-    /// 
+    ///
     /// For example, _org.antlr.v4.runtime.CommonTokenStream_ overrides this method to ensure that
     /// the seek target is always an on-channel token.
-    /// 
+    ///
     /// - parameter i: The target token index.
     /// - returns: The adjusted target token index.
-    /// 
+    ///
     internal func adjustSeekIndex(_ i: Int) throws -> Int {
-        return i
+        i
     }
 
     internal final func lazyInit() throws {
@@ -259,9 +248,9 @@ public class BufferedTokenStream: TokenStream {
         p = try adjustSeekIndex(0)
     }
 
-    /// 
+    ///
     /// Reset this token stream by setting its token source.
-    /// 
+    ///
     public func setTokenSource(_ tokenSource: TokenSource) {
         self.tokenSource = tokenSource
         tokens.removeAll()
@@ -270,18 +259,18 @@ public class BufferedTokenStream: TokenStream {
     }
 
     public func getTokens() -> [Token] {
-        return tokens
+        tokens
     }
 
     public func getTokens(_ start: Int, _ stop: Int) throws -> [Token]? {
-        return try getTokens(start, stop, nil)
+        try getTokens(start, stop, nil)
     }
 
-    /// 
+    ///
     /// Given a start and stop index, return a List of all tokens in
     /// the token type BitSet.  Return null if no tokens were found.  This
     /// method looks at both on and off channel tokens.
-    /// 
+    ///
     public func getTokens(_ start: Int, _ stop: Int, _ types: Set<Int>?) throws -> [Token]? {
         try lazyInit()
         guard tokens.indices.contains(start),
@@ -307,15 +296,15 @@ public class BufferedTokenStream: TokenStream {
     }
 
     public func getTokens(_ start: Int, _ stop: Int, _ ttype: Int) throws -> [Token]? {
-        return try getTokens(start, stop, [ttype])
+        try getTokens(start, stop, [ttype])
     }
 
-    /// 
+    ///
     /// Given a starting index, return the index of the next token on channel.
     /// Return `i` if `tokens[i]` is on channel. Return the index of
     /// the EOF token if there are no tokens on channel between `i` and
     /// EOF.
-    /// 
+    ///
     internal func nextTokenOnChannel(_ i: Int, _ channel: Int) throws -> Int {
         var i = i
         try sync(i)
@@ -337,16 +326,16 @@ public class BufferedTokenStream: TokenStream {
         return i
     }
 
-    /// 
+    ///
     /// Given a starting index, return the index of the previous token on
     /// channel. Return `i` if `tokens[i]` is on channel. Return -1
     /// if there are no tokens on channel between `i` and 0.
-    /// 
-    /// 
+    ///
+    ///
     /// If `i` specifies an index at or after the EOF token, the EOF token
     /// index is returned. This is due to the fact that the EOF token is treated
     /// as though it were on every channel.
-    /// 
+    ///
     internal func previousTokenOnChannel(_ i: Int, _ channel: Int) throws -> Int {
         var i = i
         try sync(i)
@@ -367,11 +356,11 @@ public class BufferedTokenStream: TokenStream {
         return i
     }
 
-    /// 
+    ///
     /// Collect all tokens on specified channel to the right of
     /// the current token up until we see a token on DEFAULT_TOKEN_CHANNEL or
     /// EOF. If channel is -1, find any non default channel token.
-    /// 
+    ///
     public func getHiddenTokensToRight(_ tokenIndex: Int, _ channel: Int = -1) throws -> [Token]? {
         try lazyInit()
         guard tokens.indices.contains(tokenIndex) else {
@@ -384,8 +373,7 @@ public class BufferedTokenStream: TokenStream {
         // if none onchannel to right, nextOnChannel=-1 so set to = last token
         if nextOnChannel == -1 {
             to = size() - 1
-        }
-        else {
+        } else {
             to = nextOnChannel
         }
 
@@ -396,7 +384,7 @@ public class BufferedTokenStream: TokenStream {
     /// Collect all tokens on specified channel to the left of
     /// the current token up until we see a token on DEFAULT_TOKEN_CHANNEL.
     /// If channel is -1, find any non default channel token.
-    /// 
+    ///
     public func getHiddenTokensToLeft(_ tokenIndex: Int, _ channel: Int = -1) throws -> [Token]? {
         try lazyInit()
         guard tokens.indices.contains(tokenIndex) else {
@@ -437,16 +425,15 @@ public class BufferedTokenStream: TokenStream {
         return hidden
     }
 
-
     public func getSourceName() -> String {
-        return tokenSource.getSourceName()
+        tokenSource.getSourceName()
     }
 
-    /// 
+    ///
     /// Get the text of all tokens in this buffer.
-    /// 
+    ///
     public func getText() throws -> String {
-        return try getText(Interval.of(0, size() - 1))
+        try getText(Interval.of(0, size() - 1))
     }
 
     public func getText(_ interval: Interval) throws -> String {
@@ -466,11 +453,9 @@ public class BufferedTokenStream: TokenStream {
         return buf
     }
 
-
     public func getText(_ ctx: RuleContext) throws -> String {
-        return try getText(ctx.getSourceInterval())
+        try getText(ctx.getSourceInterval())
     }
-
 
     public func getText(_ start: Token?, _ stop: Token?) throws -> String {
         if let start = start, let stop = stop {
@@ -480,9 +465,9 @@ public class BufferedTokenStream: TokenStream {
         return ""
     }
 
-    /// 
+    ///
     /// Get all tokens from lexer until EOF
-    /// 
+    ///
     public func fill() throws {
         try lazyInit()
         let blockSize = 1000

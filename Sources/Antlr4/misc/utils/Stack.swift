@@ -36,3 +36,9 @@ public struct Stack<T> {
         items.last
     }
 }
+
+extension Stack: ExpressibleByArrayLiteral {
+    public init(arrayLiteral elements: T...) {
+        self.init(items: elements)
+    }
+}

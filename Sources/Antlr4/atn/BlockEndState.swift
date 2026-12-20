@@ -13,8 +13,7 @@
 public final class BlockEndState: ATNState {
     public var startState: BlockStartState?
 
-    override
-    public func getStateType() -> Int {
+    override public func getStateType() -> Int {
         return ATNState.BLOCK_END
     }
 }

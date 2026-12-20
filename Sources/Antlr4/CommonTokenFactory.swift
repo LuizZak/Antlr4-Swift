@@ -4,12 +4,10 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 ///
 /// This default implementation of _org.antlr.v4.runtime.TokenFactory_ creates
 /// _org.antlr.v4.runtime.CommonToken_ objects.
 ///
-
 public class CommonTokenFactory: TokenFactory {
     ///
     /// The default _org.antlr.v4.runtime.CommonTokenFactory_ instance.
@@ -80,8 +78,7 @@ public class CommonTokenFactory: TokenFactory {
         t.setCharPositionInLine(charPositionInLine)
         if let text = text {
             t.setText(text)
-        }
-        else if let cStream = source.stream, copyText {
+        } else if let cStream = source.stream, copyText {
             t.setText(try! cStream.getText(Interval.of(start, stop)))
         }
 

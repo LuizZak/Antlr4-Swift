@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 ///
 /// Implements the `more` lexer action by calling _org.antlr.v4.runtime.Lexer#more_.
 ///
@@ -14,7 +13,6 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-
 public final class LexerMoreAction: LexerAction, CustomStringConvertible {
     ///
     /// Provides a singleton instance of this parameterless lexer action.

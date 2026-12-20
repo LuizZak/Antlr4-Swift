@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 ///
 /// Specialized _java.util.Set_`<`_org.antlr.v4.runtime.atn.ATNConfig_`>` that can track
 /// info about the set, with support for combining similar configurations using a
@@ -18,7 +17,6 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     /// the number of objects associated with ATNConfigs. The other solution is to
     /// use a hash table that lets us specify the equals/hashcode operation.
     ///
-
 
     ///
     /// Indicates that the set of configurations is read-only. Do not
@@ -91,57 +89,56 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     /// _#hasSemanticContext_ when necessary.
     ///
     /// - precondition: current set is not read-only.
-    /// 
+    ///
     @discardableResult
     public func add(
         _ config: ATNConfig,
-        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?) -> Bool {
-            precondition(!readonly, "This set is readonly")
+        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?
+    ) -> Bool {
+        precondition(!readonly, "This set is readonly")
 
-            if config.semanticContext != SemanticContext.Empty.Instance {
-                hasSemanticContext = true
-            }
-            if config.getOuterContextDepth() > 0 {
-                dipsIntoOuterContext = true
-            }
-            let existing: ATNConfig = getOrAdd(config)
-            if existing === config {
-                // we added this new one
-                cachedHashCode = -1
-                configs.append(config)  // track order here
-                return true
-            }
-            // a previous (s,i,pi,_), merge with it and save result
-            let rootIsWildcard = !fullCtx
-
-            let merged = PredictionContext.merge(existing.context!, config.context!, rootIsWildcard, &mergeCache)
-
-            // no need to check for existing.context, config.context in cache
-            // since only way to create new graphs is "call rule" and here. We
-            // cache at both places.
-            existing.reachesIntoOuterContext =
-                max(existing.reachesIntoOuterContext, config.reachesIntoOuterContext)
-
-            // make sure to preserve the precedence filter suppression during the merge
-            if config.isPrecedenceFilterSuppressed() {
-                existing.setPrecedenceFilterSuppressed(true)
-            }
-
-            existing.context = merged // replace context; no need to alt mapping
+        if config.semanticContext != SemanticContext.Empty.Instance {
+            hasSemanticContext = true
+        }
+        if config.getOuterContextDepth() > 0 {
+            dipsIntoOuterContext = true
+        }
+        let existing: ATNConfig = getOrAdd(config)
+        if existing === config {
+            // we added this new one
+            cachedHashCode = -1
+            configs.append(config)  // track order here
             return true
+        }
+        // a previous (s,i,pi,_), merge with it and save result
+        let rootIsWildcard = !fullCtx
+
+        let merged = PredictionContext.merge(existing.context!, config.context!, rootIsWildcard, &mergeCache)
+
+        // no need to check for existing.context, config.context in cache
+        // since only way to create new graphs is "call rule" and here. We
+        // cache at both places.
+        existing.reachesIntoOuterContext =
+            max(existing.reachesIntoOuterContext, config.reachesIntoOuterContext)
+
+        // make sure to preserve the precedence filter suppression during the merge
+        if config.isPrecedenceFilterSuppressed() {
+            existing.setPrecedenceFilterSuppressed(true)
+        }
+
+        existing.context = merged // replace context; no need to alt mapping
+        return true
     }
 
     public func getOrAdd(_ config: ATNConfig) -> ATNConfig {
-
-        return configLookup.getOrAdd(config)
+        configLookup.getOrAdd(config)
     }
-
 
     ///
     /// Return a List holding list of configs
     ///
     public func elements() -> [ATNConfig] {
-        return configs
+        configs
     }
 
     public func getStates() -> Set<ATNState> {
@@ -179,10 +176,10 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     public func get(_ i: Int) -> ATNConfig {
-        return configs[i]
+        configs[i]
     }
 
-    /// 
+    ///
     /// - precondition: current set is not read-only.
     public func optimizeConfigs(_ interpreter: ATNSimulator) {
         precondition(!readonly, "This set is readonly")
@@ -192,7 +189,6 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         }
         for config in configs {
             config.context = interpreter.getCachedContext(config.context!)
-
         }
     }
 
@@ -210,8 +206,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
                 cachedHashCode = configsHashValue
             }
             hasher.combine(cachedHashCode)
-        }
-        else {
+        } else {
             hasher.combine(configsHashValue)
         }
     }
@@ -225,23 +220,20 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     public var count: Int {
-        return configs.count
+        configs.count
     }
 
     public func size() -> Int {
-        return configs.count
+        configs.count
     }
-
 
     public func isEmpty() -> Bool {
-        return configs.isEmpty
+        configs.isEmpty
     }
-
 
     public func contains(_ o: ATNConfig) -> Bool {
-        return configLookup.contains(o)
+        configLookup.contains(o)
     }
-
 
     public func clear() throws {
         if readonly {
@@ -253,13 +245,12 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     public func isReadonly() -> Bool {
-        return readonly
+        readonly
     }
 
     public func setReadonly(_ readonly: Bool) {
         self.readonly = readonly
         configLookup.removeAll()
-
     }
 
     public var description: String {
@@ -374,7 +365,11 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         return alt
     }
 
-    public func removeAllConfigsNotInRuleStopState(_ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?,_ lookToEndOfRule: Bool,_ atn: ATN) -> ATNConfigSet {
+    public func removeAllConfigsNotInRuleStopState(
+        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?,
+        _ lookToEndOfRule: Bool,
+        _ atn: ATN
+    ) -> ATNConfigSet {
         if PredictionMode.allConfigsInRuleStopStates(self) {
             return self
         }
@@ -398,8 +393,11 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         return result
     }
 
-    public func applyPrecedenceFilter(_ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?,_ parser: Parser,_ _outerContext: ParserRuleContext!) throws -> ATNConfigSet {
-
+    public func applyPrecedenceFilter(
+        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?,
+        _ parser: Parser,
+        _ _outerContext: ParserRuleContext!
+    ) throws -> ATNConfigSet {
         let configSet = ATNConfigSet(fullCtx)
         var statesFromAlt1 = [Int: PredictionContext]()
         for config in configs {
@@ -458,8 +456,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         for i in 1...nalts {
             if altToPred[i] == nil {
                 altToPred[i] = SemanticContext.Empty.Instance
-            }
-            else if altToPred[i] != SemanticContext.Empty.Instance {
+            } else if altToPred[i] != SemanticContext.Empty.Instance {
                 nPredAlts += 1
             }
         }
@@ -500,7 +497,8 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     ///
     public func splitAccordingToSemanticValidity(
         _ outerContext: ParserRuleContext,
-        _ evalSemanticContext: (SemanticContext, ParserRuleContext, Int, Bool) throws -> Bool) rethrows -> (ATNConfigSet, ATNConfigSet) {
+        _ evalSemanticContext: (SemanticContext, ParserRuleContext, Int, Bool) throws -> Bool
+    ) rethrows -> (ATNConfigSet, ATNConfigSet) {
         let succeeded = ATNConfigSet(fullCtx)
         let failed = ATNConfigSet(fullCtx)
         for config in configs {
@@ -528,25 +526,24 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     public var hasConfigInRuleStopState: Bool {
-        return configs.contains(where: { $0.state is RuleStopState })
+        configs.contains(where: { $0.state is RuleStopState })
     }
 
     public var allConfigsInRuleStopStates: Bool {
-        return !configs.contains(where: { !($0.state is RuleStopState) })
-    }
-}
-
-
-public func ==(lhs: ATNConfigSet, rhs: ATNConfigSet) -> Bool {
-    if lhs === rhs {
-        return true
+        !configs.contains(where: { !($0.state is RuleStopState) })
     }
 
-    return
-        lhs.configs == rhs.configs && // includes stack context
-        lhs.fullCtx == rhs.fullCtx &&
-        lhs.uniqueAlt == rhs.uniqueAlt &&
-        lhs.conflictingAlts == rhs.conflictingAlts &&
-        lhs.hasSemanticContext == rhs.hasSemanticContext &&
-        lhs.dipsIntoOuterContext == rhs.dipsIntoOuterContext
+    public static func == (lhs: ATNConfigSet, rhs: ATNConfigSet) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+
+        return
+            lhs.configs == rhs.configs && // includes stack context
+            lhs.fullCtx == rhs.fullCtx &&
+            lhs.uniqueAlt == rhs.uniqueAlt &&
+            lhs.conflictingAlts == rhs.conflictingAlts &&
+            lhs.hasSemanticContext == rhs.hasSemanticContext &&
+            lhs.dipsIntoOuterContext == rhs.dipsIntoOuterContext
+    }
 }

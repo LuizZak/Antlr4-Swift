@@ -4,6 +4,8 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
+import Foundation
+
 ///
 /// A tree structure used to record the semantic context in which
 /// an ATN configuration is valid.  It's either a single predicate,
@@ -12,9 +14,6 @@
 /// I have scoped the _org.antlr.v4.runtime.atn.SemanticContext.AND_, _org.antlr.v4.runtime.atn.SemanticContext.OR_, and _org.antlr.v4.runtime.atn.SemanticContext.Predicate_ subclasses of
 /// _org.antlr.v4.runtime.atn.SemanticContext_ within the scope of this outer class.
 ///
-
-import Foundation
-
 public class SemanticContext: Hashable, CustomStringConvertible {
     ///
     /// For context independent predicates, we evaluate them without a local
@@ -50,7 +49,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     /// semantic context after precedence predicates are evaluated.
     ///
     public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
-        return self
+        self
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -165,7 +164,6 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     ///
     /// -  4.3
     ///
-
     public class Operator: SemanticContext {
         ///
         /// Gets the operands for the semantic context operator.
@@ -249,8 +247,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
                 if evaluated == nil {
                     // The AND context is false if any element is false
                     return nil
-                }
-                else if evaluated != SemanticContext.Empty.Instance {
+                } else if evaluated != SemanticContext.Empty.Instance {
                     // Reduce the result by skipping true elements
                     operands.append(evaluated!)
                 }
@@ -342,8 +339,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
                 if evaluated == SemanticContext.Empty.Instance {
                     // The OR context is true if any element is true
                     return SemanticContext.Empty.Instance
-                }
-                else if let evaluated = evaluated {
+                } else if let evaluated = evaluated {
                     // Reduce the result by skipping false elements
                     operands.append(evaluated)
                 }
@@ -415,8 +411,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         return result
     }
 
-
-    public static func ==(lhs: SemanticContext, rhs: SemanticContext) -> Bool {
+    public static func == (lhs: SemanticContext, rhs: SemanticContext) -> Bool {
         if lhs === rhs {
             return true
         }

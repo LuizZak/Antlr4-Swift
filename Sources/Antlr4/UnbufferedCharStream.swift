@@ -73,7 +73,6 @@ open class UnbufferedCharStream: CharStream {
     internal let input: InputStream
     private var unicodeIterator: UnicodeScalarStreamIterator
 
-
     /** The name or source of this char stream. */
     public var name: String = ""
 
@@ -144,11 +143,9 @@ open class UnbufferedCharStream: CharStream {
     internal func nextChar() -> Int? {
         if let next = unicodeIterator.next() {
             return Int(next.value)
-        }
-        else if unicodeIterator.hasErrorOccurred {
+        } else if unicodeIterator.hasErrorOccurred {
             return nil
-        }
-        else {
+        } else {
             return nil
         }
     }
@@ -213,8 +210,7 @@ open class UnbufferedCharStream: CharStream {
                     data = [Int](repeating: 0, count: bufferSize)
                 }
                 n = 0
-            }
-            else {
+            } else {
                 data = Array(data[p ..< n])
                 n -= p
             }
@@ -224,7 +220,7 @@ open class UnbufferedCharStream: CharStream {
     }
 
     public func index() -> Int {
-        return currentCharIndex
+        currentCharIndex
     }
 
     /** Seek to absolute character index, which might not be in the current
@@ -246,8 +242,7 @@ open class UnbufferedCharStream: CharStream {
         let i = index - getBufferStartIndex()
         if i < 0 {
             throw ANTLRError.illegalArgument(msg: "cannot seek to negative index \(index)")
-        }
-        else if i >= n {
+        } else if i >= n {
             let si = getBufferStartIndex()
             let ei = si + n
             let msg = "seek to index outside buffer: \(index) not in \(si)..\(ei)"
@@ -258,8 +253,7 @@ open class UnbufferedCharStream: CharStream {
         currentCharIndex = index
         if p == 0 {
             lastChar = lastCharBufferStart
-        }
-        else {
+        } else {
             lastChar = data[p - 1]
         }
     }
@@ -269,7 +263,7 @@ open class UnbufferedCharStream: CharStream {
     }
 
     public func getSourceName() -> String {
-        return name
+        name
     }
 
     public func getText(_ interval: Interval) throws -> String {
@@ -304,10 +298,9 @@ open class UnbufferedCharStream: CharStream {
     }
 
     internal func getBufferStartIndex() -> Int {
-        return currentCharIndex - p
+        currentCharIndex - p
     }
 }
-
 
 fileprivate struct UInt8StreamIterator: IteratorProtocol {
     private static let bufferSize = 1024
@@ -317,7 +310,6 @@ fileprivate struct UInt8StreamIterator: IteratorProtocol {
     private var buffGen: IndexingIterator<ArraySlice<UInt8>>
 
     var hasErrorOccurred = false
-
 
     init(_ stream: InputStream) {
         self.stream = stream
@@ -349,8 +341,7 @@ fileprivate struct UInt8StreamIterator: IteratorProtocol {
         if count < 0 {
             hasErrorOccurred = true
             return nil
-        }
-        else if count == 0 {
+        } else if count == 0 {
             return nil
         }
 

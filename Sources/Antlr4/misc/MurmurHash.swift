@@ -3,14 +3,11 @@
  * can be found in the LICENSE.txt file in the project root.
  */
 
-
-
 ///
 /// https://en.wikipedia.org/wiki/MurmurHash
 ///
 /// - Author: Sam Harwell
 ///
-
 public final class MurmurHash {
     private static let DEFAULT_SEED: UInt32 = 0
 
@@ -140,6 +137,7 @@ public final class MurmurHash {
     ///
     public static func hashString(_ s: String, _ seed: UInt32) -> UInt32 {
         let bytes = Array(s.utf8)
+
         return hashBytesLittleEndian(bytes, seed)
     }
 

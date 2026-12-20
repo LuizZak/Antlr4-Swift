@@ -1,11 +1,15 @@
+import Testing
 import XCTest
 
 @testable import Antlr4
 
-class JavaScriptParserTests: XCTestCase {
-    #if JS_TEST_FIXTURES
-
-    func testFixtures() throws {
+struct JavaScriptParserTests {
+#if DEBUG
+    @Test(.disabled())
+#else
+    @Test
+#endif
+    func fixtures() throws {
         // 13.93 (13.93) seconds - after setup
         // 13.066 (13.066) seconds - after making Interval a struct
         // 13.037 (13.037) seconds - after making MultiMap a struct
@@ -20,9 +24,7 @@ class JavaScriptParserTests: XCTestCase {
         // 5.698 - After upstream re-merge; replacing 'throw's with 'precondition's
         // 5.974 - After merging 3365938 & 0a49b1e
         // 5.751 - After merging 4518ce9
-        let urls = try XCTUnwrap(Bundle.module.urls(forResourcesWithExtension: ".js", subdirectory: nil))
-
-        let exp = expectation(description: "JSON parsing test")
+        let urls = try #require(Bundle.module.urls(forResourcesWithExtension: ".js", subdirectory: nil))
 
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 8
@@ -33,21 +35,15 @@ class JavaScriptParserTests: XCTestCase {
 
             queue.addOperation {
                 do {
-                    try self._runTest(inputUrl: url, outputUrl: outputUrl, record: false)
+                    try Self._runTest(inputUrl: url, outputUrl: outputUrl, record: false)
                 } catch {
 
                 }
             }
         }
 
-        queue.addBarrierBlock {
-            exp.fulfill()
-        }
-
-        waitForExpectations(timeout: 30.0)
+        queue.waitUntilAllOperationsAreFinished()
     }
-
-    #endif
 
     private func _findOutputPath(_ jsFileInput: URL) -> URL {
         URL(fileURLWithPath: #filePath)
@@ -57,8 +53,8 @@ class JavaScriptParserTests: XCTestCase {
             .appendingPathExtension("output")
     }
 
-    private func _runTest(inputUrl: URL, outputUrl: URL, record: Bool = false, line: UInt = #line) throws {
-        let input = try String(contentsOf: inputUrl)
+    private static func _runTest(inputUrl: URL, outputUrl: URL, record: Bool = false, line: UInt = #line) throws {
+        let input = try String(contentsOf: inputUrl, encoding: .utf8)
 
         let lexer = JavaScriptLexer(ANTLRInputStream(input))
         let tokenStream = CommonTokenStream(lexer)
@@ -75,7 +71,7 @@ class JavaScriptParserTests: XCTestCase {
             try serialized.write(to: outputUrl, atomically: true, encoding: .utf8)
             XCTFail("Successfully recorded sample at \(outputUrl).")
         } else {
-            let output = try String(contentsOf: outputUrl)
+            let output = try String(contentsOf: outputUrl, encoding: .utf8)
             if serialized != output {
                 print("Failed test file \(inputUrl.lastPathComponent)")
             }
@@ -84,10 +80,10 @@ class JavaScriptParserTests: XCTestCase {
         }
     }
 
-    private func _diffTest(expected: String, line: UInt = #line) -> DiffingTest {
-        let string = DiffableString(string: expected, location: .init(file: #file, line: line))
+    private static func _diffTest(expected: String, line: UInt = #line) -> DiffingTest {
+        let string = DiffableString(string: expected, location: .init())
 
-        return DiffingTest(expected: string, testCase: self, highlightLineInEditor: false, diffOnly: true)
+        return DiffingTest(expected: string, highlightLineInEditor: false, diffOnly: true)
     }
 }
 
@@ -136,13 +132,14 @@ class AntlrDiagnosticsErrorListener: BaseErrorListener {
         super.init()
     }
 
-    override func syntaxError<T>(_ recognizer: Recognizer<T>,
-                                 _ offendingSymbol: AnyObject?,
-                                 _ line: Int,
-                                 _ charPositionInLine: Int,
-                                 _ msg: String,
-                                 _ e: AnyObject?) where T : ATNSimulator {
-
+    override func syntaxError<T>(
+        _ recognizer: Recognizer<T>,
+        _ offendingSymbol: AnyObject?,
+        _ line: Int,
+        _ charPositionInLine: Int,
+        _ msg: String,
+        _ e: AnyObject?
+    ) where T : ATNSimulator {
         diagnostics.append(
             .syntaxError(
                 line: line,
@@ -152,14 +149,15 @@ class AntlrDiagnosticsErrorListener: BaseErrorListener {
         )
     }
 
-    override func reportAmbiguity(_ recognizer: Parser,
-                                  _ dfa: DFAParser,
-                                  _ startIndex: Int,
-                                  _ stopIndex: Int,
-                                  _ exact: Bool,
-                                  _ ambiguousAlts: BitSet,
-                                  _ configs: ATNConfigSetParser) {
-
+    override func reportAmbiguity(
+        _ recognizer: Parser,
+        _ dfa: DFAParser,
+        _ startIndex: Int,
+        _ stopIndex: Int,
+        _ exact: Bool,
+        _ ambiguousAlts: BitSet,
+        _ configs: ATNConfigSetParser
+    ) {
         diagnostics.append(
             .ambiguity(
                 startIndex: startIndex,
@@ -171,13 +169,14 @@ class AntlrDiagnosticsErrorListener: BaseErrorListener {
         )
     }
 
-    override func reportAttemptingFullContext(_ recognizer: Parser,
-                                              _ dfa: DFAParser,
-                                              _ startIndex: Int,
-                                              _ stopIndex: Int,
-                                              _ conflictingAlts: BitSet?,
-                                              _ configs: ATNConfigSetParser) {
-
+    override func reportAttemptingFullContext(
+        _ recognizer: Parser,
+        _ dfa: DFAParser,
+        _ startIndex: Int,
+        _ stopIndex: Int,
+        _ conflictingAlts: BitSet?,
+        _ configs: ATNConfigSetParser
+    ) {
         diagnostics.append(
             .attemptingFullContext(
                 startIndex: startIndex,
@@ -188,13 +187,14 @@ class AntlrDiagnosticsErrorListener: BaseErrorListener {
         )
     }
 
-    override func reportContextSensitivity(_ recognizer: Parser,
-                                           _ dfa: DFAParser,
-                                           _ startIndex: Int,
-                                           _ stopIndex: Int,
-                                           _ prediction: Int,
-                                           _ configs: ATNConfigSetParser) {
-
+    override func reportContextSensitivity(
+        _ recognizer: Parser,
+        _ dfa: DFAParser,
+        _ startIndex: Int,
+        _ stopIndex: Int,
+        _ prediction: Int,
+        _ configs: ATNConfigSetParser
+    ) {
         diagnostics.append(
             .contextSensitivity(
                 startIndex: startIndex,

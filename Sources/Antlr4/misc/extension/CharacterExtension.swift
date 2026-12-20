@@ -18,13 +18,16 @@ extension Character {
     var integerValue: Int {
         Int(String(self)) ?? 0
     }
+
     public init(integerLiteral value: IntegerLiteralType) {
         self = Character(UnicodeScalar(value)!)
     }
+
     var utf8Value: UInt8 {
         for s in String(self).utf8 {
             return s
         }
+
         return 0
     }
 
@@ -32,6 +35,7 @@ extension Character {
         for s in String(self).utf16 {
             return s
         }
+
         return 0
     }
 
@@ -51,8 +55,11 @@ extension Character {
 
     public static func isJavaIdentifierStart(_ char: Int) -> Bool {
         let ch = Character(integerLiteral: char)
-        return ch == "_" || ch == "$" || ("a" <= ch && ch <= "z")
-                || ("A" <= ch && ch <= "Z")
+
+        return ch == "_"
+            || ch == "$"
+            || ("a" <= ch && ch <= "z")
+            || ("A" <= ch && ch <= "Z")
     }
 
     public static func isJavaIdentifierPart(_ char: Int) -> Bool {
@@ -65,8 +72,6 @@ extension Character {
         let MIN_HIGH_SURROGATE = 0xd800 //"\u{dbff}"  //"\u{DBFF}"  //"\u{DBFF}"
         let MIN_LOW_SURROGATE = 0xdc00 //"\u{dc00}" //"\u{DC00}"
 
-        return ((high << 10) + low) + (MIN_SUPPLEMENTARY_CODE_POINT
-                - (MIN_HIGH_SURROGATE << 10)
-                - MIN_LOW_SURROGATE)
+        return ((high << 10) + low) + (MIN_SUPPLEMENTARY_CODE_POINT - (MIN_HIGH_SURROGATE << 10) - MIN_LOW_SURROGATE)
     }
 }

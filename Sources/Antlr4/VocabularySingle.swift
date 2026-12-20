@@ -9,7 +9,6 @@
 ///
 /// - Author: Sam Harwell
 ///
-
 public struct Vocabulary: Sendable {
     public static let EMPTY_NAMES: [String?] = [""]
 

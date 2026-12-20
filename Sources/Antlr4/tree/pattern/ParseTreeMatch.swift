@@ -6,7 +6,6 @@
 ///
 /// Represents the result of matching a _org.antlr.v4.runtime.tree.ParseTree_ against a tree pattern.
 ///
-
 public struct ParseTreeMatch: CustomStringConvertible {
     ///
     /// This is the backing field for _#getTree()_.
@@ -44,7 +43,6 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// - Throws: ANTLRError.ilegalArgument if `labels` is `null`
     ///
     public init(_ tree: ParseTree, _ pattern: ParseTreePattern, _ labels: MultiMap<String, ParseTree>, _ mismatchedNode: ParseTree?) {
-
         self.tree = tree
         self.pattern = pattern
         self.labels = labels
@@ -67,14 +65,12 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// - Returns: The last _org.antlr.v4.runtime.tree.ParseTree_ to match a tag with the specified
     /// label, or `null` if no parse tree matched a tag with the label.
     ///
-
     public func get(_ label: String) -> ParseTree? {
         if let parseTrees = labels.get(label), parseTrees.count > 0 {
             return parseTrees[parseTrees.count - 1]   // return last if multiple
         } else {
             return nil
         }
-
     }
 
     ///
@@ -118,7 +114,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// pattern did not contain any rule or token tags, this map will be empty.
     ///
     public func getLabels() -> MultiMap<String, ParseTree> {
-        return labels
+        labels
     }
 
     ///
@@ -128,7 +124,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// if the match was successful.
     ///
     public func getMismatchedNode() -> ParseTree? {
-        return mismatchedNode
+        mismatchedNode
     }
 
     ///
@@ -138,7 +134,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// `false`.
     ///
     public func succeeded() -> Bool {
-        return mismatchedNode == nil
+        mismatchedNode == nil
     }
 
     ///
@@ -147,7 +143,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// - Returns: The tree pattern we are matching against.
     ///
     public func getPattern() -> ParseTreePattern {
-        return pattern
+        pattern
     }
 
     ///
@@ -156,7 +152,7 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// - Returns: The _org.antlr.v4.runtime.tree.ParseTree_ we are trying to match to a pattern.
     ///
     public func getTree() -> ParseTree {
-        return tree
+        tree
     }
 
     public var description: String {

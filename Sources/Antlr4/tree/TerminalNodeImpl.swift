@@ -3,18 +3,20 @@
  * can be found in the LICENSE.txt file in the project root.
  */
 
-
 public class TerminalNodeImpl: TerminalNode {
     public var symbol: Token
     public weak var parent: ParseTree?
+
+    public var debugDescription: String {
+        description
+    }
 
     public init(_ symbol: Token) {
         self.symbol = symbol
     }
 
-
     public func getChild(_ i: Int) -> Tree? {
-        return nil
+        nil
     }
 
     open subscript(index: Int) -> ParseTree {
@@ -22,11 +24,11 @@ public class TerminalNodeImpl: TerminalNode {
     }
 
     public func getSymbol() -> Token? {
-        return symbol
+        symbol
     }
 
     public func getParent() -> Tree? {
-        return parent
+        parent
     }
 
     public func setParent(_ parent: RuleContext) {
@@ -34,7 +36,7 @@ public class TerminalNodeImpl: TerminalNode {
     }
 
     public func getPayload() -> AnyObject {
-        return symbol
+        symbol
     }
 
     public func getSourceInterval() -> Interval {
@@ -45,20 +47,19 @@ public class TerminalNodeImpl: TerminalNode {
     }
 
     public func getChildCount() -> Int {
-        return 0
+        0
     }
 
-
     public func accept<T>(_ visitor: ParseTreeVisitor<T>) -> T? {
-        return visitor.visitTerminal(self)
+        visitor.visitTerminal(self)
     }
 
     public func getText() -> String {
-        return (symbol.getText())!
+        (symbol.getText())!
     }
 
     public func toStringTree(_ parser: Parser) -> String {
-        return description
+        description
     }
 
     public var description: String {
@@ -70,11 +71,7 @@ public class TerminalNodeImpl: TerminalNode {
         return symbol.getText()!
     }
 
-    public var debugDescription: String {
-        return description
-    }
-
     public func toStringTree() -> String {
-        return description
+        description
     }
 }

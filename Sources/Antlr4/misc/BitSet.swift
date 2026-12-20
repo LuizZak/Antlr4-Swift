@@ -4,14 +4,14 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
+import Foundation
+
 //
 //  BitSet.swift
 //  Antlr.swift
 //
 //  Created by janyou on 15/9/8.
 //
-
-import Foundation
 
 ///
 /// This class implements a vector of bits that grows as needed. Each
@@ -39,7 +39,6 @@ import Foundation
 /// - note: Martin Buchholz
 /// - note: JDK1.0
 ///
-
 public class BitSet: Hashable, CustomStringConvertible {
     ///
     /// BitSets are packed into arrays of "words."  Currently a word is
@@ -64,7 +63,6 @@ public class BitSet: Hashable, CustomStringConvertible {
     /// bit position i % 64 (where bit position 0 refers to the least
     /// significant bit and 63 refers to the most significant bit).
     ///
-
 
     ///
     /// The internal field corresponding to the serialField "bits".
@@ -91,10 +89,56 @@ public class BitSet: Hashable, CustomStringConvertible {
     //L;
 
     ///
+    /// Returns a string representation of this bit set. For every index
+    /// for which this `BitSet` contains a bit in the set
+    /// state, the decimal representation of that index is included in
+    /// the result. Such indices are listed in order from lowest to
+    /// highest, separated by ",&nbsp;" (a comma and a space) and
+    /// surrounded by braces, resulting in the usual mathematical
+    /// notation for a set of integers.
+    ///
+    /// Example:
+    ///
+    /// `BitSet drPepper = new BitSet();`
+    /// Now `drPepper.description` returns `"{}"`.
+    ///
+    /// `drPepper.set(2);`
+    /// Now `drPepper.description` returns `"{2}"`.
+    ///
+    /// `drPepper.set(4);`
+    /// `drPepper.set(10);`
+    /// Now `drPepper.description` returns `"{2, 4, 10}"`.
+    ///
+    /// - returns: a string representation of this bit set
+    ///
+    public var description: String {
+        checkInvariants()
+
+        //let numBits: Int = (wordsInUse > 128) ?
+        // cardinality() : wordsInUse * BitSet.BITS_PER_WORD
+        var b = "{"
+        var i = firstSetBit()
+        if i != -1 {
+            b += String(i)
+            i = nextSetBit(i + 1)
+            while i >= 0 {
+                let endOfRun = nextClearBit(i)
+                repeat {
+                    b += ", \(i)"
+                    i += 1
+                } while i < endOfRun
+                i = nextSetBit(i + 1)
+            }
+        }
+        b += "}"
+        return b
+    }
+
+    ///
     /// Given a bit index, return word index containing it.
     ///
     private static func wordIndex(_ bitIndex: Int) -> Int {
-        return bitIndex >> ADDRESS_BITS_PER_WORD
+        bitIndex >> ADDRESS_BITS_PER_WORD
     }
 
     ///
@@ -132,7 +176,6 @@ public class BitSet: Hashable, CustomStringConvertible {
         sizeIsSticky = false
         words = [Int64](repeating: Int64(0), count: BitSet.wordIndex(BitSet.BITS_PER_WORD - 1) + 1)
         //initWords(BitSet.BITS_PER_WORD);
-
     }
 
     ///
@@ -161,6 +204,7 @@ public class BitSet: Hashable, CustomStringConvertible {
     private init(_ words: [Int64]) {
         self.words = words
         self.wordsInUse = words.count
+
         checkInvariants()
     }
 
@@ -493,7 +537,7 @@ public class BitSet: Hashable, CustomStringConvertible {
         let index: Int = BitSet.wordIndex(bitIndex)
 
         return (index < wordsInUse)
-                && ((words[index] & ((Int64(1) << Int64(bitIndex % 64)))) != 0)
+            && ((words[index] & ((Int64(1) << Int64(bitIndex % 64)))) != 0)
     }
 
     ///
@@ -553,8 +597,8 @@ public class BitSet: Hashable, CustomStringConvertible {
         let wordOption4 = (words[sourceIndex] & lastWordMask)
         let wordOption5 = wordOption4 >>> Int64(fromIndex)
         result.words[targetWords - 1] =
-                toIndexTest < fromIndexTest
-                ? wordOption : wordOption5
+            toIndexTest < fromIndexTest
+            ? wordOption : wordOption5
 
         // Set wordsInUse correctly
         result.wordsInUse = targetWords
@@ -750,8 +794,8 @@ public class BitSet: Hashable, CustomStringConvertible {
             return 0
         }
 
-        return BitSet.BITS_PER_WORD * (wordsInUse - 1) +
-                (BitSet.BITS_PER_WORD - words[wordsInUse - 1].leadingZeroBitCount)
+        return BitSet.BITS_PER_WORD * (wordsInUse - 1)
+            + (BitSet.BITS_PER_WORD - words[wordsInUse - 1].leadingZeroBitCount)
     }
 
     ///
@@ -853,7 +897,6 @@ public class BitSet: Hashable, CustomStringConvertible {
         // Copy any remaining words
         if wordsInCommon < set.wordsInUse {
             words[wordsInCommon ..< wordsInUse] = set.words[wordsInCommon ..< wordsInUse]
-
         }
 
         // recalculateWordsInUse() is unnecessary
@@ -956,7 +999,7 @@ public class BitSet: Hashable, CustomStringConvertible {
     /// - returns: the number of bits currently in this bit set
     ///
     public func size() -> Int {
-        return words.count * BitSet.BITS_PER_WORD
+        words.count * BitSet.BITS_PER_WORD
     }
 
     ///
@@ -971,72 +1014,26 @@ public class BitSet: Hashable, CustomStringConvertible {
         }
     }
 
-    ///
-    /// Returns a string representation of this bit set. For every index
-    /// for which this `BitSet` contains a bit in the set
-    /// state, the decimal representation of that index is included in
-    /// the result. Such indices are listed in order from lowest to
-    /// highest, separated by ",&nbsp;" (a comma and a space) and
-    /// surrounded by braces, resulting in the usual mathematical
-    /// notation for a set of integers.
-    ///
-    /// Example:
-    ///
-    /// `BitSet drPepper = new BitSet();`
-    /// Now `drPepper.description` returns `"{}"`.
-    ///
-    /// `drPepper.set(2);`
-    /// Now `drPepper.description` returns `"{2}"`.
-    ///
-    /// `drPepper.set(4);`
-    /// `drPepper.set(10);`
-    /// Now `drPepper.description` returns `"{2, 4, 10}"`.
-    ///
-    /// - returns: a string representation of this bit set
-    ///
-    public var description: String {
-        checkInvariants()
-
-        //let numBits: Int = (wordsInUse > 128) ?
-        // cardinality() : wordsInUse * BitSet.BITS_PER_WORD
-        var b = "{"
-        var i = firstSetBit()
-        if i != -1 {
-            b += String(i)
-            i = nextSetBit(i + 1)
-            while i >= 0 {
-                let endOfRun = nextClearBit(i)
-                repeat {
-                    b += ", \(i)"
-                    i += 1
-                } while i < endOfRun
-                i = nextSetBit(i + 1)
-            }
+    public static func == (lhs: BitSet, rhs: BitSet) -> Bool {
+        if lhs === rhs {
+            return true
         }
-        b += "}"
-        return b
-    }
-}
 
-public func ==(lhs: BitSet, rhs: BitSet) -> Bool {
-    if lhs === rhs {
-        return true
-    }
+        lhs.checkInvariants()
+        rhs.checkInvariants()
 
-    lhs.checkInvariants()
-    rhs.checkInvariants()
-
-    if lhs.wordsInUse != rhs.wordsInUse {
-        return false
-    }
-
-    // Check words in use by both BitSets
-    let length = lhs.wordsInUse
-    for i in 0..<length {
-        if lhs.words[i] != rhs.words[i] {
+        if lhs.wordsInUse != rhs.wordsInUse {
             return false
         }
-    }
 
-    return true
+        // Check words in use by both BitSets
+        let length = lhs.wordsInUse
+        for i in 0..<length {
+            if lhs.words[i] != rhs.words[i] {
+                return false
+            }
+        }
+
+        return true
+    }
 }

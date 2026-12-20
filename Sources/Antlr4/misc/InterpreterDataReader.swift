@@ -113,7 +113,7 @@ public class InterpreterDataReader {
         atn = try ATNDeserializer().deserialize(atnSerialized)
     }
 
-    public func createLexer(input: CharStream)throws->LexerInterpreter {
+    public func createLexer(input: CharStream) throws -> LexerInterpreter {
         try LexerInterpreter(
             filePath,
             vocabulary,
@@ -125,7 +125,7 @@ public class InterpreterDataReader {
         )
     }
 
-    public func createParser(input: TokenStream)throws->ParserInterpreter {
+    public func createParser(input: TokenStream) throws -> ParserInterpreter {
         try ParserInterpreter(
             filePath,
             vocabulary,

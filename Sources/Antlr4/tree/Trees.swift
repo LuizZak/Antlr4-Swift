@@ -3,9 +3,7 @@
  * can be found in the LICENSE.txt file in the project root.
  */
 
-
 /// A set of utility routines useful for all kinds of ANTLR trees.
-
 public class Trees {
     /*
     public class func getPS(t: Tree, _ ruleNames: Array<String>,
@@ -40,10 +38,14 @@ public class Trees {
     writePS(t, ruleNames, fileName, "Helvetica", 11)
     }
     */
+
+    private init() {
+    }
+
     /// Print out a whole tree in LISP form. _#getNodeText_ is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
-    /// 
+    ///
     public static func toStringTree(_ t: Tree) -> String {
         let rulsName: Array<String>? = nil
         return toStringTree(t, rulsName)
@@ -52,7 +54,7 @@ public class Trees {
     /// Print out a whole tree in LISP form. _#getNodeText_ is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
-    /// 
+    ///
     public static func toStringTree(_ t: Tree, _ recog: Parser?) -> String {
         let ruleNamesList: [String]? = recog?.getRuleNames()
         return toStringTree(t, ruleNamesList)
@@ -61,7 +63,7 @@ public class Trees {
     /// Print out a whole tree in LISP form. _#getNodeText_ is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
-    /// 
+    ///
     public static func toStringTree(_ t: Tree, _ ruleNames: Array<String>?) -> String {
         let s = Utils.escapeWhitespace(getNodeText(t, ruleNames), false)
         if t.getChildCount() == 0 {
@@ -80,7 +82,7 @@ public class Trees {
     }
 
     public static func getNodeText(_ t: Tree, _ recog: Parser?) -> String {
-        return getNodeText(t, recog?.getRuleNames())
+        getNodeText(t, recog?.getRuleNames())
     }
 
     public static func getNodeText(_ t: Tree, _ ruleNames: Array<String>?) -> String {
@@ -109,8 +111,8 @@ public class Trees {
         if let token = payload as? Token {
             return token.getText()!
         }
-        return "\(t.getPayload())"
 
+        return "\(t.getPayload())"
     }
 
     /// Return ordered list of all children of this node
@@ -125,12 +127,10 @@ public class Trees {
 
     /// Return a list of all ancestors of this node.  The first node of
     /// list is the root and the last is the parent of this node.
-    /// 
-
+    ///
     public static func getAncestors(_ t: Tree) -> Array<Tree> {
         var ancestors: Array<Tree> = Array<Tree>()
         if t.getParent() == nil {
-
             return ancestors
             //return Collections.emptyList();
         }
@@ -141,15 +141,16 @@ public class Trees {
             //ancestors.add(0, t); // insert at start
             tp = tpWrap.getParent()
         }
+
         return ancestors
     }
 
     public static func findAllTokenNodes(_ t: ParseTree, _ ttype: Int) -> Array<ParseTree> {
-        return findAllNodes(t, ttype, true)
+        findAllNodes(t, ttype, true)
     }
 
     public static func findAllRuleNodes(_ t: ParseTree, _ ruleIndex: Int) -> Array<ParseTree> {
-        return findAllNodes(t, ruleIndex, false)
+        findAllNodes(t, ruleIndex, false)
     }
 
     public static func findAllNodes(_ t: ParseTree, _ index: Int, _ findTokens: Bool) -> Array<ParseTree> {
@@ -158,8 +159,12 @@ public class Trees {
         return nodes
     }
 
-    public static func _findAllNodes(_ t: ParseTree,
-                                    _ index: Int, _ findTokens: Bool, _ nodes: inout Array<ParseTree>) {
+    public static func _findAllNodes(
+        _ t: ParseTree,
+        _ index: Int,
+        _ findTokens: Bool,
+        _ nodes: inout [ParseTree]
+    ) {
         // check this node (the root) first
         if let tnode = t as? TerminalNode , findTokens {
             if tnode.getSymbol()!.getType() == index {
@@ -196,12 +201,14 @@ public class Trees {
 
     /// Find smallest subtree of t enclosing range startTokenIndex..stopTokenIndex
     /// inclusively using postorder traversal.  Recursive depth-first-search.
-    /// 
+    ///
     /// - Since: 4.5.1
-    /// 
-    public static func getRootOfSubtreeEnclosingRegion(_ t: ParseTree,
-                                                      _ startTokenIndex: Int,
-                                                      _ stopTokenIndex: Int) -> ParserRuleContext? {
+    ///
+    public static func getRootOfSubtreeEnclosingRegion(
+        _ t: ParseTree,
+        _ startTokenIndex: Int,
+        _ stopTokenIndex: Int
+    ) -> ParserRuleContext? {
         let n: Int = t.getChildCount()
 
         for i in 0..<n {
@@ -221,8 +228,5 @@ public class Trees {
             }
         }
         return nil
-    }
-
-    private init() {
     }
 }

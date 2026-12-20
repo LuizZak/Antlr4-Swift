@@ -7,12 +7,15 @@
 ///
 /// An immutable inclusive interval a..b
 ///
-
 public struct Interval: Hashable, Sendable {
    public static let INVALID: Interval = Interval(-1, -2)
 
     public var a: Int
     public var b: Int
+
+    public var description: String {
+        "\(a)..\(b)"
+    }
 
     public init(_ a: Int, _ b: Int) {
         self.a = a
@@ -134,11 +137,7 @@ public struct Interval: Hashable, Sendable {
         return diff
     }
 
-    public var description: String {
-        "\(a)..\(b)"
-    }
-
-    public static func ==(lhs: Interval, rhs: Interval) -> Bool {
+    public static func == (lhs: Interval, rhs: Interval) -> Bool {
         lhs.a == rhs.a && lhs.b == rhs.b
     }
 }

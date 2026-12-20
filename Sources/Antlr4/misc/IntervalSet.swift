@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 ///
 /// This class implements the _org.antlr.v4.runtime.misc.IntSet_ backed by a sorted array of
 /// non-overlapping intervals. It is particularly efficient for representing
@@ -17,7 +16,6 @@
 /// the range _Integer#MIN_VALUE_ to _Integer#MAX_VALUE_
 /// (inclusive).
 ///
-
 public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     nonisolated(unsafe)
     public static let COMPLETE_CHAR_SET: IntervalSet = {
@@ -39,6 +37,18 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     internal var intervals: [Interval]
 
     internal var readonly = false
+
+    ///
+    /// public func equals(obj : AnyObject) -> Bool {
+    /// if ( obj==nil || !(obj is IntervalSet) ) {
+    /// return false;
+    /// }
+    /// var other : IntervalSet = obj as! IntervalSet;
+    /// return self.intervals.equals(other.intervals);
+    ///
+    public var description: String {
+        toString(false)
+    }
 
     public init(_ intervals: [Interval]) {
         self.intervals = intervals
@@ -193,10 +203,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         complement(IntervalSet.of(minElement, maxElement))
     }
 
-    ///
-    ///
-    ///
-
     public func complement(_ vocabulary: IntSet?) -> IntSet? {
         guard let vocabulary = vocabulary, !vocabulary.isNil() else {
             return nil  // nothing in common with null set
@@ -230,7 +236,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     /// operation is `left - right`. If either of the input sets is
     /// `null`, it is treated as though it was an empty set.
     ///
-
     public func subtract(_ left: IntervalSet?, _ right: IntervalSet?) -> IntervalSet {
         guard let left = left, !left.isNil() else {
             return IntervalSet()
@@ -312,10 +317,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         return o
     }
 
-    ///
-    ///
-    ///
-
     public func and(_ other: IntSet?) -> IntSet? {
         if other == nil {
             return nil // nothing in common with null set
@@ -392,14 +393,11 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         return intersection
     }
 
-    ///
-    ///
-    ///
-
     public func contains(_ el: Int) -> Bool {
         for interval in intervals {
             let a = interval.a
             let b = interval.b
+
             if el < a {
                 break // list is sorted and el is before this interval; not here
             }
@@ -407,20 +405,13 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
                 return true // found in this interval
             }
         }
+
         return false
     }
-
-    ///
-    ///
-    ///
 
     public func isNil() -> Bool {
         intervals.isEmpty
     }
-
-    ///
-    ///
-    ///
 
     public func getSingleElement() -> Int {
         if intervals.count == 1 {
@@ -483,18 +474,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     /// by the List.equals() method to check the ranges.
     ///
 
-    ///
-    /// public func equals(obj : AnyObject) -> Bool {
-    /// if ( obj==nil || !(obj is IntervalSet) ) {
-    /// return false;
-    /// }
-    /// var other : IntervalSet = obj as! IntervalSet;
-    /// return self.intervals.equals(other.intervals);
-    ///
-    public var description: String {
-        toString(false)
-    }
-
     public func toString(_ elemAreChar: Bool) -> String {
         if intervals.isEmpty {
             return "{}"
@@ -519,18 +498,14 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
             if a == b {
                 if a == CommonToken.EOF {
                     buf += "<EOF>"
-                }
-                else if elemAreChar {
+                } else if elemAreChar {
                     buf += "'\(a)'"
-                }
-                else {
+                } else {
                     buf += "\(a)"
                 }
-            }
-            else if elemAreChar {
+            } else if elemAreChar {
                 buf += "'\(a)'..'\(b)'"
-            }
-            else {
+            } else {
                 buf += "\(a)..\(b)"
             }
         }
@@ -566,8 +541,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
             let b = interval.b
             if a == b {
                 buf += elementName(vocabulary, a)
-            }
-            else {
+            } else {
                 for i in a...b {
                     if i > a {
                         buf += ", "
@@ -594,7 +568,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         }
     }
 
-
     public func size() -> Int {
         var n = 0
         for interval in intervals {
@@ -602,7 +575,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         }
         return n
     }
-
 
     public func toList() -> [Int] {
         var values = [Int]()

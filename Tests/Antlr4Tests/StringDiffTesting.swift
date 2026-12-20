@@ -1,38 +1,39 @@
+import Testing
 import XCTest
 
 public protocol DiffTestCaseFailureReporter {
-    func _recordFailure(withDescription description: String,
-                        inFile filePath: StaticString,
-                        atLine lineNumber: UInt,
-                        expected: Bool)
+    func _recordFailure(
+        withDescription description: String,
+        sourceLocation: SourceLocation,
+        expected: Bool
+    )
 }
 
 public extension DiffTestCaseFailureReporter {
-
-    func diffTest(expected input: String,
-                  highlightLineInEditor: Bool = true,
-                  diffOnly: Bool = false,
-                  file: StaticString = #filePath,
-                  line: UInt = #line) -> DiffingTest {
-
-        let location = DiffLocation(file: file, line: line)
+    func diffTest(
+        expected input: String,
+        highlightLineInEditor: Bool = true,
+        diffOnly: Bool = false,
+        sourceLocation: SourceLocation = #_sourceLocation
+    ) -> DiffingTest {
+        let location = DiffLocation(sourceLocation: sourceLocation)
         let diffable = DiffableString(string: input, location: location)
 
-        return DiffingTest(expected: diffable,
-                           testCase: self,
-                           highlightLineInEditor: highlightLineInEditor,
-                           diffOnly: diffOnly)
+        return DiffingTest(
+            expected: diffable,
+            testCase: self,
+            highlightLineInEditor: highlightLineInEditor,
+            diffOnly: diffOnly
+        )
     }
 }
 
 /// Represents a location for a diff'd string
 public struct DiffLocation {
-    var file: StaticString
-    var line: UInt
+    var sourceLocation: SourceLocation
 
-    public init(file: StaticString, line: UInt) {
-        self.file = file
-        self.line = line
+    public init(sourceLocation: SourceLocation = #_sourceLocation) {
+        self.sourceLocation = sourceLocation
     }
 }
 
@@ -40,8 +41,10 @@ public struct DiffableString {
     var string: String
     var location: DiffLocation
 
-    public init(string: String,
-                location: DiffLocation) {
+    public init(
+        string: String,
+        location: DiffLocation
+    ) {
         self.string = string
         self.location = location
     }
@@ -53,21 +56,22 @@ public class DiffingTest {
     let highlightLineInEditor: Bool
     let diffOnly: Bool
 
-    public init(expected: DiffableString,
-                testCase: DiffTestCaseFailureReporter,
-                highlightLineInEditor: Bool,
-                diffOnly: Bool) {
-
+    public init(
+        expected: DiffableString,
+        testCase: DiffTestCaseFailureReporter = SwiftTestingDiffTestCaseFailureReporter(),
+        highlightLineInEditor: Bool,
+        diffOnly: Bool
+    ) {
         self.expectedDiff = expected
         self.testCase = testCase
         self.highlightLineInEditor = highlightLineInEditor
         self.diffOnly = diffOnly
     }
 
-    public func diff(_ actual: String,
-                     file: StaticString = #filePath,
-                     line: UInt = #line) {
-
+    public func diff(
+        _ actual: String,
+        sourceLocation: SourceLocation = #_sourceLocation
+    ) {
         if expectedDiff.string == actual {
             return
         }
@@ -81,8 +85,7 @@ public class DiffingTest {
 
                 \(makeDiffStringSection(expected: expectedDiff.string, actual: actual))
                 """,
-                inFile: file,
-                atLine: line,
+                sourceLocation: sourceLocation,
                 expected: true
             )
         } else {
@@ -106,8 +109,7 @@ public class DiffingTest {
 
                 \(makeDiffStringSection(expected: expectedDiff.string, actual: actual))
                 """,
-                inFile: file,
-                atLine: line,
+                sourceLocation: sourceLocation,
                 expected: true
             )
         }
@@ -127,12 +129,15 @@ public class DiffingTest {
         if diffStartLine - 1 < expectedLineRanges.count && actualLineRanges.count == expectedLineRanges.count {
             let actualLineContent = actual[actualLineRanges[max(0, diffStartLine - 1)]]
 
+            var offsetLocation = sourceLocation
+            offsetLocation = expectedDiff.location.sourceLocation
+            offsetLocation.line += diffStartLine
+
             testCase._recordFailure(
                 withDescription: """
                 Difference starts here: Actual line reads '\(actualLineContent)'
                 """,
-                inFile: file,
-                atLine: expectedDiff.location.line + UInt(diffStartLine),
+                sourceLocation: offsetLocation,
                 expected: true
             )
         } else if actualLineRanges.count < expectedLineRanges.count {
@@ -146,15 +151,19 @@ public class DiffingTest {
                 return diffStartColumn == dist + 1
             }()
 
+            var offsetLocation = sourceLocation
+
             if diffStartLine == expectedLineRanges.count - 1 && isAtLastColumn {
+                offsetLocation = expectedDiff.location.sourceLocation
+                offsetLocation.line += diffStartLine + 1
+
                 let resultLineContent = expectedDiff.string[expectedLineRanges[diffStartLine]]
 
                 testCase._recordFailure(
                     withDescription: """
                     Difference starts here: Expected matching line '\(resultLineContent)'
                     """,
-                    inFile: file,
-                    atLine: expectedDiff.location.line + UInt(diffStartLine + 1),
+                    sourceLocation: offsetLocation,
                     expected: true
                 )
             } else {
@@ -164,18 +173,21 @@ public class DiffingTest {
                     withDescription: """
                     Difference starts here: Actual line reads '\(actualLineContent)'
                     """,
-                    inFile: file,
-                    atLine: expectedDiff.location.line + UInt(diffStartLine),
+                    sourceLocation: offsetLocation,
                     expected: true
                 )
             }
         } else {
+            var offsetLocation = sourceLocation
+
+            offsetLocation = expectedDiff.location.sourceLocation
+            offsetLocation.line += expectedLineRanges.count
+
             testCase._recordFailure(
                 withDescription: """
                 Difference starts here: Extraneous content after this line
                 """,
-                inFile: file,
-                atLine: expectedDiff.location.line + UInt(expectedLineRanges.count),
+                sourceLocation: offsetLocation,
                 expected: true
             )
         }
@@ -186,8 +198,10 @@ public class DiffingTest {
             switch omittedLines {
             case 0:
                 return ""
+
             case 1:
                 return " [1 line omitted]"
+
             default:
                 return " [\(omittedLines) lines omitted]"
             }
@@ -212,11 +226,12 @@ public class DiffingTest {
         """
     }
 
-    func omitLines(_ string: String,
-                   aroundLine line: Int,
-                   contextLinesBefore: Int = 3,
-                   contextLinesAfter: Int = 3) -> (result: String, linesBefore: Int, linesAfter: Int) {
-
+    func omitLines(
+        _ string: String,
+        aroundLine line: Int,
+        contextLinesBefore: Int = 3,
+        contextLinesAfter: Int = 3
+    ) -> (result: String, linesBefore: Int, linesAfter: Int) {
         let lines = string.split(separator: "\n")
         let minLine = max(0, line - contextLinesBefore)
         let maxLine = min(lines.count, line + contextLinesAfter)
@@ -245,33 +260,15 @@ public class DiffingTest {
     }
 }
 
-// MARK: - XCTestCase: TestCaseFailureReporter
-extension XCTestCase: DiffTestCaseFailureReporter {
-    public func _recordFailure(withDescription description: String,
-                               inFile filePath: StaticString,
-                               atLine lineNumber: UInt,
-                               expected: Bool) {
+public struct SwiftTestingDiffTestCaseFailureReporter: DiffTestCaseFailureReporter {
+    public init() {
+    }
 
-        #if os(macOS)
-
-        let location = XCTSourceCodeLocation(filePath: filePath.description,
-                                             lineNumber: Int(lineNumber))
-
-        self.record(
-            XCTIssueReference(
-                type: .assertionFailure,
-                compactDescription: description,
-                detailedDescription: nil,
-                sourceCodeContext: XCTSourceCodeContext(location: location),
-                associatedError: nil,
-                attachments: []
-            ) as XCTIssue
-        )
-
-        #else
-
-        XCTFail(description, file: filePath, line: lineNumber)
-
-        #endif
+    public func _recordFailure(
+        withDescription description: String,
+        sourceLocation: SourceLocation,
+        expected: Bool
+    ) {
+        Issue.record(Comment(rawValue: description), sourceLocation: sourceLocation)
     }
 }

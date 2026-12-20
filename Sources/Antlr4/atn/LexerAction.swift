@@ -4,8 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
-
 ///
 /// Represents a single action which can be executed following the successful
 /// match of a lexer rule. Lexer actions are used for both embedded action syntax
@@ -14,7 +12,6 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-
 public class LexerAction: Hashable {
     ///
     /// Gets the serialization type of the lexer action.

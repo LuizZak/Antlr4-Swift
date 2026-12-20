@@ -147,8 +147,7 @@ public class ATNState: Hashable, CustomStringConvertible {
     public final func addTransition(_ e: Transition) {
         if transitions.isEmpty {
             epsilonOnlyTransitions = e.isEpsilon()
-        }
-        else if epsilonOnlyTransitions != e.isEpsilon() {
+        } else if epsilonOnlyTransitions != e.isEpsilon() {
             print("ATN state %d has both epsilon and non-epsilon transitions.\n", String(stateNumber))
             epsilonOnlyTransitions = false
         }
@@ -160,8 +159,7 @@ public class ATNState: Hashable, CustomStringConvertible {
 //                    print("Repeated transition upon \(eLabel) from \(stateNumber)->\(t.target.stateNumber)")
                     alreadyPresent = true
                     break
-                }
-                else if t.isEpsilon() && e.isEpsilon() {
+                } else if t.isEpsilon() && e.isEpsilon() {
 //                    print("Repeated epsilon transition from \(stateNumber)->\(t.target.stateNumber)")
                     alreadyPresent = true
                     break

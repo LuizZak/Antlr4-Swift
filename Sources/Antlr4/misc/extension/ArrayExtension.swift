@@ -8,7 +8,7 @@ import Foundation
 
 //https://github.com/pNre/ExSwift/blob/master/ExSwift/Array.swift
 extension Array {
-   @discardableResult
+    @discardableResult
     mutating func concat(_ addArray: [Element]) -> [Element] {
         self + addArray
     }

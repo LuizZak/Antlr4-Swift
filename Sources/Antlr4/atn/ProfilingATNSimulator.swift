@@ -1,16 +1,14 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
-
-
-/// 
-/// -  4.3
-/// 
+///
 
 import Foundation
 
+///
+/// -  4.3
+///
 public class ProfilingATNSimulator: ParserATNSimulator {
     private(set) var decisions: [DecisionInfo]
     internal var numDecisions: Int = 0
@@ -21,7 +19,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
     internal var currentDecision: Int = 0
     internal var currentState: DFAState?
 
-    /// 
+    ///
     /// At the point of LL failover, we record how SLL would resolve the conflict so that
     /// we can determine whether or not a decision / input pair is context-sensitive.
     /// If LL gives a different result than SLL's predicted alternative, we have a
@@ -32,27 +30,26 @@ public class ProfilingATNSimulator: ParserATNSimulator {
     /// was not required in order to produce a correct prediction for this decision and input sequence.
     /// It may in fact still be a context sensitivity but we don't know by looking at the
     /// minimum alternatives for the current input.
-    /// 
+    ///
     internal var conflictingAltResolvedBySLL: Int = 0
 
     public init(_ parser: Parser) {
         decisions = [DecisionInfo]()
 
-        super.init(parser,
-                parser.getInterpreter().atn,
-                parser.getInterpreter().decisionToDFA,
-                parser.getInterpreter().sharedContextCache)
+        super.init(
+            parser,
+            parser.getInterpreter().atn,
+            parser.getInterpreter().decisionToDFA,
+            parser.getInterpreter().sharedContextCache
+        )
 
         numDecisions = atn.decisionToState.count
         for i in 0..<numDecisions {
             decisions[i] = DecisionInfo(i)
         }
-
-
     }
 
-    override
-    public func adaptivePredict(_ input: TokenStream, _ decision: Int,_ outerContext: ParserRuleContext?) throws -> Int {
+    override public func adaptivePredict(_ input: TokenStream, _ decision: Int,_ outerContext: ParserRuleContext?) throws -> Int {
         let outerContext = outerContext
         self._sllStopIndex = -1
         self._llStopIndex = -1
@@ -91,8 +88,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
 
     }
 
-    override
-    internal func getExistingTargetState(_ previousD: DFAState, _ t: Int) -> DFAState? {
+    override internal func getExistingTargetState(_ previousD: DFAState, _ t: Int) -> DFAState? {
         // this method is called after each time the input position advances
         // during SLL prediction
         _sllStopIndex = _input.index()
@@ -111,15 +107,13 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         return existingTargetState
     }
 
-    override
-    internal func computeTargetState(_ dfa: DFA, _ previousD: DFAState, _ t: Int) throws -> DFAState {
+    override internal func computeTargetState(_ dfa: DFA, _ previousD: DFAState, _ t: Int) throws -> DFAState {
         let state = try super.computeTargetState(dfa, previousD, t)
         currentState = state
         return state
     }
 
-    override
-    internal func computeReachSet(_ closure: ATNConfigSet, _ t: Int, _ fullCtx: Bool) throws -> ATNConfigSet? {
+    override internal func computeReachSet(_ closure: ATNConfigSet, _ t: Int, _ fullCtx: Bool) throws -> ATNConfigSet? {
         if fullCtx {
             // this method is called after each time the input position advances
             // during full context prediction
@@ -150,8 +144,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         return reachConfigs
     }
 
-    override
-    internal func evalSemanticContext(_ pred: SemanticContext, _ parserCallStack: ParserRuleContext, _ alt: Int, _ fullCtx: Bool) throws -> Bool {
+    override internal func evalSemanticContext(_ pred: SemanticContext, _ parserCallStack: ParserRuleContext, _ alt: Int, _ fullCtx: Bool) throws -> Bool {
         let result = try super.evalSemanticContext(pred, parserCallStack, alt, fullCtx)
         if !(pred is SemanticContext.PrecedencePredicate) {
             let fullContext = _llStopIndex >= 0
@@ -164,8 +157,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         return result
     }
 
-    override
-    internal func reportAttemptingFullContext(_ dfa: DFA, _ conflictingAlts: BitSet?, _ configs: ATNConfigSet, _ startIndex: Int, _ stopIndex: Int) {
+    override internal func reportAttemptingFullContext(_ dfa: DFA, _ conflictingAlts: BitSet?, _ configs: ATNConfigSet, _ startIndex: Int, _ stopIndex: Int) {
         if let conflictingAlts = conflictingAlts {
             conflictingAltResolvedBySLL = conflictingAlts.firstSetBit()
         } else {
@@ -176,8 +168,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         super.reportAttemptingFullContext(dfa, conflictingAlts, configs, startIndex, stopIndex)
     }
 
-    override
-    internal func reportContextSensitivity(_ dfa: DFA, _ prediction: Int, _ configs: ATNConfigSet, _ startIndex: Int, _ stopIndex: Int) {
+    override internal func reportContextSensitivity(_ dfa: DFA, _ prediction: Int, _ configs: ATNConfigSet, _ startIndex: Int, _ stopIndex: Int) {
         if prediction != conflictingAltResolvedBySLL {
             decisions[currentDecision].contextSensitivities.append(
             ContextSensitivityInfo(currentDecision, configs, _input, startIndex, stopIndex)
@@ -186,9 +177,15 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         super.reportContextSensitivity(dfa, prediction, configs, startIndex, stopIndex)
     }
 
-    override
-    internal func reportAmbiguity(_ dfa: DFA, _ D: DFAState, _ startIndex: Int, _ stopIndex: Int, _ exact: Bool,
-                                  _ ambigAlts: BitSet?, _ configs: ATNConfigSet) {
+    override internal func reportAmbiguity(
+        _ dfa: DFA,
+        _ D: DFAState,
+        _ startIndex: Int,
+        _ stopIndex: Int,
+        _ exact: Bool,
+        _ ambigAlts: BitSet?,
+        _ configs: ATNConfigSet
+    ) {
         var prediction: Int
         if let ambigAlts = ambigAlts {
             prediction = ambigAlts.firstSetBit()
@@ -203,18 +200,24 @@ public class ProfilingATNSimulator: ParserATNSimulator {
             // to different minimum alternatives we have also identified a
             // context sensitivity.
             decisions[currentDecision].contextSensitivities.append(
-            ContextSensitivityInfo(currentDecision, configs, _input, startIndex, stopIndex)
+                ContextSensitivityInfo(currentDecision, configs, _input, startIndex, stopIndex)
             )
         }
         decisions[currentDecision].ambiguities.append(
-        AmbiguityInfo(currentDecision, configs, ambigAlts!,
-                _input, startIndex, stopIndex, configs.fullCtx)
+            AmbiguityInfo(
+                currentDecision,
+                configs,
+                ambigAlts!,
+                _input,
+                startIndex,
+                stopIndex,
+                configs.fullCtx
+            )
         )
         super.reportAmbiguity(dfa, D, startIndex, stopIndex, exact, ambigAlts!, configs)
     }
 
-
     public func getDecisionInfo() -> [DecisionInfo] {
-        return decisions
+        decisions
     }
 }

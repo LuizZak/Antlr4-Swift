@@ -30,18 +30,15 @@ public final class EpsilonTransition: Transition, CustomStringConvertible {
         return outermostPrecedenceReturnInside
     }
 
-    override
-    public func getSerializationType() -> Int {
+    override public func getSerializationType() -> Int {
         return Transition.EPSILON
     }
 
-    override
-    public func isEpsilon() -> Bool {
+    override public func isEpsilon() -> Bool {
         return true
     }
 
-    override
-    public func matches(_ symbol: Int, _ minVocabSymbol: Int, _ maxVocabSymbol: Int) -> Bool {
+    override public func matches(_ symbol: Int, _ minVocabSymbol: Int, _ maxVocabSymbol: Int) -> Bool {
         return false
     }
 

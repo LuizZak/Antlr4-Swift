@@ -5,11 +5,17 @@
 import Foundation
 
 public class ParseTreeProperty<V> {
-  var annotations = Dictionary<ObjectIdentifier, V>()
+    var annotations = Dictionary<ObjectIdentifier, V>()
 
-  public init() {}
+    public init() { }
 
-  open func get(_ node: ParseTree) -> V? { return annotations[ObjectIdentifier(node)] }
-  open func put(_ node: ParseTree, _ value: V) { annotations[ObjectIdentifier(node)] = value }
-  open func removeFrom(_ node: ParseTree) { annotations.removeValue(forKey: ObjectIdentifier(node)) }
+    open func get(_ node: ParseTree) -> V? {
+        annotations[ObjectIdentifier(node)]
+    }
+    open func put(_ node: ParseTree, _ value: V) {
+        annotations[ObjectIdentifier(node)] = value
+    }
+    open func removeFrom(_ node: ParseTree) {
+        annotations.removeValue(forKey: ObjectIdentifier(node))
+    }
 }

@@ -1,4 +1,4 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
@@ -8,28 +8,28 @@
 /// Vacuum all input from a _java.io.Reader_/_java.io.InputStream_ and then treat it
 /// like a `char[]` buffer. Can also pass in a _String_ or
 /// `char[]` to use.
-/// 
+///
 /// If you need encoding, pass in stream/reader with correct encoding.
 ///
 public class ANTLRInputStream: CharStream {
     ///
     /// The data being scanned
-    /// 
+    ///
     internal let data: [UnicodeScalar]
 
-    /// 
+    ///
     /// How many unicode scalars are actually in the buffer
-    /// 
+    ///
     internal var n: Int
 
-    /// 
+    ///
     /// 0...n-1 index into string of next char
-    /// 
+    ///
     internal var p = 0
 
-    /// 
+    ///
     /// What is name or source of this char stream?
-    /// 
+    ///
     public var name: String?
 
     public init() {
@@ -37,17 +37,17 @@ public class ANTLRInputStream: CharStream {
         data = []
     }
 
-    /// 
+    ///
     /// Copy data in string to a local char array
-    /// 
+    ///
     public init(_ input: String) {
         self.data = Array(input.unicodeScalars)
         self.n = data.count
     }
 
-    /// 
+    ///
     /// This is the preferred constructor for strings as no data is copied
-    /// 
+    ///
     public init(_ data: [UnicodeScalar], _ numberOfActualUnicodeScalarsInArray: Int) {
         self.data = data
         self.n = numberOfActualUnicodeScalarsInArray
@@ -72,7 +72,6 @@ public class ANTLRInputStream: CharStream {
             assert(LA(1) == ANTLRInputStream.EOF, "Expected: LA(1)==IntStream.EOF")
 
             throw ANTLRError.illegalState(msg: "cannot consume EOF")
-
         }
 
         // print("prev p="+p+", c="+(char)data[p]);
@@ -104,38 +103,36 @@ public class ANTLRInputStream: CharStream {
     }
 
     public func LT(_ i: Int) -> Int {
-        return LA(i)
+        LA(i)
     }
 
-    /// 
+    ///
     /// Return the current input symbol index 0...n where n indicates the
     /// last symbol has been read.  The index is the index of char to
     /// be returned from LA(1).
-    /// 
+    ///
     public func index() -> Int {
-        return p
+        p
     }
 
     public func size() -> Int {
-        return n
+        n
     }
 
-    /// 
+    ///
     /// mark/release do nothing; we have entire buffer
-    /// 
-
+    ///
     public func mark() -> Int {
-        return -1
+        -1
     }
 
     public func release(_ marker: Int) {
     }
 
-    /// 
+    ///
     /// consume() ahead until p==index; can't just set p=index as we must
     /// update line and charPositionInLine. If we seek backwards, just set p
-    /// 
-
+    ///
     public func seek(_ index: Int) throws {
         var index = index
         if index <= p {

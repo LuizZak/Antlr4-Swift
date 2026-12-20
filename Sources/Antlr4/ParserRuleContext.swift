@@ -3,7 +3,6 @@
  * can be found in the LICENSE.txt file in the project root.
  */
 
-
 /// A rule invocation record for parsing.
 ///
 /// Contains all of the information about the current rule not stored in the
@@ -126,7 +125,8 @@ open class ParserRuleContext: RuleContext {
         if children == nil {
             children = [ParseTree]()
         }
-        children!.append(t)
+
+        children?.append(t)
     }
 
     open func addChild(_ ruleInvocation: RuleContext) {
@@ -153,11 +153,11 @@ open class ParserRuleContext: RuleContext {
         children?.removeLast()
     }
 
-    override
-    open func getChild(_ i: Int) -> Tree? {
+    override open func getChild(_ i: Int) -> Tree? {
         guard let children = children, i >= 0 && i < children.count else {
             return nil
         }
+
         return children[i]
     }
 
@@ -182,6 +182,7 @@ open class ParserRuleContext: RuleContext {
         guard let children = children, i >= 0 && i < children.count else {
             return nil
         }
+
         var j = -1 // what token with ttype have we found?
         for o in children {
             if let tnode = o as? TerminalNode {
@@ -206,8 +207,7 @@ open class ParserRuleContext: RuleContext {
         return children.compactMap {
             if let tnode = $0 as? TerminalNode, let symbol = tnode.getSymbol(), symbol.getType() == ttype {
                 return tnode
-            }
-            else {
+            } else {
                 return nil
             }
         }
@@ -221,24 +221,23 @@ open class ParserRuleContext: RuleContext {
         guard let children = children else {
             return [T]()
         }
+
         return children.compactMap { $0 as? T }
     }
 
-    override
-    open func getChildCount() -> Int {
+    override open func getChildCount() -> Int {
         children?.count ?? 0
     }
 
-    override
-    open subscript(index: Int) -> ParseTree {
+    override open subscript(index: Int) -> ParseTree {
         children![index]
     }
 
-    override
-    open func getSourceInterval() -> Interval {
+    override open func getSourceInterval() -> Interval {
         guard let start = start, let stop = stop else {
              return Interval.INVALID
         }
+
         return Interval.of(start.getTokenIndex(), stop.getTokenIndex())
     }
 

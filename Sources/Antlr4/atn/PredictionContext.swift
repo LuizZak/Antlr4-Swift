@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 import Foundation
 
 public class PredictionContext: Hashable, CustomStringConvertible {
@@ -75,26 +74,23 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         fatalError(#function + " must be overridden")
     }
 
-
     public func getParent(_ index: Int) -> PredictionContext? {
         fatalError(#function + " must be overridden")
     }
-
 
     public func getReturnState(_ index: Int) -> Int {
         fatalError(#function + " must be overridden")
     }
 
-
     ///
     /// This means only the _#EMPTY_ context is in set.
     ///
     public func isEmpty() -> Bool {
-        return self === EmptyPredictionContext.Instance
+        self === EmptyPredictionContext.Instance
     }
 
     public func hasEmptyPath() -> Bool {
-        return getReturnState(size() - 1) == PredictionContext.EMPTY_RETURN_STATE
+        getReturnState(size() - 1) == PredictionContext.EMPTY_RETURN_STATE
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -130,42 +126,46 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         _ a: PredictionContext,
         _ b: PredictionContext,
         _ rootIsWildcard: Bool,
-        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?) -> PredictionContext {
+        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?
+    ) -> PredictionContext {
         var a = a
         var b = b
-            // assert ( a != nil && b != nil,"Expected: a!=null&&b!=null");
-            //assert ( a!=nil && b!=nil,"Expected: a!=null&&b!=null"); // must be empty context, never null
-            // share same graph if both same
+        // assert ( a != nil && b != nil,"Expected: a!=null&&b!=null");
+        //assert ( a!=nil && b!=nil,"Expected: a!=null&&b!=null"); // must be empty context, never null
+        // share same graph if both same
 
+        if a == b {
+            return a
+        }
 
-            if a == b {
+        if let spc_a = a as? SingletonPredictionContext, let spc_b = b as? SingletonPredictionContext {
+            return mergeSingletons(spc_a, spc_b, rootIsWildcard, &mergeCache)
+        }
+
+        // At least one of a or b is array
+        // If one is $ and rootIsWildcard, return $ as * wildcard
+        if rootIsWildcard {
+            if a is EmptyPredictionContext {
                 return a
             }
+            if b is EmptyPredictionContext {
+                return b
+            }
+        }
 
-            if let spc_a = a as? SingletonPredictionContext, let spc_b = b as? SingletonPredictionContext {
-                return mergeSingletons(spc_a, spc_b, rootIsWildcard, &mergeCache)
-            }
-
-            // At least one of a or b is array
-            // If one is $ and rootIsWildcard, return $ as * wildcard
-            if rootIsWildcard {
-                if a is EmptyPredictionContext {
-                    return a
-                }
-                if b is EmptyPredictionContext {
-                    return b
-                }
-            }
-
-            // convert singleton so both are arrays to normalize
-            if let spc_a = a as? SingletonPredictionContext {
-                a = ArrayPredictionContext(spc_a)
-            }
-            if let spc_b = b as? SingletonPredictionContext {
-                b = ArrayPredictionContext(spc_b)
-            }
-            return mergeArrays(a as! ArrayPredictionContext, b as! ArrayPredictionContext,
-                rootIsWildcard, &mergeCache)
+        // convert singleton so both are arrays to normalize
+        if let spc_a = a as? SingletonPredictionContext {
+            a = ArrayPredictionContext(spc_a)
+        }
+        if let spc_b = b as? SingletonPredictionContext {
+            b = ArrayPredictionContext(spc_b)
+        }
+        return mergeArrays(
+            a as! ArrayPredictionContext,
+            b as! ArrayPredictionContext,
+            rootIsWildcard,
+            &mergeCache
+        )
     }
 
     ///
@@ -199,82 +199,81 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         _ a: SingletonPredictionContext,
         _ b: SingletonPredictionContext,
         _ rootIsWildcard: Bool,
-        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?) -> PredictionContext {
-
-            if let mergeCache = mergeCache {
-                var previous = mergeCache.get(a, b)
-                if let previous = previous {
-                    return previous
-                }
-                previous = mergeCache.get(b, a)
-                if let previous = previous {
-                    return previous
-                }
+        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?
+    ) -> PredictionContext {
+        if let mergeCache = mergeCache {
+            var previous = mergeCache.get(a, b)
+            if let previous = previous {
+                return previous
             }
-
-
-            if let rootMerge = mergeRoot(a, b, rootIsWildcard) {
-                mergeCache?.put(a, b, rootMerge)
-                return rootMerge
+            previous = mergeCache.get(b, a)
+            if let previous = previous {
+                return previous
             }
+        }
 
-            if a.returnState == b.returnState {
-                // a == b
-                let parent = merge(a.parent!, b.parent!, rootIsWildcard, &mergeCache)
-                // if parent is same as existing a or b parent or reduced to a parent, return it
-                if parent === a.parent! {
-                    return a
-                } // ax + bx = ax, if a=b
-                if parent === b.parent! {
-                    return b
-                } // ax + bx = bx, if a=b
-                // else: ax + ay = a'[x,y]
-                // merge parents x and y, giving array node with x,y then remainders
-                // of those graphs.  dup a, a' points at merged array
-                // new joined parent so create new singleton pointing to it, a'
-                let a_ = SingletonPredictionContext.create(parent, a.returnState);
-                mergeCache?.put(a, b, a_)
-                return a_
-            } else {
-                // a != b payloads differ
-                // see if we can collapse parents due to $+x parents if local ctx
-                var singleParent: PredictionContext? = nil
-                //added by janyou
-                if a === b || (a.parent != nil && a.parent! == b.parent) {
-                    // ax + bx = [a,b]x
-                    singleParent = a.parent
-                }
-                if let singleParent = singleParent {
-                    // parents are same
-                    // sort payloads and use same parent
-                    var payloads = [a.returnState, b.returnState]
-                    if a.returnState > b.returnState {
-                        payloads[0] = b.returnState
-                        payloads[1] = a.returnState
-                    }
-                    let parents = [singleParent, singleParent]
-                    let a_ = ArrayPredictionContext(parents, payloads)
-                    mergeCache?.put(a, b, a_)
-                    return a_
-                }
-                // parents differ and can't merge them. Just pack together
-                // into array; can't merge.
-                // ax + by = [ax,by]
+        if let rootMerge = mergeRoot(a, b, rootIsWildcard) {
+            mergeCache?.put(a, b, rootMerge)
+            return rootMerge
+        }
+
+        if a.returnState == b.returnState {
+            // a == b
+            let parent = merge(a.parent!, b.parent!, rootIsWildcard, &mergeCache)
+            // if parent is same as existing a or b parent or reduced to a parent, return it
+            if parent === a.parent! {
+                return a
+            } // ax + bx = ax, if a=b
+            if parent === b.parent! {
+                return b
+            } // ax + bx = bx, if a=b
+            // else: ax + ay = a'[x,y]
+            // merge parents x and y, giving array node with x,y then remainders
+            // of those graphs.  dup a, a' points at merged array
+            // new joined parent so create new singleton pointing to it, a'
+            let a_ = SingletonPredictionContext.create(parent, a.returnState);
+            mergeCache?.put(a, b, a_)
+            return a_
+        } else {
+            // a != b payloads differ
+            // see if we can collapse parents due to $+x parents if local ctx
+            var singleParent: PredictionContext? = nil
+            //added by janyou
+            if a === b || (a.parent != nil && a.parent! == b.parent) {
+                // ax + bx = [a,b]x
+                singleParent = a.parent
+            }
+            if let singleParent = singleParent {
+                // parents are same
+                // sort payloads and use same parent
                 var payloads = [a.returnState, b.returnState]
-                var parents = [a.parent, b.parent]
                 if a.returnState > b.returnState {
-                    // sort by payload
                     payloads[0] = b.returnState
                     payloads[1] = a.returnState
-                    parents = [b.parent, a.parent]
                 }
-                if a is EmptyPredictionContext {
-                    // print("parent is null")
-                }
+                let parents = [singleParent, singleParent]
                 let a_ = ArrayPredictionContext(parents, payloads)
                 mergeCache?.put(a, b, a_)
                 return a_
             }
+            // parents differ and can't merge them. Just pack together
+            // into array; can't merge.
+            // ax + by = [ax,by]
+            var payloads = [a.returnState, b.returnState]
+            var parents = [a.parent, b.parent]
+            if a.returnState > b.returnState {
+                // sort by payload
+                payloads[0] = b.returnState
+                payloads[1] = a.returnState
+                parents = [b.parent, a.parent]
+            }
+            if a is EmptyPredictionContext {
+                // print("parent is null")
+            }
+            let a_ = ArrayPredictionContext(parents, payloads)
+            mergeCache?.put(a, b, a_)
+            return a_
+        }
     }
 
     ///
@@ -315,36 +314,38 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     /// - parameter rootIsWildcard: `true` if this is a local-context merge,
     /// otherwise false to indicate a full-context merge
     ///
-    public static func mergeRoot(_ a: SingletonPredictionContext,
+    public static func mergeRoot(
+        _ a: SingletonPredictionContext,
         _ b: SingletonPredictionContext,
-        _ rootIsWildcard: Bool) -> PredictionContext? {
-            if rootIsWildcard {
-                if a === EmptyPredictionContext.Instance {
-                    return EmptyPredictionContext.Instance
-                }  // * + b = *
-                if b === EmptyPredictionContext.Instance {
-                    return EmptyPredictionContext.Instance
-                }  // a + * = *
-            } else {
-                if a === EmptyPredictionContext.Instance && b === EmptyPredictionContext.Instance {
-                    return EmptyPredictionContext.Instance
-                } // $ + $ = $
-                if a === EmptyPredictionContext.Instance {
-                    // $ + x = [$,x]
-                    let payloads = [b.returnState, EMPTY_RETURN_STATE]
-                    let parents = [b.parent, nil]
-                    let joined = ArrayPredictionContext(parents, payloads)
-                    return joined
-                }
-                if b === EmptyPredictionContext.Instance {
-                    // x + $ = [$,x] ($ is always first if present)
-                    let payloads = [a.returnState, EMPTY_RETURN_STATE]
-                    let parents = [a.parent, nil]
-                    let joined = ArrayPredictionContext(parents, payloads)
-                    return joined
-                }
+        _ rootIsWildcard: Bool
+    ) -> PredictionContext? {
+        if rootIsWildcard {
+            if a === EmptyPredictionContext.Instance {
+                return EmptyPredictionContext.Instance
+            }  // * + b = *
+            if b === EmptyPredictionContext.Instance {
+                return EmptyPredictionContext.Instance
+            }  // a + * = *
+        } else {
+            if a === EmptyPredictionContext.Instance && b === EmptyPredictionContext.Instance {
+                return EmptyPredictionContext.Instance
+            } // $ + $ = $
+            if a === EmptyPredictionContext.Instance {
+                // $ + x = [$,x]
+                let payloads = [b.returnState, EMPTY_RETURN_STATE]
+                let parents = [b.parent, nil]
+                let joined = ArrayPredictionContext(parents, payloads)
+                return joined
             }
-            return nil
+            if b === EmptyPredictionContext.Instance {
+                // x + $ = [$,x] ($ is always first if present)
+                let payloads = [a.returnState, EMPTY_RETURN_STATE]
+                let parents = [a.parent, nil]
+                let joined = ArrayPredictionContext(parents, payloads)
+                return joined
+            }
+        }
+        return nil
     }
 
     ///
@@ -370,115 +371,115 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         _ a: ArrayPredictionContext,
         _ b: ArrayPredictionContext,
         _ rootIsWildcard: Bool,
-        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?) -> PredictionContext {
+        _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?
+    ) -> PredictionContext {
+        if let previous = mergeCache?.get(a, b) ?? mergeCache?.get(b, a) {
+            return previous
+        }
 
-            if let previous = mergeCache?.get(a, b) ?? mergeCache?.get(b, a) {
-                return previous
-            }
+        // merge sorted payloads a + b => M
+        var i = 0 // walks a
+        var j = 0 // walks b
+        var k = 0 // walks target M array
 
-            // merge sorted payloads a + b => M
-            var i = 0 // walks a
-            var j = 0 // walks b
-            var k = 0 // walks target M array
+        let aReturnStatesLength = a.returnStates.count
+        let bReturnStatesLength = b.returnStates.count
 
-            let aReturnStatesLength = a.returnStates.count
-            let bReturnStatesLength = b.returnStates.count
+        let mergedReturnStatesLength = aReturnStatesLength + bReturnStatesLength
+        var mergedReturnStates = [Int](repeating: 0, count: mergedReturnStatesLength)
 
-            let mergedReturnStatesLength = aReturnStatesLength + bReturnStatesLength
-            var mergedReturnStates = [Int](repeating: 0, count: mergedReturnStatesLength)
+        var mergedParents = [PredictionContext?](repeating: nil, count: mergedReturnStatesLength)
+        // walk and merge to yield mergedParents, mergedReturnStates
+        let aReturnStates = a.returnStates
+        let bReturnStates = b.returnStates
+        let aParents = a.parents
+        let bParents = b.parents
 
-            var mergedParents = [PredictionContext?](repeating: nil, count: mergedReturnStatesLength)
-            // walk and merge to yield mergedParents, mergedReturnStates
-            let aReturnStates = a.returnStates
-            let bReturnStates = b.returnStates
-            let aParents = a.parents
-            let bParents = b.parents
+        while i < aReturnStatesLength && j < bReturnStatesLength {
+            let a_parent = aParents[i]
+            let b_parent = bParents[j]
+            if aReturnStates[i] == bReturnStates[j] {
+                // same payload (stack tops are equal), must yield merged singleton
+                let payload = aReturnStates[i]
+                // $+$ = $
+                let both$ = ((payload == EMPTY_RETURN_STATE) && a_parent == nil && b_parent == nil)
+                let ax_ax = (a_parent != nil && b_parent != nil && a_parent == b_parent)
 
-            while i < aReturnStatesLength && j < bReturnStatesLength {
-                let a_parent = aParents[i]
-                let b_parent = bParents[j]
-                if aReturnStates[i] == bReturnStates[j] {
-                    // same payload (stack tops are equal), must yield merged singleton
-                    let payload = aReturnStates[i]
-                    // $+$ = $
-                    let both$ = ((payload == EMPTY_RETURN_STATE) && a_parent == nil && b_parent == nil)
-                    let ax_ax = (a_parent != nil && b_parent != nil && a_parent == b_parent)
-
-                    if both$ || ax_ax {
-                        mergedParents[k] = a_parent // choose left
-                        mergedReturnStates[k] = payload
-                    } else {
-                        // ax+ay -> a'[x,y]
-                        let mergedParent = merge(a_parent!, b_parent!, rootIsWildcard, &mergeCache)
-                        mergedParents[k] = mergedParent
-                        mergedReturnStates[k] = payload
-                    }
-                    i += 1 // hop over left one as usual
-                    j += 1 // but also skip one in right side since we merge
-                } else if aReturnStates[i] < bReturnStates[j] {
-                    // copy a[i] to M
-                    mergedParents[k] = a_parent
-                    mergedReturnStates[k] = aReturnStates[i]
-                    i += 1
+                if both$ || ax_ax {
+                    mergedParents[k] = a_parent // choose left
+                    mergedReturnStates[k] = payload
                 } else {
-                    // b > a, copy b[j] to M
-                    mergedParents[k] = b_parent
-                    mergedReturnStates[k] = bReturnStates[j]
-                    j += 1
+                    // ax+ay -> a'[x,y]
+                    let mergedParent = merge(a_parent!, b_parent!, rootIsWildcard, &mergeCache)
+                    mergedParents[k] = mergedParent
+                    mergedReturnStates[k] = payload
                 }
+                i += 1 // hop over left one as usual
+                j += 1 // but also skip one in right side since we merge
+            } else if aReturnStates[i] < bReturnStates[j] {
+                // copy a[i] to M
+                mergedParents[k] = a_parent
+                mergedReturnStates[k] = aReturnStates[i]
+                i += 1
+            } else {
+                // b > a, copy b[j] to M
+                mergedParents[k] = b_parent
+                mergedReturnStates[k] = bReturnStates[j]
+                j += 1
+            }
+            k += 1
+        }
+
+        // copy over any payloads remaining in either array
+        if i < aReturnStatesLength {
+
+            for p in i..<aReturnStatesLength {
+                mergedParents[k] = aParents[p]
+                mergedReturnStates[k] = aReturnStates[p]
                 k += 1
             }
-
-            // copy over any payloads remaining in either array
-            if i < aReturnStatesLength {
-
-                for p in i..<aReturnStatesLength {
-                    mergedParents[k] = aParents[p]
-                    mergedReturnStates[k] = aReturnStates[p]
-                    k += 1
-                }
-            } else {
-                for p in j..<bReturnStatesLength {
-                    mergedParents[k] = bParents[p]
-                    mergedReturnStates[k] = bReturnStates[p]
-                    k += 1
-                }
+        } else {
+            for p in j..<bReturnStatesLength {
+                mergedParents[k] = bParents[p]
+                mergedReturnStates[k] = bReturnStates[p]
+                k += 1
             }
+        }
 
-            // trim merged if we combined a few that had same stack tops
-            if k < mergedParents.count {
-                // write index < last position; trim
-                if k == 1 {
-                    // for just one merged element, return singleton top
-                    let a_ = SingletonPredictionContext.create(mergedParents[0], mergedReturnStates[0])
-                    mergeCache?.put(a, b, a_)
-                    //print("merge array 1 \(a_)")
-                    return a_
-                }
-                mergedParents = Array(mergedParents[0 ..< k])
-                mergedReturnStates = Array(mergedReturnStates[0 ..< k])
+        // trim merged if we combined a few that had same stack tops
+        if k < mergedParents.count {
+            // write index < last position; trim
+            if k == 1 {
+                // for just one merged element, return singleton top
+                let a_ = SingletonPredictionContext.create(mergedParents[0], mergedReturnStates[0])
+                mergeCache?.put(a, b, a_)
+                //print("merge array 1 \(a_)")
+                return a_
             }
+            mergedParents = Array(mergedParents[0 ..< k])
+            mergedReturnStates = Array(mergedReturnStates[0 ..< k])
+        }
 
-            let M = ArrayPredictionContext(mergedParents, mergedReturnStates)
+        let M = ArrayPredictionContext(mergedParents, mergedReturnStates)
 
-            // if we created same array as a or b, return that instead
-            // TODO: track whether this is possible above during merge sort for speed
-            if M == a {
-                mergeCache?.put(a, b, a)
-                return a
-            }
-            if M == b {
-                mergeCache?.put(a, b, b)
-                return b
-            }
+        // if we created same array as a or b, return that instead
+        // TODO: track whether this is possible above during merge sort for speed
+        if M == a {
+            mergeCache?.put(a, b, a)
+            return a
+        }
+        if M == b {
+            mergeCache?.put(a, b, b)
+            return b
+        }
 
-            //modify by janyou
-            //combineCommonParents(&mergedParents)
-            M.combineCommonParents()
+        //modify by janyou
+        //combineCommonParents(&mergedParents)
+        M.combineCommonParents()
 
-            mergeCache?.put(a, b, M)
-            // print("merge array 4 \(M)")
-            return M
+        mergeCache?.put(a, b, M)
+        // print("merge array 4 \(M)")
+        return M
     }
 
     public static func toDOTString(_ context: PredictionContext?) -> String {
@@ -547,7 +548,8 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     public static func getCachedContext(
         _ context: PredictionContext,
         _ contextCache: PredictionContextCache,
-        _ visited: inout [PredictionContext: PredictionContext]) -> PredictionContext {
+        _ visited: inout [PredictionContext: PredictionContext]
+    ) -> PredictionContext {
         if context.isEmpty() {
             return context
         }
@@ -594,11 +596,9 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         let updated: PredictionContext
         if parents.isEmpty {
             updated = EmptyPredictionContext.Instance
-        }
-        else if parents.count == 1 {
+        } else if parents.count == 1 {
             updated = SingletonPredictionContext.create(parents[0], context.getReturnState(0))
-        }
-        else {
+        } else {
             let arrayPredictionContext = context as! ArrayPredictionContext
             updated = ArrayPredictionContext(parents, arrayPredictionContext.returnStates)
         }
@@ -610,8 +610,6 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         return updated
     }
 
-
-
     // ter's recursive version of Sam's getAllNodes()
     public static func getAllContextNodes(_ context: PredictionContext) -> [PredictionContext] {
         var nodes = [PredictionContext]()
@@ -620,9 +618,11 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         return nodes
     }
 
-    private static func getAllContextNodes_(_ context: PredictionContext?,
-                                            _ nodes: inout [PredictionContext],
-                                            _ visited: inout [PredictionContext: PredictionContext]) {
+    private static func getAllContextNodes_(
+        _ context: PredictionContext?,
+        _ nodes: inout [PredictionContext],
+        _ visited: inout [PredictionContext: PredictionContext]
+    ) {
         guard let context = context, visited[context] == nil else {
             return
         }
@@ -635,12 +635,12 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     }
 
     public func toString<T>(_ recog: Recognizer<T>) -> String {
-        return String(describing: PredictionContext.self)
+        String(describing: PredictionContext.self)
         //		return toString(recog, ParserRuleContext.EMPTY);
     }
 
     public func toStrings<T>(_ recognizer: Recognizer<T>, _ currentState: Int) -> [String] {
-        return toStrings(recognizer, EmptyPredictionContext.Instance, currentState)
+        toStrings(recognizer, EmptyPredictionContext.Instance, currentState)
     }
 
     // FROM SAM
@@ -648,120 +648,96 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         var result = [String]()
         var perm = 0
         outer: while true {
-                var offset = 0
-                var last = true
-                var p = self
-                var stateNumber = currentState
-                var localBuffer = "["
-                while !p.isEmpty() && p !== stop {
-                    var index = 0
-                    if p.size() > 0 {
-                        var bits = 1
-                        while (1 << bits) < p.size() {
-                            bits += 1
-                        }
-
-                        let mask = (1 << bits) - 1
-                        index = (perm >> offset) & mask
-
-                        //last &= index >= p.size() - 1;
-                        //last = Bool(Int(last) & (index >= p.size() - 1));
-                        last = last && (index >= p.size() - 1)
-
-                        if index >= p.size() {
-                            continue outer
-                        }
-                        offset += bits
+            var offset = 0
+            var last = true
+            var p = self
+            var stateNumber = currentState
+            var localBuffer = "["
+            while !p.isEmpty() && p !== stop {
+                var index = 0
+                if p.size() > 0 {
+                    var bits = 1
+                    while (1 << bits) < p.size() {
+                        bits += 1
                     }
 
-                    if let recognizer = recognizer {
+                    let mask = (1 << bits) - 1
+                    index = (perm >> offset) & mask
+
+                    //last &= index >= p.size() - 1;
+                    //last = Bool(Int(last) & (index >= p.size() - 1));
+                    last = last && (index >= p.size() - 1)
+
+                    if index >= p.size() {
+                        continue outer
+                    }
+                    offset += bits
+                }
+
+                if let recognizer = recognizer {
+                    if localBuffer.count > 1 {
+                        // first char is '[', if more than that this isn't the first rule
+                        localBuffer += " "
+                    }
+
+                    let atn = recognizer.getATN()
+                    let s = atn.states[stateNumber]!
+                    let ruleName = recognizer.getRuleNames()[s.ruleIndex!]
+                    localBuffer.append(ruleName)
+                } else if p.getReturnState(index) != PredictionContext.EMPTY_RETURN_STATE {
+                    if !p.isEmpty() {
                         if localBuffer.count > 1 {
                             // first char is '[', if more than that this isn't the first rule
                             localBuffer += " "
                         }
 
-                        let atn = recognizer.getATN()
-                        let s = atn.states[stateNumber]!
-                        let ruleName = recognizer.getRuleNames()[s.ruleIndex!]
-                        localBuffer.append(ruleName)
+                        localBuffer += String(p.getReturnState(index))
                     }
-                    else if p.getReturnState(index) != PredictionContext.EMPTY_RETURN_STATE {
-                        if !p.isEmpty() {
-                            if localBuffer.count > 1 {
-                                // first char is '[', if more than that this isn't the first rule
-                                localBuffer += " "
-                            }
-
-                            localBuffer += String(p.getReturnState(index))
-                        }
-                    }
-                    stateNumber = p.getReturnState(index)
-                    p = p.getParent(index)!
                 }
-                localBuffer += "]"
-                result.append(localBuffer)
+                stateNumber = p.getReturnState(index)
+                p = p.getParent(index)!
+            }
+            localBuffer += "]"
+            result.append(localBuffer)
 
-                if last {
-                    break
-                }
+            if last {
+                break
+            }
 
-                perm += 1
+            perm += 1
         }
 
         return result
     }
 
     public var description: String {
-        return String(describing: PredictionContext.self) + "@" + String(Unmanaged.passUnretained(self).toOpaque().hashValue)
+        String(describing: PredictionContext.self) + "@" + String(Unmanaged.passUnretained(self).toOpaque().hashValue)
     }
-}
 
+    public static func == (lhs: PredictionContext, rhs: PredictionContext) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+        if lhs is EmptyPredictionContext {
+            return lhs === rhs
+        }
 
-public func ==(lhs: RuleContext, rhs: ParserRuleContext) -> Bool {
-    if let lhs = lhs as? ParserRuleContext {
-        return lhs === rhs
-    }
-    else {
+        if let lhs = lhs as? SingletonPredictionContext, let rhs = rhs as? SingletonPredictionContext {
+            return lhs == rhs
+        }
+
+        if let lhs = lhs as? ArrayPredictionContext, let rhs = rhs as? ArrayPredictionContext {
+            return lhs == rhs
+        }
+
         return false
     }
 }
 
-public func ==(lhs: PredictionContext, rhs: PredictionContext) -> Bool {
-
-    if lhs === rhs {
-        return true
-    }
-    if lhs is EmptyPredictionContext {
+public func == (lhs: RuleContext, rhs: ParserRuleContext) -> Bool {
+    if let lhs = lhs as? ParserRuleContext {
         return lhs === rhs
+    } else {
+        return false
     }
-
-    if let lhs = lhs as? SingletonPredictionContext, let rhs = rhs as? SingletonPredictionContext {
-        return lhs == rhs
-    }
-
-    if let lhs = lhs as? ArrayPredictionContext, let rhs = rhs as? ArrayPredictionContext {
-        return lhs == rhs
-    }
-
-    return false
-}
-
-public func ==(lhs: ArrayPredictionContext, rhs: SingletonPredictionContext) -> Bool {
-    return false
-}
-
-public func ==(lhs: SingletonPredictionContext, rhs: ArrayPredictionContext) -> Bool {
-    return false
-}
-
-public func ==(lhs: SingletonPredictionContext, rhs: EmptyPredictionContext) -> Bool {
-    return false
-}
-
-public func ==(lhs: EmptyPredictionContext, rhs: ArrayPredictionContext) -> Bool {
-    return lhs === rhs
-}
-
-public func ==(lhs: EmptyPredictionContext, rhs: SingletonPredictionContext) -> Bool {
-    return lhs === rhs
 }

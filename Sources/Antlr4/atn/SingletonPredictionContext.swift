@@ -9,12 +9,10 @@ public class SingletonPredictionContext: PredictionContext {
     public final let returnState: Int
 
     init(_ parent: PredictionContext?, _ returnState: Int) {
-
         //TODO assert
         //assert ( returnState=ATNState.INVALID_STATE_NUMBER,"Expected: returnState!/=ATNState.INVALID_STATE_NUMBER");
         self.parent = parent
         self.returnState = returnState
-
 
         super.init(parent.map { PredictionContext.calculateHashCode($0, returnState) } ?? PredictionContext.calculateEmptyHashCode())
     }
@@ -27,25 +25,21 @@ public class SingletonPredictionContext: PredictionContext {
         return SingletonPredictionContext(parent, returnState)
     }
 
-    override
-    public func size() -> Int {
+    override public func size() -> Int {
         1
     }
 
-    override
-    public func getParent(_ index: Int) -> PredictionContext? {
+    override public func getParent(_ index: Int) -> PredictionContext? {
         assert(index == 0, "Expected: index==0")
         return parent
     }
 
-    override
-    public func getReturnState(_ index: Int) -> Int {
+    override public func getReturnState(_ index: Int) -> Int {
         assert(index == 0, "Expected: index==0")
         return returnState
     }
 
-    override
-    public var description: String {
+    override public var description: String {
         let up = parent?.description ?? ""
         if up.isEmpty {
             if returnState == PredictionContext.EMPTY_RETURN_STATE {
@@ -57,21 +51,30 @@ public class SingletonPredictionContext: PredictionContext {
 
         return String(returnState) + " " + up
     }
+
+    public static func == (lhs: SingletonPredictionContext, rhs: SingletonPredictionContext) -> Bool {
+        if lhs === rhs {
+            return true
+        }
+        if lhs.hashValue != rhs.hashValue {
+            return false
+        }
+        if lhs.returnState != rhs.returnState {
+            return false
+        }
+
+        return lhs.parent == rhs.parent
+    }
+
+    public static func == (lhs: SingletonPredictionContext, rhs: ArrayPredictionContext) -> Bool {
+        false
+    }
+
+    public static func == (lhs: SingletonPredictionContext, rhs: EmptyPredictionContext) -> Bool {
+        false
+    }
+
+    public static func == (lhs: EmptyPredictionContext, rhs: SingletonPredictionContext) -> Bool {
+        lhs === rhs
+    }
 }
-
-
-public func ==(lhs: SingletonPredictionContext, rhs: SingletonPredictionContext) -> Bool {
-    if lhs === rhs {
-        return true
-    }
-    if lhs.hashValue != rhs.hashValue {
-        return false
-    }
-    if lhs.returnState != rhs.returnState {
-        return false
-    }
-
-    return lhs.parent == rhs.parent
-}
-
-

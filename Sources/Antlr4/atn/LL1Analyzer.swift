@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 public class LL1Analyzer {
     ///
     /// Special value added to the lookahead sets to indicate that we hit
@@ -66,7 +65,7 @@ public class LL1Analyzer {
     /// specified `ctx`.
     ///
     public func LOOK(_ s: ATNState, _ ctx: RuleContext?) -> IntervalSet {
-        return LOOK(s, nil, ctx)
+        LOOK(s, nil, ctx)
     }
 
     ///
@@ -87,7 +86,6 @@ public class LL1Analyzer {
     /// - returns: The set of tokens that can follow `s` in the ATN in the
     /// specified `ctx`.
     ///
-
     public func LOOK(_ s: ATNState, _ stopState: ATNState?, _ ctx: RuleContext?) -> IntervalSet {
         let r = IntervalSet()
         let seeThruPreds = true // ignore preds; get all lookahead
@@ -127,14 +125,16 @@ public class LL1Analyzer {
     /// outermost context is reached. This parameter has no effect if `ctx`
     /// is `null`.
     ///
-    internal func _LOOK(_ s: ATNState,
-                        _ stopState: ATNState?,
-                        _ ctx: PredictionContext?,
-                        _ look: IntervalSet,
-                        _ lookBusy: inout Set<ATNConfig>,
-                        _ calledRuleStack: BitSet,
-                        _ seeThruPreds: Bool,
-                        _ addEOF: Bool) {
+    internal func _LOOK(
+        _ s: ATNState,
+        _ stopState: ATNState?,
+        _ ctx: PredictionContext?,
+        _ look: IntervalSet,
+        _ lookBusy: inout Set<ATNConfig>,
+        _ calledRuleStack: BitSet,
+        _ seeThruPreds: Bool,
+        _ addEOF: Bool
+    ) {
         // print ("_LOOK(\(s.stateNumber), ctx=\(ctx)");
         let c = ATNConfig(s, ATN.INVALID_ALT_NUMBER, ctx)
         if lookBusy.contains(c) {
@@ -197,21 +197,17 @@ public class LL1Analyzer {
                 calledRuleStack.set(rt.target.ruleIndex!)
                 _LOOK(t.target, stopState, newContext, look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
                 calledRuleStack.clear(rt.target.ruleIndex!)
-            }
-            else if t is AbstractPredicateTransition {
+            } else if t is AbstractPredicateTransition {
                 if seeThruPreds {
                     _LOOK(t.target, stopState, ctx, look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
                 } else {
                     look.add(HIT_PRED)
                 }
-            }
-            else if t.isEpsilon() {
+            } else if t.isEpsilon() {
                 _LOOK(t.target, stopState, ctx, look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
-            }
-            else if t is WildcardTransition {
+            } else if t is WildcardTransition {
                 look.addAll(IntervalSet.of(CommonToken.MIN_USER_TOKEN_TYPE, atn.maxTokenType))
-            }
-            else {
+            } else {
                 var set = t.labelIntervalSet()
                 if set != nil {
                     if t is NotSetTransition {

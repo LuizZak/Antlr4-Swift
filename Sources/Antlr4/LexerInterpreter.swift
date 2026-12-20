@@ -1,9 +1,8 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
-
+///
 
 public class LexerInterpreter: Lexer {
     internal let grammarFileName: String
@@ -18,8 +17,15 @@ public class LexerInterpreter: Lexer {
     internal final var _decisionToDFA: [DFA]
     internal let _sharedContextCache = PredictionContextCache()
 
-    public init(_ grammarFileName: String, _ vocabulary: Vocabulary, _ ruleNames: Array<String>, _ channelNames: Array<String>, _ modeNames: Array<String>, _ atn: ATN, _ input: CharStream) throws {
-
+    public init(
+        _ grammarFileName: String,
+        _ vocabulary: Vocabulary,
+        _ ruleNames: Array<String>,
+        _ channelNames: Array<String>,
+        _ modeNames: Array<String>,
+        _ atn: ATN,
+        _ input: CharStream
+    ) throws {
         self.grammarFileName = grammarFileName
         self.atn = atn
         self.ruleNames = ruleNames
@@ -36,7 +42,6 @@ public class LexerInterpreter: Lexer {
 
         if atn.grammarType != ATNType.lexer {
             throw ANTLRError.illegalArgument(msg: "The ATN must be a lexer ATN.")
-
         }
     }
 
@@ -44,33 +49,27 @@ public class LexerInterpreter: Lexer {
         fatalError("Use the other initializer")
     }
 
-    override
-    public func getATN() -> ATN {
-        return atn
+    override public func getATN() -> ATN {
+        atn
     }
 
-    override
-    public func getGrammarFileName() -> String {
-        return grammarFileName
+    override public func getGrammarFileName() -> String {
+        grammarFileName
     }
 
-    override
-    public func getRuleNames() -> [String] {
-        return ruleNames
+    override public func getRuleNames() -> [String] {
+        ruleNames
     }
 
-    override
-    public func getChannelNames() -> [String] {
-        return channelNames
+    override public func getChannelNames() -> [String] {
+        channelNames
     }
 
-    override
-    public func getModeNames() -> [String] {
-        return modeNames
+    override public func getModeNames() -> [String] {
+        modeNames
     }
 
-    override
-    public func getVocabulary() -> Vocabulary {
-        return vocabulary ?? super.getVocabulary()
+    override public func getVocabulary() -> Vocabulary {
+        vocabulary ?? super.getVocabulary()
     }
 }

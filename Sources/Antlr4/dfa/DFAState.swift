@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 ///
 /// A DFA state represents a set of possible ATN configurations.
 /// As Aho, Sethi, Ullman p. 117 says "The DFA uses its state
@@ -30,7 +29,6 @@
 /// but with different ATN contexts (with same or different alts)
 /// meaning that state was reached via a different set of rule invocations.
 ///
-
 public final class DFAState: Hashable, CustomStringConvertible {
     public internal(set) var stateNumber = ATNState.INVALID_STATE_NUMBER
 
@@ -74,13 +72,25 @@ public final class DFAState: Hashable, CustomStringConvertible {
     ///
     /// This list is computed by _org.antlr.v4.runtime.atn.ParserATNSimulator#predicateDFAState_.
     ///
-
     public internal(set) var predicates: [PredPrediction]?
+
+    public var description: String {
+        var buf = "\(stateNumber):\(configs)"
+        if isAcceptState {
+            buf += "=>"
+            if let predicates = predicates {
+                buf += String(describing: predicates)
+            } else {
+                buf += String(prediction)
+            }
+        }
+
+        return buf
+    }
 
     ///
     /// Map a predicate to a predicted alternative.
     ///
-
     public final class PredPrediction: CustomStringConvertible {
         public let pred: SemanticContext
         // never null; at least SemanticContext.Empty.Instance
@@ -105,45 +115,31 @@ public final class DFAState: Hashable, CustomStringConvertible {
     /// DFA state.
     ///
     public func getAltSet() -> Set<Int>? {
-        return configs.getAltSet()
+        configs.getAltSet()
     }
-
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(configs)
     }
 
-    public var description: String {
-        var buf = "\(stateNumber):\(configs)"
-        if isAcceptState {
-            buf += "=>"
-            if let predicates = predicates {
-                buf += String(describing: predicates)
-            }
-            else {
-                buf += String(prediction)
-            }
+    ///
+    /// Two _org.antlr.v4.runtime.dfa.DFAState_ instances are equal if their ATN configuration sets
+    /// are the same. This method is used to see if a state already exists.
+    ///
+    /// Because the number of alternatives and number of ATN configurations are
+    /// finite, there is a finite number of DFA states that can be processed.
+    /// This is necessary to show that the algorithm terminates.
+    ///
+    /// Cannot test the DFA state numbers here because in
+    /// _org.antlr.v4.runtime.atn.ParserATNSimulator#addDFAState_ we need to know if any other state
+    /// exists that has this exact set of ATN configurations. The
+    /// _#stateNumber_ is irrelevant.
+    ///
+    public static func == (lhs: DFAState, rhs: DFAState) -> Bool {
+        if lhs === rhs {
+            return true
         }
-        return buf
-    }
-}
 
-///
-/// Two _org.antlr.v4.runtime.dfa.DFAState_ instances are equal if their ATN configuration sets
-/// are the same. This method is used to see if a state already exists.
-///
-/// Because the number of alternatives and number of ATN configurations are
-/// finite, there is a finite number of DFA states that can be processed.
-/// This is necessary to show that the algorithm terminates.
-///
-/// Cannot test the DFA state numbers here because in
-/// _org.antlr.v4.runtime.atn.ParserATNSimulator#addDFAState_ we need to know if any other state
-/// exists that has this exact set of ATN configurations. The
-/// _#stateNumber_ is irrelevant.
-///
-public func ==(lhs: DFAState, rhs: DFAState) -> Bool {
-    if lhs === rhs {
-        return true
+        return (lhs.configs == rhs.configs)
     }
-    return (lhs.configs == rhs.configs)
 }

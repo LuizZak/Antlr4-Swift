@@ -4,6 +4,7 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
+import Foundation
 
 ///
 /// An ATN transition between any two ATN states.  Subclasses define
@@ -18,9 +19,6 @@
 /// the states. We'll use the term Edge for the DFA to distinguish them from
 /// ATN transitions.
 ///
-
-import Foundation
-
 public class Transition {
     // constants for serialization
     public static let EPSILON: Int = 1
@@ -36,43 +34,36 @@ public class Transition {
     public static let WILDCARD: Int = 9
     public static let PRECEDENCE: Int = 10
 
-
-    public let serializationNames: Array<String> =
-
-    ["INVALID",
-     "EPSILON",
-     "RANGE",
-     "RULE",
-     "PREDICATE",
-     "ATOM",
-     "ACTION",
-     "SET",
-     "NOT_SET",
-     "WILDCARD",
-     "PRECEDENCE"]
-
-
-    public static let serializationTypes: Dictionary<String, Int> = [
-
-            String(describing: EpsilonTransition.self): EPSILON,
-            String(describing: RangeTransition.self): RANGE,
-            String(describing: RuleTransition.self): RULE,
-            String(describing: PredicateTransition.self): PREDICATE,
-            String(describing: AtomTransition.self): ATOM,
-            String(describing: ActionTransition.self): ACTION,
-            String(describing: SetTransition.self): SET,
-            String(describing: NotSetTransition.self): NOT_SET,
-            String(describing: WildcardTransition.self): WILDCARD,
-            String(describing: PrecedencePredicateTransition.self): PRECEDENCE,
-
-
+    public let serializationNames: Array<String> = [
+        "INVALID",
+        "EPSILON",
+        "RANGE",
+        "RULE",
+        "PREDICATE",
+        "ATOM",
+        "ACTION",
+        "SET",
+        "NOT_SET",
+        "WILDCARD",
+        "PRECEDENCE"
     ]
 
+    public static let serializationTypes: Dictionary<String, Int> = [
+        String(describing: EpsilonTransition.self): EPSILON,
+        String(describing: RangeTransition.self): RANGE,
+        String(describing: RuleTransition.self): RULE,
+        String(describing: PredicateTransition.self): PREDICATE,
+        String(describing: AtomTransition.self): ATOM,
+        String(describing: ActionTransition.self): ACTION,
+        String(describing: SetTransition.self): SET,
+        String(describing: NotSetTransition.self): NOT_SET,
+        String(describing: WildcardTransition.self): WILDCARD,
+        String(describing: PrecedencePredicateTransition.self): PRECEDENCE,
+    ]
 
     ///
     /// The target of this transition.
     ///
-
     public internal(set) final var target: ATNState
 
     init(_ target: ATNState) {
@@ -93,12 +84,11 @@ public class Transition {
     /// transition consumes (matches) an input symbol.
     ///
     public func isEpsilon() -> Bool {
-        return false
+        false
     }
 
-
     public func labelIntervalSet() -> IntervalSet? {
-        return nil
+        nil
     }
 
     public func matches(_ symbol: Int, _ minVocabSymbol: Int, _ maxVocabSymbol: Int) -> Bool {

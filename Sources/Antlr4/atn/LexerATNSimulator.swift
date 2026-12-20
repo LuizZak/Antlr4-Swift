@@ -4,12 +4,9 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
-
 ///
 /// "dup" of ParserInterpreter
 ///
-
 open class LexerATNSimulator: ATNSimulator {
     public static let debug = false
     public let dfa_debug = false
@@ -33,7 +30,6 @@ open class LexerATNSimulator: ATNSimulator {
     /// then the ATN does the accept and the DFA simulator that invoked it
     /// can simply return the predicted token type.
     ///
-
     internal class SimState {
         internal var index: Int = -1
         internal var line: Int = 0
@@ -47,7 +43,6 @@ open class LexerATNSimulator: ATNSimulator {
             dfaState = nil
         }
     }
-
 
     internal weak var recog: Lexer?
 
@@ -79,18 +74,23 @@ open class LexerATNSimulator: ATNSimulator {
 
     internal final var prevAccept = SimState()
 
-    public convenience init(_ atn: ATN, _ decisionToDFA: [DFA],
-        _ sharedContextCache: PredictionContextCache) {
-            self.init(nil, atn, decisionToDFA, sharedContextCache)
+    public convenience init(
+        _ atn: ATN,
+        _ decisionToDFA: [DFA],
+        _ sharedContextCache: PredictionContextCache
+    ) {
+        self.init(nil, atn, decisionToDFA, sharedContextCache)
     }
 
-    public init(_ recog: Lexer?, _ atn: ATN,
+    public init(
+        _ recog: Lexer?,
+        _ atn: ATN,
         _ decisionToDFA: [DFA],
-        _ sharedContextCache: PredictionContextCache) {
-
-            self.decisionToDFA = decisionToDFA
-            self.recog = recog
-            super.init(atn, sharedContextCache)
+        _ sharedContextCache: PredictionContextCache
+    ) {
+        self.decisionToDFA = decisionToDFA
+        self.recog = recog
+        super.init(atn, sharedContextCache)
     }
 
     open func copyState(_ simulator: LexerATNSimulator) {
@@ -113,14 +113,12 @@ open class LexerATNSimulator: ATNSimulator {
 
         if let s0 = dfa.s0 {
             return try execATN(input, s0)
-        }
-        else {
+        } else {
             return try matchATN(input)
         }
     }
 
-    override
-    open func reset() {
+    override open func reset() {
         prevAccept.reset()
         startIndex = -1
         line = 1
@@ -128,8 +126,7 @@ open class LexerATNSimulator: ATNSimulator {
         mode = Lexer.DEFAULT_MODE
     }
 
-    override
-    open func clearDFA() {
+    override open func clearDFA() {
         for d in 0..<decisionToDFA.count {
             decisionToDFA[d] = DFA(atn.getDecisionState(d)!, d)
         }
@@ -244,7 +241,6 @@ open class LexerATNSimulator: ATNSimulator {
     /// `t`, or `null` if the target state for this edge is not
     /// already cached
     ///
-
     internal func getExistingTargetState(_ s: DFAState, _ t: Int) -> DFAState? {
         if s.edges == nil || t < LexerATNSimulator.MIN_DFA_EDGE || t > LexerATNSimulator.MAX_DFA_EDGE {
             return nil
@@ -270,7 +266,6 @@ open class LexerATNSimulator: ATNSimulator {
     /// `t`. If `t` does not lead to a valid DFA state, this method
     /// returns _#ERROR_.
     ///
-
     internal func computeTargetState(_ input: CharStream, _ s: DFAState, _ t: Int) throws -> DFAState {
         let reach = ATNConfigSet(true, isOrdered: true)
 
@@ -295,20 +290,24 @@ open class LexerATNSimulator: ATNSimulator {
         return addDFAEdge(s, t, reach)
     }
 
-    internal func failOrAccept(_ prevAccept: SimState, _ input: CharStream,
-        _ reach: ATNConfigSet, _ t: Int) throws -> Int {
-            if let dfaState = prevAccept.dfaState {
-                let lexerActionExecutor = dfaState.lexerActionExecutor
-                try accept(input, lexerActionExecutor, startIndex,
-                    prevAccept.index, prevAccept.line, prevAccept.charPos)
-                return dfaState.prediction
-            } else {
-                // if no accept and EOF is first char, return EOF
-                if t == BufferedTokenStream.EOF && input.index() == startIndex {
-                    return CommonToken.EOF
-                }
-                throw ANTLRException.recognition(e: LexerNoViableAltException(recog, input, startIndex, reach))
+    internal func failOrAccept(
+        _ prevAccept: SimState,
+        _ input: CharStream,
+        _ reach: ATNConfigSet,
+        _ t: Int
+    ) throws -> Int {
+        if let dfaState = prevAccept.dfaState {
+            let lexerActionExecutor = dfaState.lexerActionExecutor
+            try accept(input, lexerActionExecutor, startIndex,
+                prevAccept.index, prevAccept.line, prevAccept.charPos)
+            return dfaState.prediction
+        } else {
+            // if no accept and EOF is first char, return EOF
+            if t == BufferedTokenStream.EOF && input.index() == startIndex {
+                return CommonToken.EOF
             }
+            throw ANTLRException.recognition(e: LexerNoViableAltException(recog, input, startIndex, reach))
+        }
     }
 
     ///
@@ -361,22 +360,27 @@ open class LexerATNSimulator: ATNSimulator {
         }
     }
 
-    internal func accept(_ input: CharStream, _ lexerActionExecutor: LexerActionExecutor?,
-        _ startIndex: Int, _ index: Int, _ line: Int, _ charPos: Int) throws {
-            if LexerATNSimulator.debug {
-                print("ACTION \(String(describing: lexerActionExecutor))\n")
-            }
+    internal func accept(
+        _ input: CharStream,
+        _ lexerActionExecutor: LexerActionExecutor?,
+        _ startIndex: Int,
+        _ index: Int,
+        _ line: Int,
+        _ charPos: Int
+    ) throws {
+        if LexerATNSimulator.debug {
+            print("ACTION \(String(describing: lexerActionExecutor))\n")
+        }
 
-            // seek to after last char in token
-            try input.seek(index)
-            self.line = line
-            self.charPositionInLine = charPos
-            //TODO: CHECK
-            if let lexerActionExecutor = lexerActionExecutor, let recog = recog {
-                try lexerActionExecutor.execute(recog, input, startIndex)
-            }
+        // seek to after last char in token
+        try input.seek(index)
+        self.line = line
+        self.charPositionInLine = charPos
+        //TODO: CHECK
+        if let lexerActionExecutor = lexerActionExecutor, let recog = recog {
+            try lexerActionExecutor.execute(recog, input, startIndex)
+        }
     }
-
 
     internal func getReachableTarget(_ trans: Transition, _ t: Int) -> ATNState? {
         if trans.matches(t, Character.MIN_VALUE, Character.MAX_VALUE) {
@@ -386,18 +390,19 @@ open class LexerATNSimulator: ATNSimulator {
         return nil
     }
 
-
-    final func computeStartState(_ input: CharStream,
-        _ p: ATNState) throws -> ATNConfigSet {
-            let initialContext = EmptyPredictionContext.Instance
-            let configs = ATNConfigSet(true, isOrdered: true)
-            let length = p.getNumberOfTransitions()
-            for i in 0..<length {
-                let target = p.transition(i).target
-                let c = LexerATNConfig(target, i + 1, initialContext)
-                try closure(input, c, configs, false, false, false)
-            }
-            return configs
+    final func computeStartState(
+        _ input: CharStream,
+        _ p: ATNState
+    ) throws -> ATNConfigSet {
+        let initialContext = EmptyPredictionContext.Instance
+        let configs = ATNConfigSet(true, isOrdered: true)
+        let length = p.getNumberOfTransitions()
+        for i in 0..<length {
+            let target = p.transition(i).target
+            let c = LexerATNConfig(target, i + 1, initialContext)
+            try closure(input, c, configs, false, false, false)
+        }
+        return configs
     }
 
     ///
@@ -411,7 +416,14 @@ open class LexerATNSimulator: ATNSimulator {
     /// `false`.
     ///
     @discardableResult
-    final func closure(_ input: CharStream, _ config: LexerATNConfig, _ configs: ATNConfigSet, _ currentAltReachedAcceptState: Bool, _ speculative: Bool, _ treatEofAsEpsilon: Bool) throws -> Bool {
+    final func closure(
+        _ input: CharStream,
+        _ config: LexerATNConfig,
+        _ configs: ATNConfigSet,
+        _ currentAltReachedAcceptState: Bool,
+        _ speculative: Bool,
+        _ treatEofAsEpsilon: Bool
+    ) throws -> Bool {
         var currentAltReachedAcceptState = currentAltReachedAcceptState
         if LexerATNSimulator.debug {
             print("closure(" + config.toString(recog, true) + ")")
@@ -472,97 +484,99 @@ open class LexerATNSimulator: ATNSimulator {
 
     // side-effect: can alter configs.hasSemanticContext
 
-    final func getEpsilonTarget(_ input: CharStream,
+    final func getEpsilonTarget(
+        _ input: CharStream,
         _ config: LexerATNConfig,
         _ t: Transition,
         _ configs: ATNConfigSet,
         _ speculative: Bool,
-        _ treatEofAsEpsilon: Bool) throws -> LexerATNConfig? {
-            var c: LexerATNConfig? = nil
-            switch t.getSerializationType() {
-            case Transition.RULE:
-                let ruleTransition = t as! RuleTransition
-                let newContext = SingletonPredictionContext.create(config.context, ruleTransition.followState.stateNumber)
-                c = LexerATNConfig(config, t.target, newContext)
+        _ treatEofAsEpsilon: Bool
+    ) throws -> LexerATNConfig? {
+        var c: LexerATNConfig? = nil
+        switch t.getSerializationType() {
+        case Transition.RULE:
+            let ruleTransition = t as! RuleTransition
+            let newContext = SingletonPredictionContext.create(config.context, ruleTransition.followState.stateNumber)
+            c = LexerATNConfig(config, t.target, newContext)
+            break
+
+        case Transition.PRECEDENCE:
+            throw ANTLRError.unsupportedOperation(msg: "Precedence predicates are not supported in lexers.")
+
+
+        case Transition.PREDICATE:
+            ///
+            /// Track traversing semantic predicates. If we traverse,
+            /// we cannot add a DFA state for this "reach" computation
+            /// because the DFA would not test the predicate again in the
+            /// future. Rather than creating collections of semantic predicates
+            /// like v3 and testing them on prediction, v4 will test them on the
+            /// fly all the time using the ATN not the DFA. This is slower but
+            /// semantically it's not used that often. One of the key elements to
+            /// this predicate mechanism is not adding DFA states that see
+            /// predicates immediately afterwards in the ATN. For example,
+            ///
+            /// a : ID {p1}? | ID {p2}? ;
+            ///
+            /// should create the start state for rule 'a' (to save start state
+            /// competition), but should not create target of ID state. The
+            /// collection of ATN states the following ID references includes
+            /// states reached by traversing predicates. Since this is when we
+            /// test them, we cannot cash the DFA state target of ID.
+            ///
+            let pt = t as! PredicateTransition
+            if LexerATNSimulator.debug {
+                print("EVAL rule \(pt.ruleIndex):\(pt.predIndex)")
+            }
+            configs.hasSemanticContext = true
+            if try evaluatePredicate(input, pt.ruleIndex, pt.predIndex, speculative) {
+                c = LexerATNConfig(config, t.target)
+            }
+            break
+
+        case Transition.ACTION:
+            if config.context == nil || config.context!.hasEmptyPath() {
+                // execute actions anywhere in the start rule for a token.
+                //
+                // TODO: if the entry rule is invoked recursively, some
+                // actions may be executed during the recursive call. The
+                // problem can appear when hasEmptyPath() is true but
+                // isEmpty() is false. In this case, the config needs to be
+                // split into two contexts - one with just the empty path
+                // and another with everything but the empty path.
+                // Unfortunately, the current algorithm does not allow
+                // getEpsilonTarget to return two configurations, so
+                // additional modifications are needed before we can support
+                // the split operation.
+                let lexerActionExecutor = LexerActionExecutor.append(config.getLexerActionExecutor(), atn.lexerActions[(t as! ActionTransition).actionIndex])
+                c = LexerATNConfig(config, t.target, lexerActionExecutor)
                 break
-
-            case Transition.PRECEDENCE:
-                throw ANTLRError.unsupportedOperation(msg: "Precedence predicates are not supported in lexers.")
-
-
-            case Transition.PREDICATE:
-                ///
-                /// Track traversing semantic predicates. If we traverse,
-                /// we cannot add a DFA state for this "reach" computation
-                /// because the DFA would not test the predicate again in the
-                /// future. Rather than creating collections of semantic predicates
-                /// like v3 and testing them on prediction, v4 will test them on the
-                /// fly all the time using the ATN not the DFA. This is slower but
-                /// semantically it's not used that often. One of the key elements to
-                /// this predicate mechanism is not adding DFA states that see
-                /// predicates immediately afterwards in the ATN. For example,
-                ///
-                /// a : ID {p1}? | ID {p2}? ;
-                ///
-                /// should create the start state for rule 'a' (to save start state
-                /// competition), but should not create target of ID state. The
-                /// collection of ATN states the following ID references includes
-                /// states reached by traversing predicates. Since this is when we
-                /// test them, we cannot cash the DFA state target of ID.
-                ///
-                let pt = t as! PredicateTransition
-                if LexerATNSimulator.debug {
-                    print("EVAL rule \(pt.ruleIndex):\(pt.predIndex)")
-                }
-                configs.hasSemanticContext = true
-                if try evaluatePredicate(input, pt.ruleIndex, pt.predIndex, speculative) {
-                    c = LexerATNConfig(config, t.target)
-                }
-                break
-
-            case Transition.ACTION:
-                if config.context == nil || config.context!.hasEmptyPath() {
-                    // execute actions anywhere in the start rule for a token.
-                    //
-                    // TODO: if the entry rule is invoked recursively, some
-                    // actions may be executed during the recursive call. The
-                    // problem can appear when hasEmptyPath() is true but
-                    // isEmpty() is false. In this case, the config needs to be
-                    // split into two contexts - one with just the empty path
-                    // and another with everything but the empty path.
-                    // Unfortunately, the current algorithm does not allow
-                    // getEpsilonTarget to return two configurations, so
-                    // additional modifications are needed before we can support
-                    // the split operation.
-                    let lexerActionExecutor = LexerActionExecutor.append(config.getLexerActionExecutor(), atn.lexerActions[(t as! ActionTransition).actionIndex])
-                    c = LexerATNConfig(config, t.target, lexerActionExecutor)
-                    break
-                } else {
-                    // ignore actions in referenced rules
-                    c = LexerATNConfig(config, t.target)
-                    break
-                }
-
-            case Transition.EPSILON:
+            } else {
+                // ignore actions in referenced rules
                 c = LexerATNConfig(config, t.target)
                 break
-
-            case Transition.ATOM: fallthrough
-            case Transition.RANGE: fallthrough
-            case Transition.SET:
-                if treatEofAsEpsilon {
-                    if t.matches(BufferedTokenStream.EOF, Character.MIN_VALUE, Character.MAX_VALUE) {
-                        c = LexerATNConfig(config, t.target)
-                        break
-                    }
-                }
-
-                break
-            default:
-                return c
             }
 
+        case Transition.EPSILON:
+            c = LexerATNConfig(config, t.target)
+            break
+
+        case Transition.ATOM: fallthrough
+        case Transition.RANGE: fallthrough
+        case Transition.SET:
+            if treatEofAsEpsilon {
+                if t.matches(BufferedTokenStream.EOF, Character.MIN_VALUE, Character.MAX_VALUE) {
+                    c = LexerATNConfig(config, t.target)
+                    break
+                }
+            }
+
+            break
+        default:
             return c
+        }
+
+        return c
     }
 
     ///
@@ -611,44 +625,46 @@ open class LexerATNSimulator: ATNSimulator {
 
             return try recog.sempred(nil, ruleIndex, predIndex)
         }
-
     }
 
-    final func captureSimState(_ settings: SimState,
+    final func captureSimState(
+        _ settings: SimState,
         _ input: CharStream,
-        _ dfaState: DFAState) {
-            settings.index = input.index()
-            settings.line = line
-            settings.charPos = charPositionInLine
-            settings.dfaState = dfaState
+        _ dfaState: DFAState
+    ) {
+        settings.index = input.index()
+        settings.line = line
+        settings.charPos = charPositionInLine
+        settings.dfaState = dfaState
     }
 
-
-    private final func addDFAEdge(_ from: DFAState,
+    private final func addDFAEdge(
+        _ from: DFAState,
         _ t: Int,
-        _ q: ATNConfigSet) -> DFAState {
-            ///
-            /// leading to this call, ATNConfigSet.hasSemanticContext is used as a
-            /// marker indicating dynamic predicate evaluation makes this edge
-            /// dependent on the specific input sequence, so the static edge in the
-            /// DFA should be omitted. The target DFAState is still created since
-            /// execATN has the ability to resynchronize with the DFA state cache
-            /// following the predicate evaluation step.
-            ///
-            /// TJP notes: next time through the DFA, we see a pred again and eval.
-            /// If that gets us to a previously created (but dangling) DFA
-            /// state, we can continue in pure DFA mode from there.
-            ///
-            let suppressEdge = q.hasSemanticContext
-            q.hasSemanticContext = false
-            let to = addDFAState(q)
+        _ q: ATNConfigSet
+    ) -> DFAState {
+        ///
+        /// leading to this call, ATNConfigSet.hasSemanticContext is used as a
+        /// marker indicating dynamic predicate evaluation makes this edge
+        /// dependent on the specific input sequence, so the static edge in the
+        /// DFA should be omitted. The target DFAState is still created since
+        /// execATN has the ability to resynchronize with the DFA state cache
+        /// following the predicate evaluation step.
+        ///
+        /// TJP notes: next time through the DFA, we see a pred again and eval.
+        /// If that gets us to a previously created (but dangling) DFA
+        /// state, we can continue in pure DFA mode from there.
+        ///
+        let suppressEdge = q.hasSemanticContext
+        q.hasSemanticContext = false
+        let to = addDFAState(q)
 
-            if suppressEdge {
-                return to
-            }
-
-            addDFAEdge(from, t, to)
+        if suppressEdge {
             return to
+        }
+
+        addDFAEdge(from, t, to)
+        return to
     }
 
     private final func addDFAEdge(_ p: DFAState, _ t: Int, _ q: DFAState) {
@@ -674,7 +690,6 @@ open class LexerATNSimulator: ATNSimulator {
     /// configuration containing an ATN rule stop state. Later, when
     /// traversing the DFA, we will know which rule to accept.
     ///
-
     final func addDFAState(_ configs: ATNConfigSet) -> DFAState {
         ///
         /// the lexer evaluates predicates on-the-fly; by this point configs
@@ -704,22 +719,20 @@ open class LexerATNSimulator: ATNSimulator {
         return newState
     }
 
-
     public final func getDFA(_ mode: Int) -> DFA {
-        return decisionToDFA[mode]
+        decisionToDFA[mode]
     }
 
     ///
     /// Get the text matched so far for the current token.
     ///
-
     public func getText(_ input: CharStream) -> String {
         // index is first lookahead char, don't include.
-        return try! input.getText(Interval.of(startIndex, input.index() - 1))
+        try! input.getText(Interval.of(startIndex, input.index() - 1))
     }
 
     public func getLine() -> Int {
-        return line
+        line
     }
 
     public func setLine(_ line: Int) {
@@ -727,7 +740,7 @@ open class LexerATNSimulator: ATNSimulator {
     }
 
     public func getCharPositionInLine() -> Int {
-        return charPositionInLine
+        charPositionInLine
     }
 
     public func setCharPositionInLine(_ charPositionInLine: Int) {
@@ -744,7 +757,6 @@ open class LexerATNSimulator: ATNSimulator {
         }
         try  input.consume()
     }
-
 
     public func getTokenName(_ t: Int) -> String {
         if t == -1 {

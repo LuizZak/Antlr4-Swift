@@ -12,8 +12,6 @@
 /// the tree of semantic predicates encountered before reaching
 /// an ATN state.
 ///
-
-
 public class ATNConfig: Hashable, CustomStringConvertible {
     ///
     /// This field stores the bit mask for implementing the
@@ -76,28 +74,42 @@ public class ATNConfig: Hashable, CustomStringConvertible {
         self.semanticContext = semanticContext
     }
 
-    public convenience init(_ c: ATNConfig, _ state: ATNState) {
+    public convenience init(
+        _ c: ATNConfig,
+        _ state: ATNState
+    ) {
         self.init(c, state, c.context, c.semanticContext)
     }
 
-    public convenience init(_ c: ATNConfig, _ state: ATNState,
-                            _ semanticContext: SemanticContext) {
+    public convenience init(
+        _ c: ATNConfig,
+        _ state: ATNState,
+        _ semanticContext: SemanticContext
+    ) {
         self.init(c, state, c.context, semanticContext)
     }
 
-    public convenience init(_ c: ATNConfig,
-                            _ semanticContext: SemanticContext) {
+    public convenience init(
+        _ c: ATNConfig,
+        _ semanticContext: SemanticContext
+    ) {
         self.init(c, c.state, c.context, semanticContext)
     }
 
-    public convenience init(_ c: ATNConfig, _ state: ATNState,
-                            _ context: PredictionContext?) {
+    public convenience init(
+        _ c: ATNConfig,
+        _ state: ATNState,
+        _ context: PredictionContext?
+    ) {
         self.init(c, state, context, c.semanticContext)
     }
 
-    public init(_ c: ATNConfig, _ state: ATNState,
-                _ context: PredictionContext?,
-                _ semanticContext: SemanticContext) {
+    public init(
+        _ c: ATNConfig,
+        _ state: ATNState,
+        _ context: PredictionContext?,
+        _ semanticContext: SemanticContext
+    ) {
         self.state = state
         self.alt = c.alt
         self.context = context
@@ -135,8 +147,9 @@ public class ATNConfig: Hashable, CustomStringConvertible {
 
     public var description: String {
         //return "MyClass \(string)"
-        return toString(nil, true)
+        toString(nil, true)
     }
+
     public func toString<T>(_ recog: Recognizer<T>?, _ showAlt: Bool) -> String {
         var buf = "(\(state)"
         if showAlt {
@@ -153,39 +166,39 @@ public class ATNConfig: Hashable, CustomStringConvertible {
             buf += ",up=\(outerDepth)"
         }
         buf += ")"
+
         return buf
     }
-}
 
-///
-/// An ATN configuration is equal to another if both have
-/// the same state, they predict the same alternative, and
-/// syntactic/semantic contexts are the same.
-///
-public func ==(lhs: ATNConfig, rhs: ATNConfig) -> Bool {
+    ///
+    /// An ATN configuration is equal to another if both have
+    /// the same state, they predict the same alternative, and
+    /// syntactic/semantic contexts are the same.
+    ///
+    public static func ==(lhs: ATNConfig, rhs: ATNConfig) -> Bool {
+        if lhs === rhs {
+            return true
+        }
 
-    if lhs === rhs {
-        return true
+        if let l = lhs as? LexerATNConfig, let r = rhs as? LexerATNConfig {
+            return l == r
+        }
+
+        if lhs.state.stateNumber != rhs.state.stateNumber {
+            return false
+        }
+        if lhs.alt != rhs.alt {
+            return false
+        }
+
+        if lhs.isPrecedenceFilterSuppressed() != rhs.isPrecedenceFilterSuppressed() {
+            return false
+        }
+
+        if lhs.context != rhs.context {
+            return false
+        }
+
+        return lhs.semanticContext == rhs.semanticContext
     }
-
-    if let l = lhs as? LexerATNConfig, let r = rhs as? LexerATNConfig {
-        return l == r
-    }
-
-    if lhs.state.stateNumber != rhs.state.stateNumber {
-        return false
-    }
-    if lhs.alt != rhs.alt {
-        return false
-    }
-
-    if lhs.isPrecedenceFilterSuppressed() != rhs.isPrecedenceFilterSuppressed() {
-        return false
-    }
-
-    if lhs.context != rhs.context {
-        return false
-    }
-
-    return  lhs.semanticContext == rhs.semanticContext
 }

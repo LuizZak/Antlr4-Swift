@@ -4,13 +4,11 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 ///
 /// Used to cache _org.antlr.v4.runtime.atn.PredictionContext_ objects. Its used for the shared
 /// context cash associated with contexts in DFA states. This cache
 /// can be used for both lexers and parsers.
 ///
-
 public final class PredictionContextCache {
     private var cache = [PredictionContext: PredictionContext]()
 
@@ -36,10 +34,10 @@ public final class PredictionContextCache {
     }
 
     public func get(_ ctx: PredictionContext) -> PredictionContext? {
-        return cache[ctx]
+        cache[ctx]
     }
 
     public func size() -> Int {
-        return cache.count
+        cache.count
     }
 }

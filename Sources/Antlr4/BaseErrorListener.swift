@@ -11,7 +11,6 @@
 ///
 /// -  Sam Harwell
 ///
-
 open class BaseErrorListener: ANTLRErrorListener {
     public init() {
     }

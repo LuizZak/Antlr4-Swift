@@ -4,7 +4,6 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-
 public class DFA: CustomStringConvertible {
     ///
     /// A set of all DFA states.
@@ -42,8 +41,7 @@ public class DFA: CustomStringConvertible {
 
             precedenceDfa = true
             s0 = precedenceState
-        }
-        else {
+        } else {
             precedenceDfa = false
             s0 = nil
         }
@@ -61,7 +59,7 @@ public class DFA: CustomStringConvertible {
     /// - seealso: org.antlr.v4.runtime.Parser#getPrecedence()
     ///
     public final func isPrecedenceDfa() -> Bool {
-        return precedenceDfa
+        precedenceDfa
     }
 
     ///
@@ -129,7 +127,7 @@ public class DFA: CustomStringConvertible {
     }
 
     public var description: String {
-        return toString(Vocabulary.EMPTY_VOCABULARY)
+        toString(Vocabulary.EMPTY_VOCABULARY)
     }
 
     public func toString(_ vocabulary: Vocabulary) -> String {

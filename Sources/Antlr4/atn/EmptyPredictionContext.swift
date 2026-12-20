@@ -16,28 +16,23 @@ public class EmptyPredictionContext: SingletonPredictionContext {
         super.init(nil, PredictionContext.EMPTY_RETURN_STATE)
     }
 
-    override
-    public func isEmpty() -> Bool {
+    override public func isEmpty() -> Bool {
         true
     }
 
-    override
-    public func size() -> Int {
+    override public func size() -> Int {
         1
     }
 
-    override
-    public func getParent(_ index: Int) -> PredictionContext? {
+    override public func getParent(_ index: Int) -> PredictionContext? {
         nil
     }
 
-    override
-    public func getReturnState(_ index: Int) -> Int {
+    override public func getReturnState(_ index: Int) -> Int {
         returnState
     }
 
-    override
-    public var description: String {
+    override public var description: String {
         "$"
     }
 
@@ -47,5 +42,9 @@ public class EmptyPredictionContext: SingletonPredictionContext {
         }
 
         return false
+    }
+
+    public static func == (lhs: EmptyPredictionContext, rhs: ArrayPredictionContext) -> Bool {
+        lhs === rhs
     }
 }

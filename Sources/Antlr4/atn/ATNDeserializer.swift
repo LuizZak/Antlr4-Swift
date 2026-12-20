@@ -269,12 +269,10 @@ public class ATNDeserializer {
                         throw ANTLRError.illegalState(msg: "state.endState.startState != nil")
                     }
                     stateEndState.startState = state
-                }
-                else {
+                } else {
                     throw ANTLRError.illegalState(msg: "state.endState == nil")
                 }
-            }
-            else if let loopbackState = state as? PlusLoopbackState {
+            } else if let loopbackState = state as? PlusLoopbackState {
                 let length = loopbackState.getNumberOfTransitions()
                 for i in 0..<length {
                     let target = loopbackState.transition(i).target
@@ -282,8 +280,7 @@ public class ATNDeserializer {
                         startState.loopBackState = loopbackState
                     }
                 }
-            }
-            else if let loopbackState = state as? StarLoopbackState {
+            } else if let loopbackState = state as? StarLoopbackState {
                 let length = loopbackState.getNumberOfTransitions()
                 for i in 0..<length {
                     let target = loopbackState.transition(i).target
@@ -294,7 +291,6 @@ public class ATNDeserializer {
             }
         }
     }
-
 
     private func finalizeATN(_ atn: ATN) throws {
         markPrecedenceDecisions(atn)
@@ -310,7 +306,6 @@ public class ATNDeserializer {
             }
         }
     }
-
 
     ///
     /// Analyze the _org.antlr.v4.runtime.atn.StarLoopEntryState_ states in the specified ATN to set
@@ -335,7 +330,6 @@ public class ATNDeserializer {
             }
         }
     }
-
 
     private func generateRuleBypassTransitions(_ atn: ATN) throws {
         let length = atn.ruleToStartState.count
@@ -381,8 +375,7 @@ public class ATNDeserializer {
                 }
 
                 excludeTransition = (endState as? StarLoopEntryState)?.loopBackState?.transition(0)
-            }
-            else {
+            } else {
                 endState = atn.ruleToStopState[i]
             }
 
@@ -391,6 +384,7 @@ public class ATNDeserializer {
                 guard let state = state else {
                     continue
                 }
+
                 for transition in state.transitions {
                     if transition === excludeTransition! {
                         continue
@@ -418,7 +412,6 @@ public class ATNDeserializer {
             bypassStart.addTransition(EpsilonTransition(matchState))
         }
     }
-
 
     internal func verifyATN(_ atn: ATN) throws {
         // verify assumptions
@@ -486,15 +479,19 @@ public class ATNDeserializer {
     internal func checkCondition(_ condition: Bool, _ message: String?) throws {
         if !condition {
             throw ANTLRError.illegalState(msg: message ?? "")
-
         }
     }
 
-
-    internal func edgeFactory(_ atn: ATN,
-                              _ type: Int, _ src: Int, _ trg: Int,
-                              _ arg1: Int, _ arg2: Int, _ arg3: Int,
-                              _ sets: [IntervalSet]) throws -> Transition {
+    internal func edgeFactory(
+        _ atn: ATN,
+        _ type: Int,
+        _ src: Int,
+        _ trg: Int,
+        _ arg1: Int,
+        _ arg2: Int,
+        _ arg3: Int,
+        _ sets: [IntervalSet]
+    ) throws -> Transition {
         let target = atn.states[trg]!
         switch type {
         case Transition.EPSILON: return EpsilonTransition(target)

@@ -3,7 +3,6 @@
  * can be found in the LICENSE.txt file in the project root.
  */
 
-
 /// This interface describes the minimal core of methods triggered
 /// by _org.antlr.v4.runtime.tree.ParseTreeWalker_. E.g.,
 ///
@@ -15,7 +14,6 @@
 ///
 /// https://github.com/antlr/antlr4/issues/841
 ///
-
 public protocol ParseTreeListener: AnyObject {
     func visitTerminal(_ node: TerminalNode)
 

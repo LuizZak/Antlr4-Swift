@@ -18,15 +18,15 @@ func errPrint(_ msg: String) {
 
 infix operator >>> : BitwiseShiftPrecedence
 
-func >>>(lhs: Int32, rhs: Int32) -> Int32 {
+func >>> (lhs: Int32, rhs: Int32) -> Int32 {
     lhs &>> rhs
 }
 
-func >>>(lhs: Int64, rhs: Int64) -> Int64 {
+func >>> (lhs: Int64, rhs: Int64) -> Int64 {
     lhs &>> rhs
 }
 
-func >>>(lhs: Int, rhs: Int) -> Int {
+func >>> (lhs: Int, rhs: Int) -> Int {
     lhs &>> rhs
 }
 

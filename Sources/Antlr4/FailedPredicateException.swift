@@ -1,16 +1,15 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
+///
 
-
-/// 
+///
 /// A semantic predicate failed during validation.  Validation of predicates
 /// occurs when normally parsing the alternative just like matching a token.
 /// Disambiguating predicate evaluation occurs when we test a predicate during
 /// prediction.
-/// 
+///
 public class FailedPredicateException: RecognitionException {
 	private let ruleIndex: Int
 	private let predicateIndex: Int
@@ -38,17 +37,16 @@ public class FailedPredicateException: RecognitionException {
 	}
 
 	public func getRuleIndex() -> Int {
-		return ruleIndex
+		ruleIndex
 	}
 
 	public func getPredIndex() -> Int {
-		return predicateIndex
+		predicateIndex
 	}
 
 	public func getPredicate() -> String? {
-		return predicate
+		predicate
 	}
-
 
 	private static func formatMessage(_ predicate: String?, _ message: String?) -> String {
 		if let message = message {

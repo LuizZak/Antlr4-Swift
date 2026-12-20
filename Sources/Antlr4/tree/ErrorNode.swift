@@ -9,16 +9,13 @@
 /// we will create this kind of a node during single token insertion
 /// and deletion as well as during "consume until error recovery set"
 /// upon no viable alternative exceptions.
-/// 
+///
 public class ErrorNode: TerminalNodeImpl {
     public override init(_ token: Token) {
         super.init(token)
     }
 
-
-    override
-    public func accept<T>(_ visitor: ParseTreeVisitor<T>) -> T? {
-        return visitor.visitErrorNode(self)
+    override public func accept<T>(_ visitor: ParseTreeVisitor<T>) -> T? {
+        visitor.visitErrorNode(self)
     }
-
 }

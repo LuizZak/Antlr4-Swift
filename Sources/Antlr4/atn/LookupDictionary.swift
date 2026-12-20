@@ -1,8 +1,8 @@
-/// 
+///
 /// Copyright (c) 2012-2017 The ANTLR Project. All rights reserved.
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
-/// 
+///
 
 //
 //  LookupDictionary.swift
@@ -65,8 +65,7 @@ public struct LookupDictionary {
                 lhs.state.stateNumber == rhs.state.stateNumber &&
                     lhs.alt == rhs.alt &&
                     lhs.semanticContext == rhs.semanticContext
-        }
-        else {
+        } else {
             //Ordered
             return lhs == rhs
         }
@@ -77,8 +76,7 @@ public struct LookupDictionary {
 
         if let configList = cache[h] {
             return configList
-        }
-        else {
+        } else {
             cache[h] = config
         }
 
@@ -86,7 +84,7 @@ public struct LookupDictionary {
     }
 
     public var isEmpty: Bool {
-        return cache.isEmpty
+        cache.isEmpty
     }
 
     public func contains(_ config: ATNConfig) -> Bool {
@@ -97,9 +95,4 @@ public struct LookupDictionary {
     public mutating func removeAll() {
         cache.removeAll()
     }
-
 }
-
-
-
-
