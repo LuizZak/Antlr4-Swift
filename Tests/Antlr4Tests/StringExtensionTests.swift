@@ -7,7 +7,6 @@ import XCTest
 @testable import Antlr4
 
 class StringExtensionTests: XCTestCase {
-
     func testLastIndex() {
         doLastIndexTest("", "", nil)
         doLastIndexTest("a", "", nil)

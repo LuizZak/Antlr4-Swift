@@ -84,8 +84,6 @@ public class ProfilingATNSimulator: ParserATNSimulator {
             self.currentDecision = -1
         }
         return alt
-
-
     }
 
     override internal func getExistingTargetState(_ previousD: DFAState, _ t: Int) -> DFAState? {

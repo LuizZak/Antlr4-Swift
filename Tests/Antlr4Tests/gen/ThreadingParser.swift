@@ -2,7 +2,6 @@
 import Antlr4
 
 open class ThreadingParser: Parser {
-
     public class State {
         public let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
 

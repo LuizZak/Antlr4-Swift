@@ -6,7 +6,6 @@
 
 
 public final class EpsilonTransition: Transition, CustomStringConvertible {
-
     private let outermostPrecedenceReturnInside: Int
 
     public convenience override init(_ target: ATNState) {

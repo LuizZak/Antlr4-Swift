@@ -75,7 +75,6 @@ public class ParserInterpreter: Parser {
         _ atn: ATN,
         _ input: TokenStream
     ) throws {
-
         self.grammarFileName = grammarFileName
         self.atn = atn
         self.ruleNames = ruleNames
@@ -93,7 +92,6 @@ public class ParserInterpreter: Parser {
                     self.statesNeedingLeftRecursionContext.set(state.stateNumber)
                 }
             }
-
         }
         try super.init(input)
         // get atn simulator that knows how to do predictions

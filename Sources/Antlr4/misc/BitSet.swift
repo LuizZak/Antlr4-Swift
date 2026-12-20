@@ -39,7 +39,7 @@ import Foundation
 /// - note: Martin Buchholz
 /// - note: JDK1.0
 ///
-public struct BitSet: Hashable, CustomStringConvertible {
+public struct BitSet: Hashable, CustomStringConvertible, Sendable {
     ///
     /// BitSets are packed into arrays of "words."  Currently a word is
     /// a long, which consists of 64 bits, requiring 6 address bits.

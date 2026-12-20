@@ -7,7 +7,6 @@ import XCTest
 import Antlr4
 
 class ParseTreePatternMatcherTests: XCTestCase {
-
     func testSplit() throws {
         try doSplitTest("", [TextChunk("")])
         try doSplitTest("Foo", [TextChunk("Foo")])

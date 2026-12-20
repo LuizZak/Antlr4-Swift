@@ -7,7 +7,6 @@ import XCTest
 import Antlr4
 
 class RuntimeMetaDataTests: XCTestCase {
-
     func testGetMajorMinorVersion() {
         doGetMajorMinorVersionTest("", "")
         doGetMajorMinorVersionTest("4", "4")

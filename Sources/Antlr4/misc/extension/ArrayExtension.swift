@@ -16,7 +16,6 @@ extension Array {
     mutating func removeObject<T:Equatable>(_ object: T) {
         var index: Int?
         for (idx, objectToCompare) in self.enumerated() {
-
             if let to = objectToCompare as? T {
                 if object == to {
                     index = idx

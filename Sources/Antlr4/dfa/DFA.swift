@@ -75,7 +75,6 @@ public class DFA: CustomStringConvertible {
     public final func getPrecedenceStartState(_ precedence: Int) throws -> DFAState? {
         if !isPrecedenceDfa() {
             throw ANTLRError.illegalState(msg: "Only precedence DFAs may contain a precedence start state.")
-
         }
 
         guard let s0 = s0, let edges = s0.edges, precedence >= 0, precedence < edges.count else {

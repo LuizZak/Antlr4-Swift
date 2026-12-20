@@ -6,7 +6,6 @@ import XCTest
 import Antlr4
 
 class TokenStreamTests: XCTestCase {
-
     static let allTests = [
         ("testBufferedTokenStreamClearFetchEOFWithNewSource", testBufferedTokenStreamClearFetchEOFWithNewSource)
     ]

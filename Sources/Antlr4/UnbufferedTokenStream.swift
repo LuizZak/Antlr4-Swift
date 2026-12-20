@@ -234,7 +234,6 @@ public class UnbufferedTokenStream: TokenStream {
         let i = index - bufferStartIndex
         if i < 0 {
             throw ANTLRError.illegalState(msg: "cannot seek to negative index \(index)")
-
         } else if i >= n {
             throw ANTLRError.unsupportedOperation(msg: "seek to index outside buffer: \(index) not in \(bufferStartIndex)..<\(bufferStartIndex + n)")
         }

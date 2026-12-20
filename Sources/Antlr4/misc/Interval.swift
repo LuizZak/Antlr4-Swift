@@ -44,11 +44,6 @@ public struct Interval: Hashable, Sendable {
         return b - a + 1
     }
 
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(a)
-        hasher.combine(b)
-    }
-
     ///
     /// Does this start completely before other? Disjoint
     ///

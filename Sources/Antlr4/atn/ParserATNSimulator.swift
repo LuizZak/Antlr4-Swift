@@ -465,7 +465,6 @@ open class ParserATNSimulator: ATNSimulator {
                 }
 
                 throw ANTLRException.recognition(e: e)
-
             }
 
             if D.requiresFullContext && (mode != PredictionMode.SLL) {
@@ -673,7 +672,6 @@ open class ParserATNSimulator: ATNSimulator {
                     return alt
                 }
                 throw ANTLRException.recognition(e: e)
-
             }
             if let reach = reach {
                 let altSubSets = PredictionMode.getConflictingAltSubsets(reach)
@@ -1149,7 +1147,6 @@ open class ParserATNSimulator: ATNSimulator {
         var pairs = [DFAState.PredPrediction]()
         var containsPredicate = false
         for (i, pred) in altToPred.enumerated().dropFirst() {
-
             // unpredicated is indicated by SemanticContext.Empty.Instance
             assert(pred != nil, "Expected: pred!=null")
 
@@ -1404,7 +1401,6 @@ open class ParserATNSimulator: ATNSimulator {
                 if debug {
                     print("FALLING off rule \(getRuleName(config.state.ruleIndex!))")
                 }
-
             }
         }
         try closure_(config, configs, &closureBusy, collectPredicates, fullCtx, depth, treatEofAsEpsilon)

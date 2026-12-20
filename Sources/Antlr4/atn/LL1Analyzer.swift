@@ -155,7 +155,6 @@ public class LL1Analyzer {
                 look.add(CommonToken.EOF)
                 return
             }
-
         }
 
         if s is RuleStopState {

@@ -38,7 +38,6 @@ struct JavaScriptParserTests {
                 do {
                     try Self._runTest(inputUrl: url, outputUrl: outputUrl, record: false)
                 } catch {
-
                 }
             }
         }

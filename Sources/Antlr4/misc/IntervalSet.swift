@@ -121,7 +121,6 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         var i = 0
 
         while i < intervals.count {
-
             let r = intervals[i]
             if addition == r {
                 return

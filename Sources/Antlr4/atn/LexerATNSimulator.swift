@@ -330,7 +330,6 @@ open class LexerATNSimulator: ATNSimulator {
 
             if LexerATNSimulator.debug {
                 print("testing \(getTokenName(t)) at \(c.toString(recog, true))\n")
-
             }
 
             let n = c.state.getNumberOfTransitions()

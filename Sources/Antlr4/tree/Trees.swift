@@ -189,12 +189,10 @@ public class Trees {
 
         let n: Int = t.getChildCount()
         for i in 0..<n {
-
             //nodes.addAll(descendants(t.getChild(i)));
             if let child = t.getChild(i) {
                 nodes.concat(descendants(child as! ParseTree))
             }
-
         }
         return nodes
     }

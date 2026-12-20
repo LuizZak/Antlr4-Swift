@@ -181,7 +181,6 @@ public class ATNState: Hashable, CustomStringConvertible {
     }
 
     public final func removeTransition(_ index: Int) -> Transition {
-
         return transitions.remove(at: index)
     }
 

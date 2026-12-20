@@ -241,7 +241,6 @@ public class TokenStreamRewriter {
         /// Return a map from token index to operation.
         ///
         final func reduceToSingleOperationPerIndex() throws -> [Int: RewriteOperation] {
-
             let rewritesCount = rewrites.count
             // WALK REPLACES
             for i in 0..<rewritesCount {
@@ -330,7 +329,6 @@ public class TokenStreamRewriter {
                         if iop.index >= rop.index && iop.index <= rop.lastIndex {
                             throw ANTLRError.illegalArgument(msg: "insert op \(iop.description) within" +
                                 " boundaries of previous \(rop.description)")
-
                         }
                     }
                 }
@@ -358,7 +356,6 @@ public class TokenStreamRewriter {
         /// Get all operations before an index of a particular kind
 
         final func getKindOfOps<T: RewriteOperation>(_ rewrites: inout [RewriteOperation?], _ kind: T.Type, _ before: Int ) -> [Int] {
-
             let length = min(before, rewrites.count)
             var op = [Int]()
             op.reserveCapacity(length)

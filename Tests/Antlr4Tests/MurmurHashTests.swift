@@ -10,7 +10,6 @@ import XCTest
 import Antlr4
 
 class MurmurHashTests: XCTestCase {
-
     func testMurmurHash() {
         doMurmurHashTest("", 0, 0) //empty string with zero seed should give zero
         doMurmurHashTest("", 1, 0x514E28B7)

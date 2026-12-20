@@ -276,7 +276,6 @@ public class BufferedTokenStream: TokenStream {
         guard tokens.indices.contains(start),
               tokens.indices.contains(stop) else {
             throw ANTLRError.indexOutOfBounds(msg: "start \(start) or stop \(stop) not in 0 ..< \(tokens.count)")
-
         }
         if start > stop {
             return nil

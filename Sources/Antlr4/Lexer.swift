@@ -177,7 +177,6 @@ open class Lexer: Recognizer<LexerATNSimulator>, TokenSource {
                 return _token!
             }
         }
-
     }
 
     ///

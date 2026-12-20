@@ -436,7 +436,6 @@ public class PredictionContext: Hashable, CustomStringConvertible {
 
         // copy over any payloads remaining in either array
         if i < aReturnStatesLength {
-
             for p in i..<aReturnStatesLength {
                 mergedParents[k] = aParents[p]
                 mergedReturnStates[k] = aReturnStates[p]

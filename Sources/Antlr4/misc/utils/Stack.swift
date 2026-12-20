@@ -37,6 +37,8 @@ public struct Stack<T> {
     }
 }
 
+extension Stack: Sendable where T: Sendable { }
+
 extension Stack: ExpressibleByArrayLiteral {
     public init(arrayLiteral elements: T...) {
         self.init(items: elements)

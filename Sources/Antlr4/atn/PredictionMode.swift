@@ -422,7 +422,6 @@ public enum PredictionMode {
             if it != first {
                 return false
             }
-
         }
         return true
     }

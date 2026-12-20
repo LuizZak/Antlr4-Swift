@@ -39,3 +39,5 @@ public struct DoubleKeyMap<Key1: Hashable, Key2: Hashable, Value> {
         data[k1]
     }
 }
+
+extension DoubleKeyMap: Sendable where Key1: Sendable, Key2: Sendable, Value: Sendable { }

@@ -6,7 +6,6 @@ import XCTest
 import Antlr4
 
 class TokenStreamRewriterTests: XCTestCase {
-
     static let allTests = [
         ("testPreservesOrderOfContiguousInserts", testPreservesOrderOfContiguousInserts),
         ("testDistinguishBetweenInsertAfterAndInsertBeforeToPreserverOrder2", testDistinguishBetweenInsertAfterAndInsertBeforeToPreserverOrder2),
