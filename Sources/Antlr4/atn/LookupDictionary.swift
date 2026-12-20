@@ -46,10 +46,9 @@ public struct LookupDictionary {
                 return true
             }
 
-            return
-                lhs.state.stateNumber == rhs.state.stateNumber &&
-                    lhs.alt == rhs.alt &&
-                    lhs.semanticContext == rhs.semanticContext
+            return lhs.state.stateNumber == rhs.state.stateNumber
+                && lhs.alt == rhs.alt
+                && lhs.semanticContext == rhs.semanticContext
         } else {
             //Ordered
             return lhs == rhs

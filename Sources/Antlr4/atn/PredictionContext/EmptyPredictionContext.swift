@@ -4,12 +4,11 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-public class EmptyPredictionContext: SingletonPredictionContext {
+public class EmptyPredictionContext: SingletonPredictionContext, @unchecked Sendable {
     ///
     /// Represents `$` in local context prediction, which means wildcard.
     /// `+x = *`.
     ///
-    nonisolated(unsafe)
     public static let Instance = EmptyPredictionContext()
 
     public init() {
