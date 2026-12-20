@@ -4,14 +4,14 @@
 
 // A class to read plain text interpreter data produced by ANTLR.
 public class InterpreterDataReader {
-    
+
     let filePath:String,
         atn:ATN,
         vocabulary:Vocabulary,
         ruleNames:[String],
         channelNames:[String], // Only valid for lexer grammars.
         modeNames:[String] // ditto
-    
+
     /**
      * The structure of the data file is line based with empty lines
      * separating the different parts. For lexers the layout is:
@@ -48,7 +48,7 @@ public class InterpreterDataReader {
     enum Error: Swift.Error {
         case dataError(String)
     }
-    
+
     public init(_ filePath:String) throws {
         self.filePath = filePath
         let contents = try String(contentsOfFile: filePath, encoding: String.Encoding.utf8)
@@ -112,7 +112,7 @@ public class InterpreterDataReader {
         let atnSerialized = atnText.map{Int($0.trimmingCharacters(in:.whitespaces))!}
         atn = try ATNDeserializer().deserialize(atnSerialized)
     }
-        
+
     public func createLexer(input: CharStream)throws->LexerInterpreter {
         return try LexerInterpreter(filePath,
                                     vocabulary,
@@ -122,7 +122,7 @@ public class InterpreterDataReader {
                                     atn,
                                     input)
     }
-    
+
     public func createParser(input: TokenStream)throws->ParserInterpreter {
         return try ParserInterpreter(filePath,
                                     vocabulary,

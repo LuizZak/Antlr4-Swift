@@ -5,10 +5,10 @@ open class ThreadingParser: Parser {
 
     public class State {
         public let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
-        
+
         internal var _decisionToDFA: [DFA]
         internal let _sharedContextCache: PredictionContextCache = PredictionContextCache()
-        
+
         public init() {
             var decisionToDFA = [DFA]()
             let length = _ATN.getNumberOfDecisions()
@@ -18,7 +18,7 @@ open class ThreadingParser: Parser {
             _decisionToDFA = decisionToDFA
         }
     }
-    
+
     public var _ATN: ATN {
         return state._ATN
     }
@@ -28,7 +28,7 @@ open class ThreadingParser: Parser {
     internal var _sharedContextCache: PredictionContextCache {
         return state._sharedContextCache
     }
-    
+
     public var state: State
 	public
 	enum Tokens: Int {
@@ -69,7 +69,7 @@ open class ThreadingParser: Parser {
     init(_ input: TokenStream) throws {
         try self.init(input, State())
     }
-    
+
     public
     init(_ input: TokenStream, _ state: State) throws {
         self.state = state
@@ -360,7 +360,7 @@ open class ThreadingParser: Parser {
 						break
 					default: break
 					}
-			 
+
 				}
 				setState(20)
 				try _errHandler.sync(self)

@@ -71,7 +71,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
             // TODO: Print exit info.
         }
     }
-    
+
     /// 
     /// The error handling strategy for the parser. The default value is a new
     /// instance of _org.antlr.v4.runtime.DefaultErrorStrategy_.

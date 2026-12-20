@@ -5,11 +5,11 @@ open class JavaScriptParser: JavaScriptParserBase {
 
 	public class State {
         public let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
-        
+
         internal var _decisionToDFA: [DFAParser]
         internal let _sharedContextCache: PredictionContextCache = PredictionContextCache()
         // let atnConfigPool = ParserATNConfigPool()
-        
+
         public init() {
             var decisionToDFA = [DFAParser]()
             let length = _ATN.getNumberOfDecisions()
@@ -19,7 +19,7 @@ open class JavaScriptParser: JavaScriptParserBase {
             _decisionToDFA = decisionToDFA
         }
     }
-    
+
     public var _ATN: ATN {
         return state._ATN
     }
@@ -29,7 +29,7 @@ open class JavaScriptParser: JavaScriptParserBase {
     internal var _sharedContextCache: PredictionContextCache {
         return state._sharedContextCache
     }
-    
+
     public var state: State
 
 	public
@@ -188,7 +188,7 @@ open class JavaScriptParser: JavaScriptParserBase {
     init(_ input: TokenStream) throws {
         try self.init(input, State())
     }
-    
+
     public
     init(_ input: TokenStream, _ state: State) throws {
         self.state = state

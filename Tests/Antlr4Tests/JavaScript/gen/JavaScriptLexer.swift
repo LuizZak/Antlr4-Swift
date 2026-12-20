@@ -4,11 +4,11 @@ import Antlr4
 open class JavaScriptLexer: JavaScriptLexerBase {
     public class State {
         public let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
-        
+
         internal var _decisionToDFA: [DFALexer]
         internal let _sharedContextCache: PredictionContextCache = PredictionContextCache()
         //let atnConfigPool: LexerATNConfigPool = LexerATNConfigPool()
-        
+
         public init() {
             var decisionToDFA = [DFALexer]()
             let length = _ATN.getNumberOfDecisions()
@@ -18,7 +18,7 @@ open class JavaScriptLexer: JavaScriptLexerBase {
             _decisionToDFA = decisionToDFA
         }
     }
-    
+
     public var _ATN: ATN {
         return state._ATN
     }
@@ -28,7 +28,7 @@ open class JavaScriptLexer: JavaScriptLexerBase {
     internal var _sharedContextCache: PredictionContextCache {
         return state._sharedContextCache
     }
-    
+
     public var state: State
 
 	public
@@ -168,7 +168,7 @@ open class JavaScriptLexer: JavaScriptLexerBase {
 	public
 	required init(_ input: CharStream, _ state: State) {
         self.state = state
-        
+
 	    RuntimeMetaData.checkVersion("4.11.1", RuntimeMetaData.VERSION)
 		super.init(input)
 		_interp = LexerATNSimulator(

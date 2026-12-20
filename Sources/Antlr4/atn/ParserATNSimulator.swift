@@ -1986,7 +1986,7 @@ open class ParserATNSimulator: ATNSimulator {
         if D == ATNSimulator.ERROR {
             return D
         }
-        
+
         if let existing = dfa.states[D] {
             return existing
         }

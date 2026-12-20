@@ -10,15 +10,13 @@ let package = Package(
     products: [
         .library(
             name: "Antlr4",
-            targets: ["Antlr4"])
+            targets: ["Antlr4"]
+        )
     ],
     targets: [
         .target(
-            name: "CAntlrShims",
-            dependencies: []),
-        .target(
-            name: "Antlr4",
-            dependencies: ["CAntlrShims"]),
+            name: "Antlr4"
+        ),
         .testTarget(
             name: "Antlr4Tests",
             dependencies: ["Antlr4"],
@@ -44,40 +42,7 @@ let package = Package(
                 "gen/VisitorCalc.tokens",
                 "gen/VisitorBasic.tokens",
                 "gen/ThreadingLexer.interp",
-                "JavaScript/TestResults/bezier.js.output",
-                "JavaScript/TestResults/utils.js.output",
-                "JavaScript/TestResults/EnhancedRegularExpression.js.output",
-                "JavaScript/TestResults/Function.js.output",
-                "JavaScript/TestResults/TemplateStrings.js.output",
-                "JavaScript/TestResults/Classes.js.output",
-                "JavaScript/TestResults/Stage3.js.output",
-                "JavaScript/TestResults/ClassInNonGlobalStrict.js.output",
-                "JavaScript/TestResults/ObjectInitializer.js.output",
-                "JavaScript/TestResults/DestructuringAssignment.js.output",
-                "JavaScript/TestResults/SymbolType.js.output",
-                "JavaScript/TestResults/Generators.js.output",
-                "JavaScript/TestResults/LetAndAsync.js.output",
-                "JavaScript/TestResults/Iterators.js.output",
-                "JavaScript/TestResults/Issue2178NewExpression.js.output",
-                "JavaScript/TestResults/EnhancedObjectProperties.js.output",
-                "JavaScript/TestResults/Modules.js.output",
-                "JavaScript/TestResults/TypedArrays.js.output",
-                "JavaScript/TestResults/MapSetAndWeakMapWeakSet.js.output",
-                "JavaScript/TestResults/TemplateLiterals.js.output",
-                "JavaScript/TestResults/ExtendedLiterals.js.output",
-                "JavaScript/TestResults/Constants.js.output",
-                "JavaScript/TestResults/Promises.js.output",
-                "JavaScript/TestResults/Outdated.js.output",
-                "JavaScript/TestResults/Misc.js.output",
-                "JavaScript/TestResults/ExtendedParameterHandling.js.output",
-                "JavaScript/TestResults/Scoping.js.output",
-                "JavaScript/TestResults/NewBuildInMethods.js.output",
-                "JavaScript/TestResults/StrictGlobal.js.output",
-                "JavaScript/TestResults/ArrowFunctions.js.output",
-                "JavaScript/TestResults/AsyncAwait.js.output",
-                "JavaScript/TestResults/StrictFunctions.js.output",
-                "JavaScript/TestResults/Meta-Programming.js.output",
-                "JavaScript/TestResults/InternationalizationAndLocalization.js.output",
+                "JavaScript/TestResults",
             ],
             resources: [
                 .copy("JavaScript/Fixtures/bezier.js"),
@@ -114,7 +79,8 @@ let package = Package(
                 .copy("JavaScript/Fixtures/StrictFunctions.js"),
                 .copy("JavaScript/Fixtures/Meta-Programming.js"),
                 .copy("JavaScript/Fixtures/InternationalizationAndLocalization.js"),
-            ])
+            ]
+        ),
     ],
     swiftLanguageVersions: [.v5]
 )

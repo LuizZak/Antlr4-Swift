@@ -35,7 +35,7 @@ extension Token {
     static public var EOF: Int {
         return -1
     }
-    
+
     ///
     /// All tokens go to the parser (unless skip() is called in that rule)
     /// on a particular "channel".  The parser tunes to a particular channel
@@ -44,7 +44,7 @@ extension Token {
     static public var DEFAULT_CHANNEL: Int {
         return 0
     }
-    
+
     /// 
     /// Anything on different channel than DEFAULT_CHANNEL is not parsed
     /// by parser.
@@ -52,7 +52,7 @@ extension Token {
     static public var HIDDEN_CHANNEL: Int {
         return 1
     }
-    
+
     /// 
     /// This is the minimum constant value which can be assigned to a
     /// user-defined token channel.

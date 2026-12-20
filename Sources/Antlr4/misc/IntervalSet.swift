@@ -71,7 +71,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
 
     public func clear() throws {
         precondition(!readonly, "can't alter readonly IntervalSet")
-        
+
         intervals.removeAll()
     }
 
@@ -82,7 +82,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
 
     public func add(_ el: Int) {
         precondition(!readonly, "can't alter readonly IntervalSet")
-        
+
         add(el, el)
     }
 
@@ -101,7 +101,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
     // copy on write so we can cache a..a intervals and sets of that
     internal func add(_ addition: Interval) {
         precondition(!readonly, "can't alter readonly IntervalSet")
-        
+
         if addition.b < addition.a {
             return
         }
@@ -649,7 +649,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
 
     public func remove(_ el: Int) {
         precondition(!readonly, "can't alter readonly IntervalSet")
-        
+
         var idx = intervals.startIndex
         while idx < intervals.endIndex {
             defer { intervals.formIndex(after: &idx) }

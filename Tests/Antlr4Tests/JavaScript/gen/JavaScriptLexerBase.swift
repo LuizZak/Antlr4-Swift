@@ -64,7 +64,7 @@ open class JavaScriptLexerBase: Lexer {
      */
     public override func nextToken() throws -> Token {
         let next = try super.nextToken()
-        
+
         if next.getChannel() == DEFAULT_CHANNEL {
             // Keep track of the last token on the default channel.
             self._lastToken = next

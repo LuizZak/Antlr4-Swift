@@ -23,7 +23,7 @@ class JavaScriptParserTests: XCTestCase {
         let urls = try XCTUnwrap(Bundle.module.urls(forResourcesWithExtension: ".js", subdirectory: nil))
 
         let exp = expectation(description: "JSON parsing test")
-        
+
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 8
 
@@ -64,7 +64,7 @@ class JavaScriptParserTests: XCTestCase {
         let tokenStream = CommonTokenStream(lexer)
         let parser = try JavaScriptParser(tokenStream)
         let listener = AntlrDiagnosticsErrorListener()
-        
+
         parser.addErrorListener(listener)
 
         let _ = try parser.program()
@@ -135,14 +135,14 @@ class AntlrDiagnosticsErrorListener: BaseErrorListener {
     override init() {
         super.init()
     }
-    
+
     override func syntaxError<T>(_ recognizer: Recognizer<T>,
                                  _ offendingSymbol: AnyObject?,
                                  _ line: Int,
                                  _ charPositionInLine: Int,
                                  _ msg: String,
                                  _ e: AnyObject?) where T : ATNSimulator {
-        
+
         diagnostics.append(
             .syntaxError(
                 line: line,
@@ -159,7 +159,7 @@ class AntlrDiagnosticsErrorListener: BaseErrorListener {
                                   _ exact: Bool,
                                   _ ambiguousAlts: BitSet,
                                   _ configs: ATNConfigSetParser) {
-        
+
         diagnostics.append(
             .ambiguity(
                 startIndex: startIndex,

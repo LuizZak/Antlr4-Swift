@@ -1,19 +1,18 @@
-import CAntlrShims
+import Synchronization
 
 final class AtomicInt {
-    private var _storage: _AtomicIntStorage
+    private let _storage: Atomic<Int>
 
     init() {
-        _storage = _AtomicIntStorage()
-        atomic_int_init(&_storage)
+        _storage = Atomic<Int>(0)
     }
 
     @discardableResult
     func increment() -> Int {
-        atomic_int_inc(&_storage)
+        _storage.wrappingAdd(1, ordering: .relaxed).newValue
     }
 
     func load() -> Int {
-        atomic_int_load(&_storage)
+        _storage.load(ordering: .sequentiallyConsistent)
     }
 }

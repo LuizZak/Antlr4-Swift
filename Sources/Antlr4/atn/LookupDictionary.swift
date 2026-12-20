@@ -35,13 +35,13 @@ public struct LookupDictionary {
              Could it be a Swift compiler bug ?
              All tests pass when using Hasher.combine()
              Keeping the old code for reference:
-             
+
                 var hashCode: Int = 7
                 hashCode = 31 * hashCode + config.state.stateNumber
                 hashCode = 31 * hashCode + config.alt
                 hashCode = 31 * hashCode + config.semanticContext.hashValue // <- the crash would occur here
                 return hashCode
-             
+
             */
             var hasher = Hasher()
             hasher.combine(7)

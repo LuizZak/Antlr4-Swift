@@ -186,7 +186,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     /// - precondition: current set is not read-only.
     public func optimizeConfigs(_ interpreter: ATNSimulator) {
         precondition(!readonly, "This set is readonly")
-        
+
         if configLookup.isEmpty {
             return
         }

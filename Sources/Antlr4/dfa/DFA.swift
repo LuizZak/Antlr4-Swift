@@ -25,7 +25,7 @@ public class DFA: CustomStringConvertible {
     /// `false`. This is the backing field for _#isPrecedenceDfa_.
     /// 
     private let precedenceDfa: Bool
-    
+
     public convenience init(_ atnStartState: DecisionState) {
         self.init(atnStartState, 0)
     }

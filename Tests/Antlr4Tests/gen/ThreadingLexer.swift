@@ -5,10 +5,10 @@ open class ThreadingLexer: Lexer {
 
     public class State {
         public let _ATN: ATN = try! ATNDeserializer().deserialize(_serializedATN)
-        
+
         internal var _decisionToDFA: [DFA]
         internal let _sharedContextCache: PredictionContextCache = PredictionContextCache()
-        
+
         public init() {
             var decisionToDFA = [DFA]()
             let length = _ATN.getNumberOfDecisions()
@@ -18,7 +18,7 @@ open class ThreadingLexer: Lexer {
             _decisionToDFA = decisionToDFA
         }
     }
-    
+
     public var _ATN: ATN {
         return state._ATN
     }
@@ -30,7 +30,7 @@ open class ThreadingLexer: Lexer {
     }
 
     public var state: State
-    
+
 	public
 	static let INT=1, MUL=2, DIV=3, ADD=4, SUB=5, WS=6
 
