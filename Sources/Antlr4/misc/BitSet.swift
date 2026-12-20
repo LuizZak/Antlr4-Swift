@@ -39,7 +39,7 @@ import Foundation
 /// - note: Martin Buchholz
 /// - note: JDK1.0
 ///
-public class BitSet: Hashable, CustomStringConvertible {
+public final class BitSet: Hashable, CustomStringConvertible {
     ///
     /// BitSets are packed into arrays of "words."  Currently a word is
     /// a long, which consists of 64 bits, requiring 6 address bits.
@@ -142,13 +142,26 @@ public class BitSet: Hashable, CustomStringConvertible {
     }
 
     ///
+    /// Creates a new bit set. All bits are initially `false`.
+    ///
+    public init() {
+        sizeIsSticky = false
+        words = [Int64](repeating: Int64(0), count: BitSet.wordIndex(BitSet.BITS_PER_WORD - 1) + 1)
+    }
+
+    public init(_ other: BitSet) {
+        sizeIsSticky = other.sizeIsSticky
+        words = other.words
+        wordsInUse = other.wordsInUse
+    }
+
+    ///
     /// Every public method must preserve these invariants.
     ///
     fileprivate func checkInvariants() {
-        assert((wordsInUse == 0 || words[wordsInUse - 1] != 0), "Expected: (wordsInUse==0||words[wordsInUse-1]!=0)")
-        assert((wordsInUse >= 0 && wordsInUse <= words.count), "Expected: (wordsInUse>=0&&wordsInUse<=words.length)")
-        // print("\(wordsInUse),\(words.count),\(words[wordsInUse])")
-        assert((wordsInUse == words.count || words[wordsInUse] == 0), "Expected: (wordsInUse==words.count||words[wordsInUse]==0)")
+        assert((wordsInUse == 0 || words[wordsInUse - 1] != 0), "Expected: (wordsInUse == 0 || words[wordsInUse - 1] != 0)")
+        assert((wordsInUse >= 0 && wordsInUse <= words.count), "Expected: (wordsInUse >= 0 && wordsInUse <= words.count)")
+        assert((wordsInUse == words.count || words[wordsInUse] == 0), "Expected: (wordsInUse == words.count || words[wordsInUse] == 0)")
     }
 
     ///
@@ -170,31 +183,20 @@ public class BitSet: Hashable, CustomStringConvertible {
     }
 
     ///
-    /// Creates a new bit set. All bits are initially `false`.
-    ///
-    public init() {
-        sizeIsSticky = false
-        words = [Int64](repeating: Int64(0), count: BitSet.wordIndex(BitSet.BITS_PER_WORD - 1) + 1)
-        //initWords(BitSet.BITS_PER_WORD);
-    }
-
-    ///
     /// Creates a bit set whose initial size is large enough to explicitly
-    /// represent bits with indices in the range `0` through
-    /// `nbits-1`. All bits are initially `false`.
+    /// represent bits with indices in the range `0` through `nBits - 1`. All
+    /// bits are initially `false`.
     ///
-    /// - parameter  nbits: the initial size of the bit set
-    /// - precondition: `nbits` >= 0.
+    /// - parameter  nBits: the initial size of the bit set
+    /// - precondition: `nBits` >= 0.
     ///
-    public init(_ nbits: Int) {
-        // nbits can't be negative; size 0 is OK
-        precondition(nbits >= 0, "nbits < 0:\(nbits) ")
+    public init(_ nBits: Int) {
+        // nBits can't be negative; size 0 is OK
+        precondition(nBits >= 0, "nBits < 0: \(nBits)")
 
-        // words = [BitSet.wordIndex(nbits-1) + 1];
+        // words = [BitSet.wordIndex(nBits - 1) + 1];
         words = [Int64](repeating: Int64(0), count: BitSet.wordIndex(BitSet.BITS_PER_WORD - 1) + 1)
         sizeIsSticky = true
-
-        // initWords(nbits);
     }
 
     ///
@@ -1035,5 +1037,37 @@ public class BitSet: Hashable, CustomStringConvertible {
         }
 
         return true
+    }
+}
+
+extension BitSet {
+    public static func ^ (lhs: BitSet, rhs: BitSet) -> BitSet {
+        let copy = BitSet(lhs)
+        copy.xor(rhs)
+        return copy
+    }
+
+    public static func & (lhs: BitSet, rhs: BitSet) -> BitSet {
+        let copy = BitSet(lhs)
+        copy.and(rhs)
+        return copy
+    }
+
+    public static func | (lhs: BitSet, rhs: BitSet) -> BitSet {
+        let copy = BitSet(lhs)
+        copy.or(rhs)
+        return copy
+    }
+
+    public static func ^= (lhs: inout BitSet, rhs: BitSet) -> Void {
+        lhs.xor(rhs)
+    }
+
+    public static func &= (lhs: inout BitSet, rhs: BitSet) -> Void {
+        lhs.and(rhs)
+    }
+
+    public static func |= (lhs: inout BitSet, rhs: BitSet) -> Void {
+        lhs.or(rhs)
     }
 }
