@@ -5,18 +5,18 @@
 ///
 
 ///
-/// Implements the `pushMode` lexer action by calling
-/// `Lexer.pushMode` with the assigned mode.
+/// Implements the `mode` lexer action by calling `Lexer.mode` with
+/// the assigned mode.
 ///
 /// -  Sam Harwell
 /// -  4.2
 ///
-public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
+public final class LexerModeAction: LexerAction, CustomStringConvertible, @unchecked Sendable {
     fileprivate let mode: Int
 
     ///
-    /// Constructs a new `pushMode` action with the specified mode value.
-    /// - parameter mode: The mode value to pass to `Lexer.pushMode`.
+    /// Constructs a new `mode` action with the specified mode value.
+    /// - parameter mode: The mode value to pass to `Lexer.mode`.
     ///
     public init(_ mode: Int) {
         self.mode = mode
@@ -25,7 +25,7 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
     ///
     /// Get the lexer mode this action should transition the lexer to.
     ///
-    /// - returns: The lexer mode for this `pushMode` command.
+    /// - returns: The lexer mode for this `mode` command.
     ///
     public func getMode() -> Int {
         mode
@@ -33,10 +33,10 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
 
     ///
     ///
-    /// - returns: This method returns `LexerActionType.pushMode`.
+    /// - returns: This method returns `LexerActionType.MODE`.
     ///
     public override func getActionType() -> LexerActionType {
-        LexerActionType.pushMode
+        LexerActionType.mode
     }
 
     ///
@@ -50,11 +50,11 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
     ///
     ///
     ///
-    /// This action is implemented by calling `Lexer.pushMode` with the
+    /// This action is implemented by calling `Lexer.mode` with the
     /// value provided by `getMode`.
     ///
     override public func execute(_ lexer: Lexer) {
-        lexer.pushMode(mode)
+        lexer.mode(mode)
     }
 
     public override func hash(into hasher: inout Hasher) {
@@ -62,10 +62,10 @@ public final class LexerPushModeAction: LexerAction, CustomStringConvertible {
     }
 
     public var description: String {
-        "pushMode(\(mode))"
+        return "mode(\(mode))"
     }
 
-    public static func == (lhs: LexerPushModeAction, rhs: LexerPushModeAction) -> Bool {
+    public static func == (lhs: LexerModeAction, rhs: LexerModeAction) -> Bool {
         if lhs === rhs {
             return true
         }

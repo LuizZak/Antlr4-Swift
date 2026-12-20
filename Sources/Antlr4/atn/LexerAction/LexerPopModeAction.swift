@@ -13,11 +13,10 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-public final class LexerPopModeAction: LexerAction, CustomStringConvertible {
+public final class LexerPopModeAction: LexerAction, CustomStringConvertible, @unchecked Sendable {
     ///
     /// Provides a singleton instance of this parameterless lexer action.
     ///
-    nonisolated(unsafe)
     public static let INSTANCE: LexerPopModeAction = LexerPopModeAction()
 
     ///

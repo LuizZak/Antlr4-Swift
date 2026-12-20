@@ -12,7 +12,7 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-public class LexerAction: Hashable {
+public class LexerAction: Hashable, @unchecked Sendable {
     ///
     /// Gets the serialization type of the lexer action.
     ///

@@ -11,7 +11,7 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-public final class LexerChannelAction: LexerAction, CustomStringConvertible {
+public final class LexerChannelAction: LexerAction, CustomStringConvertible, @unchecked Sendable {
     fileprivate let channel: Int
 
     ///

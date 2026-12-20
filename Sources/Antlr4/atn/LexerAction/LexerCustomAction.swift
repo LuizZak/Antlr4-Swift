@@ -17,7 +17,7 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-public final class LexerCustomAction: LexerAction {
+public final class LexerCustomAction: LexerAction, @unchecked Sendable {
     fileprivate let ruleIndex: Int
     fileprivate let actionIndex: Int
 

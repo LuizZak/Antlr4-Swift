@@ -13,11 +13,10 @@
 /// -  Sam Harwell
 /// -  4.2
 ///
-public final class LexerMoreAction: LexerAction, CustomStringConvertible {
+public final class LexerMoreAction: LexerAction, CustomStringConvertible, @unchecked Sendable {
     ///
     /// Provides a singleton instance of this parameterless lexer action.
     ///
-    nonisolated(unsafe)
     public static let INSTANCE: LexerMoreAction = LexerMoreAction()
 
     public var description: String {
