@@ -39,7 +39,7 @@ import Foundation
 /// - note: Martin Buchholz
 /// - note: JDK1.0
 ///
-public final class BitSet: Hashable, CustomStringConvertible {
+public struct BitSet: Hashable, CustomStringConvertible {
     ///
     /// BitSets are packed into arrays of "words."  Currently a word is
     /// a long, which consists of 64 bits, requiring 6 address bits.
@@ -169,7 +169,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// WARNING:This method assumes that the number of words actually in use is
     /// less than or equal to the current value of wordsInUse!
     ///
-    private func recalculateWordsInUse() {
+    private mutating func recalculateWordsInUse() {
         // Traverse the bitset until a used word is found
         var i: Int = wordsInUse - 1
         while i >= 0 {
@@ -237,7 +237,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// Ensures that the BitSet can hold enough words.
     /// - parameter wordsRequired: the minimum acceptable number of words.
     ///
-    private func ensureCapacity(_ wordsRequired: Int) {
+    private mutating func ensureCapacity(_ wordsRequired: Int) {
         if words.count < wordsRequired {
             // Allocate larger of doubled size or required size
             let request: Int = max(2 * words.count, wordsRequired)
@@ -253,7 +253,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// possibly using recalculateWordsInUse().
     /// - parameter wordIndex: the index to be accommodated.
     ///
-    private func expandTo(_ wordIndex: Int) {
+    private mutating func expandTo(_ wordIndex: Int) {
         let wordsRequired: Int = wordIndex + 1
 
         if wordsInUse < wordsRequired {
@@ -277,7 +277,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     ///
     private static func checkRange(_ fromIndex: Int, _ toIndex: Int) {
         precondition(fromIndex >= 0, "fromIndex < 0: \(fromIndex)")
-        precondition(toIndex >= 0, "toIndex <0: \(toIndex)")
+        precondition(toIndex >= 0, "toIndex < 0: \(toIndex)")
         precondition(fromIndex <= toIndex, "fromIndex: \(fromIndex) > toIndex: \(toIndex)")
     }
 
@@ -288,7 +288,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  bitIndex: the index of the bit to flip
     /// - precondition: `bitIndex > 0`.
     ///
-    public func flip(_ bitIndex: Int) {
+    public mutating func flip(_ bitIndex: Int) {
         BitSet.checkBitIndex(bitIndex)
 
         let index: Int = BitSet.wordIndex(bitIndex)
@@ -309,7 +309,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  toIndex: index after the last bit to flip
     /// - precondition: `fromIndex > 0 && toIndex > 0 && fromIndex >= toIndex`
     ///
-    public func flip(_ fromIndex: Int, _ toIndex: Int) {
+    public mutating func flip(_ fromIndex: Int, _ toIndex: Int) {
         BitSet.checkRange(fromIndex, toIndex)
 
         if fromIndex == toIndex {
@@ -351,7 +351,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  bitIndex: a bit index
     /// - precondition: `bitIndex > 0`.
     ///
-    public func set(_ bitIndex: Int) {
+    public mutating func set(_ bitIndex: Int) {
         BitSet.checkBitIndex(bitIndex)
 
         let index: Int = BitSet.wordIndex(bitIndex)
@@ -370,7 +370,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  value: a boolean value to set
     /// - precondition: `bitIndex > 0`.
     ///
-    public func set(_ bitIndex: Int, _ value: Bool) {
+    public mutating func set(_ bitIndex: Int, _ value: Bool) {
         if value {
             set(bitIndex)
         } else {
@@ -386,7 +386,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  toIndex: index after the last bit to be set
     /// - precondition: `fromIndex > 0 && toIndex > 0 && fromIndex >= toIndex`
     ///
-    public func set(_ fromIndex: Int, _ toIndex: Int) {
+    public mutating func set(_ fromIndex: Int, _ toIndex: Int) {
         BitSet.checkRange(fromIndex, toIndex)
 
         if fromIndex == toIndex {
@@ -431,7 +431,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  value: value to set the selected bits to
     /// - precondition: `fromIndex > 0 && toIndex > 0 && fromIndex >= toIndex`
     ///
-    public func set(_ fromIndex: Int, _ toIndex: Int, _ value: Bool) {
+    public mutating func set(_ fromIndex: Int, _ toIndex: Int, _ value: Bool) {
         if value {
             set(fromIndex, toIndex)
         } else {
@@ -445,7 +445,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  bitIndex: the index of the bit to be cleared
     /// - precondition: `bitIndex > 0`.
     ///
-    public func clear(_ bitIndex: Int) {
+    public mutating func clear(_ bitIndex: Int) {
         BitSet.checkBitIndex(bitIndex)
 
         let index: Int = BitSet.wordIndex(bitIndex)
@@ -467,7 +467,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  toIndex: index after the last bit to be cleared
     /// - precondition: `fromIndex > 0 && toIndex > 0 && fromIndex >= toIndex`
     ///
-    public func clear(_ fromIndex: Int,  _ toIndex: Int) {
+    public mutating func clear(_ fromIndex: Int,  _ toIndex: Int) {
         var toIndex = toIndex
         BitSet.checkRange(fromIndex, toIndex)
 
@@ -514,7 +514,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     ///
     /// Sets all of the bits in this BitSet to `false`.
     ///
-    public func clear() {
+    public mutating func clear() {
         while wordsInUse > 0 {
             wordsInUse -= 1
             words[wordsInUse] = 0
@@ -569,7 +569,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
             toIndex = len
         }
 
-        let result: BitSet = BitSet(toIndex - fromIndex)
+        var result: BitSet = BitSet(toIndex - fromIndex)
         let targetWords: Int = BitSet.wordIndex(toIndex - fromIndex - 1) + 1
         var sourceIndex: Int = BitSet.wordIndex(fromIndex)
         let wordAligned: Bool = (fromIndex & BitSet.BIT_INDEX_MASK) == 0
@@ -851,7 +851,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     ///
     /// - parameter set: a bit set
     ///
-    public func and(_ set: BitSet) {
+    public mutating func and(_ set: BitSet) {
         if self == set {
             return
         }
@@ -879,7 +879,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     ///
     /// - parameter set: a bit set
     ///
-    public func or(_ set: BitSet) {
+    public mutating func or(_ set: BitSet) {
         if self == set {
             return
         }
@@ -918,7 +918,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     ///
     /// - parameter  set: a bit set
     ///
-    public func xor(_ set: BitSet) {
+    public mutating func xor(_ set: BitSet) {
         let wordsInCommon: Int = min(wordsInUse, set.wordsInUse)
 
         if wordsInUse < set.wordsInUse {
@@ -947,7 +947,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// - parameter  set: the `BitSet` with which to mask this
     /// `BitSet`
     ///
-    public func andNot(_ set: BitSet) {
+    public mutating func andNot(_ set: BitSet) {
         // Perform logical (a & !b) on words in common
         var i: Int = min(wordsInUse, set.wordsInUse) - 1
         while i >= 0 {
@@ -965,14 +965,15 @@ public final class BitSet: Hashable, CustomStringConvertible {
     ///
     /// The hash code is defined to be the result of the following
     /// calculation:
-    /// `
+    /// ```java
     /// public int hashCode() {
-    /// long h = 1234;
-    /// long[] words = toLongArray();
-    /// for (int i = words.length; --i >= 0; )
-    /// h ^= words[i] * (i + 1);
-    /// return (int)((h >> 32) ^ h);
-    /// `}
+    ///     long h = 1234;
+    ///     long[] words = toLongArray();
+    ///     for (int i = words.length; --i >= 0; )
+    ///     h ^= words[i] * (i + 1);
+    ///     return (int)((h >> 32) ^ h);
+    /// }
+    /// ```
     /// Note that the hash code changes if the set of bits is altered.
     ///
     /// - returns: the hash code value for this bit set
@@ -1009,7 +1010,7 @@ public final class BitSet: Hashable, CustomStringConvertible {
     /// Calling this method may, but is not required to, affect the value
     /// returned by a subsequent call to the _#size()_ method.
     ///
-    private func trimToSize() {
+    private mutating func trimToSize() {
         if wordsInUse != words.count {
             words = copyOf(words, wordsInUse)
             checkInvariants()
@@ -1017,10 +1018,6 @@ public final class BitSet: Hashable, CustomStringConvertible {
     }
 
     public static func == (lhs: BitSet, rhs: BitSet) -> Bool {
-        if lhs === rhs {
-            return true
-        }
-
         lhs.checkInvariants()
         rhs.checkInvariants()
 
@@ -1042,19 +1039,19 @@ public final class BitSet: Hashable, CustomStringConvertible {
 
 extension BitSet {
     public static func ^ (lhs: BitSet, rhs: BitSet) -> BitSet {
-        let copy = BitSet(lhs)
+        var copy = BitSet(lhs)
         copy.xor(rhs)
         return copy
     }
 
     public static func & (lhs: BitSet, rhs: BitSet) -> BitSet {
-        let copy = BitSet(lhs)
+        var copy = BitSet(lhs)
         copy.and(rhs)
         return copy
     }
 
     public static func | (lhs: BitSet, rhs: BitSet) -> BitSet {
-        let copy = BitSet(lhs)
+        var copy = BitSet(lhs)
         copy.or(rhs)
         return copy
     }

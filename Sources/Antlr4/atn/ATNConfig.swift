@@ -64,10 +64,12 @@ public class ATNConfig: Hashable, CustomStringConvertible {
 
     public final let semanticContext: SemanticContext
 
-    public init(_ state: ATNState,
-                _ alt: Int,
-                _ context: PredictionContext?,
-                _ semanticContext: SemanticContext = SemanticContext.Empty.Instance) {
+    public init(
+        _ state: ATNState,
+        _ alt: Int,
+        _ context: PredictionContext?,
+        _ semanticContext: SemanticContext = SemanticContext.Empty.Instance
+    ) {
         self.state = state
         self.alt = alt
         self.context = context

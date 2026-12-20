@@ -45,6 +45,10 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     ///
     public let cachedHashCode: Int
 
+    public var hashValue: Int {
+        cachedHashCode
+    }
+
     init(_ cachedHashCode: Int) {
         self.cachedHashCode = cachedHashCode
     }

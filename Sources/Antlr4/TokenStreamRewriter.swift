@@ -320,7 +320,7 @@ public class TokenStreamRewriter {
 
                 // look for replaces where iop.index is in range; error
                 let ropIndexList = getKindOfOps(&rewrites, ReplaceOp.self, i)
-                for j in ropIndexList  {
+                for j in ropIndexList {
                     if let rop = rewrites[j] {
                         if iop.index == rop.index {
                             rop.text = catOpText(iop.text, rop.text)

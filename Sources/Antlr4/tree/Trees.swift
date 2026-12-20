@@ -91,7 +91,7 @@ public class Trees {
                 let ruleIndex: Int = ruleNode.getRuleContext().getRuleIndex()
                 let ruleName: String = ruleNames[ruleIndex]
                 let altNumber = (t as! RuleContext).getAltNumber()
-                if altNumber != ATN.INVALID_ALT_NUMBER  {
+                if altNumber != ATN.INVALID_ALT_NUMBER {
                     return "\(ruleName):\(altNumber)"
                 }
                 return ruleName

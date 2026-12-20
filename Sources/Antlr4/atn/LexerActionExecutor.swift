@@ -24,6 +24,10 @@ public class LexerActionExecutor: Hashable {
     ///
     fileprivate final var hashCode: Int
 
+    public var hashValue: Int {
+        hashCode
+    }
+
     ///
     /// Constructs an executor for a sequence of _org.antlr.v4.runtime.atn.LexerAction_ actions.
     /// - parameter lexerActions: The lexer actions to execute.
@@ -150,7 +154,7 @@ public class LexerActionExecutor: Hashable {
                 try! input.seek(stopIndex)
             }
         }
-        //try {
+
         for var lexerAction: LexerAction in self.lexerActions {
             if let runLexerAction = lexerAction as? LexerIndexedCustomAction {
                 let offset: Int = runLexerAction.getOffset()
@@ -166,7 +170,6 @@ public class LexerActionExecutor: Hashable {
 
             try lexerAction.execute(lexer)
         }
-        //}
     }
 
     public func hash(into hasher: inout Hasher) {

@@ -24,6 +24,7 @@ struct JavaScriptParserTests {
         // 5.698 - After upstream re-merge; replacing 'throw's with 'precondition's
         // 5.974 - After merging 3365938 & 0a49b1e
         // 5.751 - After merging 4518ce9
+        // ?.??? - After making BitSet a struct (needs to be benchmarked still)
         let urls = try #require(Bundle.module.urls(forResourcesWithExtension: ".js", subdirectory: nil))
 
         let queue = OperationQueue()
@@ -53,7 +54,7 @@ struct JavaScriptParserTests {
             .appendingPathExtension("output")
     }
 
-    private static func _runTest(inputUrl: URL, outputUrl: URL, record: Bool = false, line: UInt = #line) throws {
+    private static func _runTest(inputUrl: URL, outputUrl: URL, record: Bool = false) throws {
         let input = try String(contentsOf: inputUrl, encoding: .utf8)
 
         let lexer = JavaScriptLexer(ANTLRInputStream(input))

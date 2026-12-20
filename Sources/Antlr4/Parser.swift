@@ -812,7 +812,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 //
 //			// get ambig trees
 //			var alt : Int = ambiguityInfo.ambigAlts.firstSetBit();
-//			while  alt>=0  {
+//			while  alt>=0 {
 //				// re-parse entire input for all ambiguous alternatives
 //				// (don't have to do first as it's been parsed, but do again for simplicity
 //				//  using this temp parser.)

@@ -113,8 +113,8 @@ public protocol ANTLRErrorListener: AnyObject {
     /// - parameter dfa: the DFA for the current decision
     /// - parameter startIndex: the input index where the decision started
     /// - parameter stopIndex: the input index where the SLL conflict occurred
-    /// - parameter conflictingAlts: The specific conflicting alternatives. If this is
-    /// `null`, the conflicting alternatives are all alternatives
+    /// - parameter conflictingAlts: The specific conflicting alternatives. If
+    /// this is `null`, the conflicting alternatives are all alternatives
     /// represented in `configs`. At the moment, conflictingAlts is non-null
     /// (for the reference implementation, but Sam's optimized version can see this
     /// as null).

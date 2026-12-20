@@ -76,7 +76,7 @@ public final class MurmurHash {
     /// - Parameter value: the value to add to the current hash
     /// - Returns: the updated intermediate hash value
     ///
-    public static func update<T:Hashable>(_ hash: UInt32, _ value: T?) -> UInt32 {
+    public static func update<T: Hashable>(_ hash: UInt32, _ value: T?) -> UInt32 {
         update2(hash, value?.hashValue ?? 0)
     }
 
@@ -114,7 +114,7 @@ public final class MurmurHash {
     /// - Parameter seed: the seed for the MurmurHash algorithm
     /// - Returns: the hash code of the data
     ///
-    public static func hashCode<T:Hashable>(_ data: [T], _ seed: Int) -> Int {
+    public static func hashCode<T: Hashable>(_ data: [T], _ seed: Int) -> Int {
         var hash = initialize(UInt32(truncatingIfNeeded: seed))
         for value in data {
             hash = update(hash, value)

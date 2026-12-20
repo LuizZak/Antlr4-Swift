@@ -591,7 +591,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         for interval in intervals {
             let a = interval.a
             let b = interval.b
-            for v in a...b  {
+            for v in a...b {
                 s.insert(v)
             }
         }
@@ -608,7 +608,7 @@ public class IntervalSet: IntSet, Hashable, CustomStringConvertible {
         for interval in intervals {
             let a = interval.a
             let b = interval.b
-            for v in a...b  {
+            for v in a...b {
                 if index == i {
                     return v
                 }

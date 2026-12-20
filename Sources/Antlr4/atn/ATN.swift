@@ -108,7 +108,7 @@ public class ATN {
     }
 
     public func getDecisionState(_ decision: Int) -> DecisionState? {
-        if  !decisionToState.isEmpty  {
+        if  !decisionToState.isEmpty {
             return decisionToState[decision]
         }
         return nil

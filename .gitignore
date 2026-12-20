@@ -6,3 +6,4 @@
 .antlr/
 .vscode/
 .scripts/
+perf/

@@ -22,7 +22,7 @@ public class ParserInterpreter: Parser {
     /// This identifies StarLoopEntryState's that begin the (...)*
     /// precedence loops of left recursive rules.
     ///
-    internal let statesNeedingLeftRecursionContext: BitSet
+    internal var statesNeedingLeftRecursionContext: BitSet
 
     internal final var decisionToDFA: [DFA]
     // not shared like it is for generated parsers

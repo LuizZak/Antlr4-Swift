@@ -37,7 +37,7 @@ public class AmbiguityInfo: DecisionEventInfo {
     ///
     /// The set of alternative numbers for this decision event that lead to a valid parse.
     ///
-    public var ambigAlts: BitSet
+    public let ambigAlts: BitSet
 
     ///
     /// Constructs a new instance of the _org.antlr.v4.runtime.atn.AmbiguityInfo_ class with the
@@ -65,6 +65,7 @@ public class AmbiguityInfo: DecisionEventInfo {
         _ fullCtx: Bool
     ) {
         self.ambigAlts = ambigAlts
+
         super.init(decision, configs, input, startIndex, stopIndex, fullCtx)
     }
 }

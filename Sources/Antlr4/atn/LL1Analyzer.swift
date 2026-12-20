@@ -36,9 +36,10 @@ public class LL1Analyzer {
         for alt in 0..<length {
             look[alt] = IntervalSet()
             var lookBusy = Set<ATNConfig>()
+            var bitSet = BitSet()
             let seeThruPreds = false // fail to get lookahead upon pred
             _LOOK(s.transition(alt).target, nil, EmptyPredictionContext.Instance,
-                    look[alt]!, &lookBusy, BitSet(), seeThruPreds, false)
+                    look[alt]!, &lookBusy, &bitSet, seeThruPreds, false)
             // Wipe out lookahead for this alternative if we found nothing
             // or we had a predicate when we !seeThruPreds
             if look[alt]!.size() == 0 || look[alt]!.contains(HIT_PRED) {
@@ -91,7 +92,8 @@ public class LL1Analyzer {
         let seeThruPreds = true // ignore preds; get all lookahead
         let lookContext = ctx != nil ? PredictionContext.fromRuleContext(s.atn!, ctx) : nil
         var config = Set<ATNConfig>()
-        _LOOK(s, stopState, lookContext, r, &config, BitSet(), seeThruPreds, true)
+        var bitSet = BitSet()
+        _LOOK(s, stopState, lookContext, r, &config, &bitSet, seeThruPreds, true)
         return r
     }
 
@@ -131,7 +133,7 @@ public class LL1Analyzer {
         _ ctx: PredictionContext?,
         _ look: IntervalSet,
         _ lookBusy: inout Set<ATNConfig>,
-        _ calledRuleStack: BitSet,
+        _ calledRuleStack: inout BitSet,
         _ seeThruPreds: Bool,
         _ addEOF: Bool
     ) {
@@ -179,7 +181,7 @@ public class LL1Analyzer {
                 let length = ctx.size()
                 for i in 0..<length {
                     let returnState = atn.states[(ctx.getReturnState(i))]!
-                    _LOOK(returnState, stopState, ctx.getParent(i), look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
+                    _LOOK(returnState, stopState, ctx.getParent(i), look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
                 }
                 return
             }
@@ -195,16 +197,16 @@ public class LL1Analyzer {
 
                 let newContext = SingletonPredictionContext.create(ctx, rt.followState.stateNumber)
                 calledRuleStack.set(rt.target.ruleIndex!)
-                _LOOK(t.target, stopState, newContext, look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
+                _LOOK(t.target, stopState, newContext, look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
                 calledRuleStack.clear(rt.target.ruleIndex!)
             } else if t is AbstractPredicateTransition {
                 if seeThruPreds {
-                    _LOOK(t.target, stopState, ctx, look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
+                    _LOOK(t.target, stopState, ctx, look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
                 } else {
                     look.add(HIT_PRED)
                 }
             } else if t.isEpsilon() {
-                _LOOK(t.target, stopState, ctx, look, &lookBusy, calledRuleStack, seeThruPreds, addEOF)
+                _LOOK(t.target, stopState, ctx, look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
             } else if t is WildcardTransition {
                 look.addAll(IntervalSet.of(CommonToken.MIN_USER_TOKEN_TYPE, atn.maxTokenType))
             } else {

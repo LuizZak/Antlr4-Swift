@@ -158,7 +158,7 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     /// - since: 4.3
     ///
     public func getAlts() -> BitSet {
-        let alts = BitSet()
+        var alts = BitSet()
         for config in configs {
             alts.set(config.alt)
         }
@@ -288,15 +288,8 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
 
         for cfg in configs {
             let hash = configHash(cfg.state.stateNumber, cfg.context)
-            var alts: BitSet
-            if let configToAlt = configToAlts[hash] {
-                alts = configToAlt
-            } else {
-                alts = BitSet()
-                configToAlts[hash] = alts
-            }
 
-            alts.set(cfg.alt)
+            configToAlts[hash, default: BitSet()].set(cfg.alt)
         }
 
         return Array(configToAlts.values)
@@ -306,21 +299,14 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
         var m = [Int: BitSet]()
 
         for cfg in configs {
-            var alts: BitSet
-            if let mAlts =  m[cfg.state.stateNumber] {
-                alts = mAlts
-            } else {
-                alts = BitSet()
-                m[cfg.state.stateNumber] = alts
-            }
-
-            alts.set(cfg.alt)
+            m[cfg.state.stateNumber, default: BitSet()].set(cfg.alt)
         }
+
         return m
     }
 
     //for DFAState
-    public func getAltSet() -> Set<Int>?  {
+    public func getAltSet() -> Set<Int>? {
         if configs.isEmpty {
             return nil
         }
@@ -332,8 +318,8 @@ public final class ATNConfigSet: Hashable, CustomStringConvertible {
     }
 
     //for DiagnosticErrorListener
-    public func getAltBitSet() -> BitSet  {
-        let result = BitSet()
+    public func getAltBitSet() -> BitSet {
+        var result = BitSet()
         for config in configs {
             result.set(config.alt)
         }

@@ -1262,7 +1262,8 @@ open class ParserATNSimulator: ATNSimulator {
         _ outerContext: ParserRuleContext,
         _ complete: Bool
     ) throws -> BitSet {
-        let predictions = BitSet()
+        var predictions = BitSet()
+
         for pair in predPredictions {
             if pair.pred == SemanticContext.Empty.Instance {
                 predictions.set(pair.alt)
@@ -1666,7 +1667,7 @@ open class ParserATNSimulator: ATNSimulator {
     }
 
     open func getRuleName(_ index: Int) -> String {
-        if index >= 0  {
+        if index >= 0 {
             return parser.getRuleNames()[index]
         }
 
