@@ -5,6 +5,7 @@
 import Testing
 import Antlr4
 
+@Suite(.serialized)
 struct InterpreterDataTests {
     @Test
     func lexerA() throws {

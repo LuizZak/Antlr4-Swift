@@ -103,12 +103,12 @@ public class LexerActionExecutor: Hashable {
         var updatedLexerActions: [LexerAction]? = nil
         let length = lexerActions.count
         for i in 0..<length {
-            if lexerActions[i].isPositionDependent() && !(lexerActions[i] is LexerIndexedCustomAction) {
+            if lexerActions[i].isPositionDependent() && !(lexerActions[i].isIndexedCustom) {
                 if updatedLexerActions == nil {
                     updatedLexerActions = lexerActions   //lexerActions.clone();
                 }
 
-                updatedLexerActions![i] = LexerIndexedCustomAction(offset, lexerActions[i])
+                updatedLexerActions![i] = .indexedCustom(offset: offset, lexerActions[i])
             }
         }
 
@@ -156,12 +156,13 @@ public class LexerActionExecutor: Hashable {
         }
 
         for var lexerAction: LexerAction in self.lexerActions {
-            if let runLexerAction = lexerAction as? LexerIndexedCustomAction {
-                let offset: Int = runLexerAction.getOffset()
+            switch lexerAction {
+            case .indexedCustom(let offset, let action):
                 try input.seek(startIndex + offset)
-                lexerAction = runLexerAction.getAction()
+                lexerAction = action
                 requiresSeek = (startIndex + offset) != stopIndex
-            } else {
+
+            default:
                 if lexerAction.isPositionDependent() {
                     try input.seek(stopIndex)
                     requiresSeek = false

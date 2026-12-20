@@ -5,6 +5,7 @@
 import Testing
 import Antlr4
 
+@Suite(.serialized)
 struct VisitorTests {
     ///
     /// This test verifies the basic behavior of visitors, with an emphasis on

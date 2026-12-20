@@ -5,6 +5,7 @@ import Testing
 import Foundation
 import Antlr4
 
+@Suite(.serialized)
 struct ThreadingTests {
     // NOTE: This test is now unsafe as state differentiation is left up to
     // NOTE: generated Parser/Lexer classes
