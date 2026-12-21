@@ -15,16 +15,19 @@ struct StringExtensionTests {
         doLastIndexTest("aba", "a", 2)
         doLastIndexTest("aba", "b", 1)
         doLastIndexTest("abc", "d", nil)
+        doLastIndexTest("abcdde", "de", 4)
+        doLastIndexTest("abcdede", "de", 5)
+        doLastIndexTest("abcded", "de", 3)
     }
-
 }
 
-private func doLastIndexTest(_ str: String, _ target: String, _ expectedOffset: Int?) {
+private func doLastIndexTest(_ str: String, _ target: String, _ expectedOffset: Int?, sourceLocation: SourceLocation = #_sourceLocation) {
     let expectedIdx: String.Index?
     if let expectedOffset = expectedOffset {
         expectedIdx = str.index(str.startIndex, offsetBy: expectedOffset)
     } else {
         expectedIdx = nil
     }
-    assertEquals(str.lastIndex(of: target), expectedIdx)
+
+    assertEquals(str.lastIndex(of: target), expectedIdx, sourceLocation: sourceLocation)
 }

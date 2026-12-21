@@ -8,22 +8,30 @@ import Foundation
 
 extension String {
     func lastIndex(of target: String) -> String.Index? {
-        if target.isEmpty {
+        if isEmpty || target.isEmpty {
             return nil
         }
+        if target.count > count {
+            return nil
+        }
+        if target.count == count {
+            return self == target ? startIndex : nil
+        }
 
-        var result: String.Index? = nil
-        var substring = self[...]
+        let lastIndex = index(endIndex, offsetBy: -target.count)
 
-        while true {
-            guard let targetRange = substring.range(of: target) else {
-                return result
+        var index = startIndex
+        var latestIndex: Index?
+
+        while index <= lastIndex {
+            if self[index...].hasPrefix(target) {
+                latestIndex = index
             }
 
-            result = targetRange.lowerBound
-            let nextChar = substring.index(after: targetRange.lowerBound)
-            substring = self[nextChar...]
+            formIndex(after: &index)
         }
+
+        return latestIndex
     }
 
     subscript(integerRange: Range<Int>) -> String {
