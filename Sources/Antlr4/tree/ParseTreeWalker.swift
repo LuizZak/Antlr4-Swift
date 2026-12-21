@@ -4,8 +4,10 @@
  */
 
 public class ParseTreeWalker {
-    nonisolated(unsafe)
-    public static let DEFAULT = ParseTreeWalker()
+    @available(*, deprecated, renamed: "init()")
+    public static var DEFAULT: ParseTreeWalker {
+        .init()
+    }
 
     public init() {
     }
