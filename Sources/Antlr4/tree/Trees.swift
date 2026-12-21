@@ -129,12 +129,12 @@ public enum Trees {
         _ nodes: inout [ParseTree]
     ) {
         // check this node (the root) first
-        if let tnode = t as? TerminalNode , findTokens {
+        if let tnode = t as? TerminalNode, findTokens {
             if tnode.getSymbol()!.getType() == index {
                 nodes.append(t)
             }
         } else {
-            if let ctx = t as? ParserRuleContext , !findTokens {
+            if let ctx = t as? ParserRuleContext, !findTokens {
                 if ctx.getRuleIndex() == index {
                     nodes.append(t)
                 }

@@ -1454,7 +1454,7 @@ open class ParserATNSimulator: ATNSimulator {
                     // track how far we dip into outer context.  Might
                     // come in handy and we avoid evaluating context dependent
                     // preds if this is > 0.
-                    if let _dfa = _dfa , _dfa.isPrecedenceDfa() {
+                    if let _dfa = _dfa, _dfa.isPrecedenceDfa() {
                         let outermostPrecedenceReturn: Int = (t as! EpsilonTransition).outermostPrecedenceReturn()
                         if outermostPrecedenceReturn == _dfa.atnStartState.ruleIndex {
                             c.setPrecedenceFilterSuppressed(true)

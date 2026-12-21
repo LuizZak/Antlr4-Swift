@@ -451,7 +451,7 @@ open class LexerATNSimulator: ATNSimulator {
                 }
             }
 
-            if let configContext = config.context , !configContext.isEmpty() {
+            if let configContext = config.context, !configContext.isEmpty() {
                 let length = configContext.size()
                 for i in 0..<length {
                     if configContext.getReturnState(i) != PredictionContext.EMPTY_RETURN_STATE {

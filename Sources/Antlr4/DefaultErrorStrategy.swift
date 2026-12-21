@@ -138,7 +138,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
 //						   ", lastErrorIndex="+
 //						   lastErrorIndex+
 //						   ", states="+lastErrorStates);
-        if let lastErrorStates = lastErrorStates ,
+        if let lastErrorStates = lastErrorStates,
           lastErrorIndex == getTokenStream(recognizer).index() &&
           lastErrorStates.contains(recognizer.getState()) {
             // uh oh, another error at same token index and previously-visited

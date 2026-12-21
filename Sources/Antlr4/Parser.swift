@@ -800,7 +800,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 //				var deserialized : ATN = ATNDeserializer().deserialize(serializedAtn);
 //				parser = ParserInterpreter(originalParser.getGrammarFileName(),
 //											   originalParser.getVocabulary(),
-//											    originalParser.getRuleNames() ,
+//											    originalParser.getRuleNames(),
 //											   deserialized,
 //											   originalParser.getTokenStream());
 //			}
