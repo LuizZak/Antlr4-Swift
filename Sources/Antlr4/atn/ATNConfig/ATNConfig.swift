@@ -125,11 +125,11 @@ public class ATNConfig: Hashable, CustomStringConvertible {
     /// `isPrecedenceFilterSuppressed` method.
     ///
     public final func getOuterContextDepth() -> Int {
-        return reachesIntoOuterContext & ~Self.SUPPRESS_PRECEDENCE_FILTER
+        reachesIntoOuterContext & ~Self.SUPPRESS_PRECEDENCE_FILTER
     }
 
     public final func isPrecedenceFilterSuppressed() -> Bool {
-        return (reachesIntoOuterContext & Self.SUPPRESS_PRECEDENCE_FILTER) != 0
+        (reachesIntoOuterContext & Self.SUPPRESS_PRECEDENCE_FILTER) != 0
     }
 
     public final func setPrecedenceFilterSuppressed(_ value: Bool) {
