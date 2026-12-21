@@ -412,26 +412,25 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         if lhs === rhs {
             return true
         }
-        if lhs is Empty && rhs is Empty {
+
+        switch (lhs, rhs) {
+        case (is Empty, is Empty):
             return true
-        }
 
-        if (lhs is SemanticContext.Predicate) && (rhs is SemanticContext.Predicate) {
-            return (lhs as! SemanticContext.Predicate) == (rhs as! SemanticContext.Predicate)
-        }
+        case (let lhs as Predicate, let rhs as Predicate):
+            return lhs == rhs
 
-        if (lhs is SemanticContext.PrecedencePredicate) && (rhs is SemanticContext.PrecedencePredicate) {
-            return (lhs as! SemanticContext.PrecedencePredicate) == (rhs as! SemanticContext.PrecedencePredicate)
-        }
+        case (let lhs as PrecedencePredicate, let rhs as PrecedencePredicate):
+            return lhs == rhs
 
-        if (lhs is SemanticContext.AND) && (rhs is SemanticContext.AND) {
-            return (lhs as! SemanticContext.AND) == (rhs as! SemanticContext.AND)
-        }
+        case (let lhs as AND, let rhs as AND):
+            return lhs == rhs
 
-        if (lhs is SemanticContext.OR) && (rhs is SemanticContext.OR) {
-            return (lhs as! SemanticContext.OR) == (rhs as! SemanticContext.OR)
-        }
+        case (let lhs as OR, let rhs as OR):
+            return lhs == rhs
 
-        return false
+        default:
+            return false
+        }
     }
 }

@@ -199,4 +199,3 @@ public class ATNState: Hashable, CustomStringConvertible {
         return lhs.stateNumber == rhs.stateNumber
     }
 }
-

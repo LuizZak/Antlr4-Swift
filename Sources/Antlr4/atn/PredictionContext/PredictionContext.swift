@@ -719,19 +719,20 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         if lhs === rhs {
             return true
         }
-        if lhs is EmptyPredictionContext {
-            return lhs === rhs
-        }
 
-        if let lhs = lhs as? SingletonPredictionContext, let rhs = rhs as? SingletonPredictionContext {
+        switch (lhs, rhs) {
+        case (is EmptyPredictionContext, is EmptyPredictionContext):
+            return true
+
+        case (let lhs as SingletonPredictionContext, let rhs as SingletonPredictionContext):
             return lhs == rhs
-        }
 
-        if let lhs = lhs as? ArrayPredictionContext, let rhs = rhs as? ArrayPredictionContext {
+        case (let lhs as ArrayPredictionContext, let rhs as ArrayPredictionContext):
             return lhs == rhs
-        }
 
-        return false
+        default:
+            return false
+        }
     }
 }
 
