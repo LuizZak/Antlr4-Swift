@@ -109,7 +109,7 @@ public extension Vocabulary {
     /// the display names of tokens.
     ///
     static func fromTokenNames(_ tokenNames: [String?]?) -> Vocabulary {
-        guard let tokenNames = tokenNames, tokenNames.count > 0 else {
+        guard let tokenNames, tokenNames.count > 0 else {
             return EMPTY_VOCABULARY
         }
 

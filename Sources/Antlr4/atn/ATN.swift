@@ -87,7 +87,7 @@ public final class ATN {
     }
 
     public func addState(_ state: ATNState?) {
-        if let state = state {
+        if let state {
             state.stateNumber = states.count
         }
 

@@ -203,7 +203,7 @@ open class RuleContext: RuleNode {
         var p: RuleContext? = self
         buf += "["
         while let pWrap = p, pWrap !== stop {
-            if let ruleNames = ruleNames {
+            if let ruleNames {
                 let ruleIndex = pWrap.getRuleIndex()
                 let ruleIndexInRange = (ruleIndex >= 0 && ruleIndex < ruleNames.count)
                 let ruleName = (ruleIndexInRange ? ruleNames[ruleIndex] : String(ruleIndex))

@@ -88,7 +88,7 @@ public class RuleTagToken: Token, CustomStringConvertible {
     /// delimiters.
     ///
     public func getText() -> String? {
-        if let label = label {
+        if let label {
             return "<\(label):\(ruleName)>"
         }
 

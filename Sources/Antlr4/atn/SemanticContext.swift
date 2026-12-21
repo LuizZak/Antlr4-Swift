@@ -336,7 +336,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
                 if evaluated is SemanticContext.Empty {
                     // The OR context is true if any element is true
                     return evaluated
-                } else if let evaluated = evaluated {
+                } else if let evaluated {
                     // Reduce the result by skipping false elements
                     operands.append(evaluated)
                 }

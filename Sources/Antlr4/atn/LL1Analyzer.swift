@@ -28,7 +28,7 @@ public class LL1Analyzer {
     /// - returns: the expected symbols for each outgoing transition of `s`.
     ///
     public func getDecisionLookahead(_ s: ATNState?) -> [IntervalSet?]? {
-        guard let s = s else {
+        guard let s else {
              return nil
         }
         let length = s.getNumberOfTransitions()
@@ -148,7 +148,7 @@ public class LL1Analyzer {
         }
 
         if s == stopState {
-            guard let ctx = ctx else {
+            guard let ctx else {
                 look.add(CommonToken.EPSILON)
                 return
             }
@@ -160,7 +160,7 @@ public class LL1Analyzer {
         }
 
         if s is RuleStopState {
-            guard let ctx = ctx else {
+            guard let ctx else {
                 look.add(CommonToken.EPSILON)
                 return
             }

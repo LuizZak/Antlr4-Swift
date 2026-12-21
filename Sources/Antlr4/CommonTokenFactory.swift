@@ -76,7 +76,7 @@ public class CommonTokenFactory: TokenFactory {
         let t = CommonToken(source, type, channel, start, stop)
         t.setLine(line)
         t.setCharPositionInLine(charPositionInLine)
-        if let text = text {
+        if let text {
             t.setText(text)
         } else if let cStream = source.stream, copyText {
             t.setText(try! cStream.getText(Interval.of(start, stop)))

@@ -104,7 +104,7 @@ public class InterpreterDataReader {
                 part = .partName
             }
         }
-        if let fail = fail { throw fail }
+        if let fail { throw fail }
         vocabulary = Vocabulary(literalNames, symbolicNames)
         self.ruleNames = ruleNames
         self.channelNames = channelNames

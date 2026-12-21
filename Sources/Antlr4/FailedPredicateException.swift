@@ -49,7 +49,7 @@ public class FailedPredicateException: RecognitionException {
 	}
 
 	private static func formatMessage(_ predicate: String?, _ message: String?) -> String {
-		if let message = message {
+		if let message {
 			return message
 		}
 

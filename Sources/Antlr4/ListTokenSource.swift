@@ -74,7 +74,7 @@ public class ListTokenSource: TokenSource {
     public func getCharPositionInLine() -> Int {
         if i < tokens.count {
             return tokens[i].getCharPositionInLine()
-        } else if let eofToken = eofToken {
+        } else if let eofToken {
             return eofToken.getCharPositionInLine()
         } else if !tokens.isEmpty {
             // have to calculate the result from the line/column of the previous
@@ -127,7 +127,7 @@ public class ListTokenSource: TokenSource {
     public func getLine() -> Int {
         if i < tokens.count {
             return tokens[i].getLine()
-        } else if let eofToken = eofToken {
+        } else if let eofToken {
             return eofToken.getLine()
         } else if !tokens.isEmpty {
             // have to calculate the result from the line/column of the previous
@@ -155,7 +155,7 @@ public class ListTokenSource: TokenSource {
     public func getInputStream() -> CharStream? {
         if i < tokens.count {
             return tokens[i].getInputStream()
-        } else if let eofToken = eofToken {
+        } else if let eofToken {
             return eofToken.getInputStream()
         } else if !tokens.isEmpty {
             return tokens.last!.getInputStream()
@@ -166,7 +166,7 @@ public class ListTokenSource: TokenSource {
     }
 
     public func getSourceName() -> String {
-        if let sourceName = sourceName {
+        if let sourceName {
             return sourceName
         }
 

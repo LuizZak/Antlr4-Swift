@@ -59,7 +59,7 @@ public final class LexerActionExecutor: Hashable, Sendable {
     /// of `lexerActionExecutor` and `lexerAction`.
     ///
     public static func append(_ lexerActionExecutor: LexerActionExecutor?, _ lexerAction: LexerAction) -> LexerActionExecutor {
-        guard let lexerActionExecutor = lexerActionExecutor else {
+        guard let lexerActionExecutor else {
             return LexerActionExecutor([lexerAction])
         }
 

@@ -87,7 +87,7 @@ public class TagChunk: Chunk, CustomStringConvertible {
     /// returned as just the tag name.
     ///
     public var description: String {
-        if let label = label {
+        if let label {
             return "\(label):\(tag)"
         } else {
             return tag

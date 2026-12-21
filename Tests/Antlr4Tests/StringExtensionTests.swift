@@ -23,7 +23,7 @@ struct StringExtensionTests {
 
 private func doLastIndexTest(_ str: String, _ target: String, _ expectedOffset: Int?, sourceLocation: SourceLocation = #_sourceLocation) {
     let expectedIdx: String.Index?
-    if let expectedOffset = expectedOffset {
+    if let expectedOffset {
         expectedIdx = str.index(str.startIndex, offsetBy: expectedOffset)
     } else {
         expectedIdx = nil

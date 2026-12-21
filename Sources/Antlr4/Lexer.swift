@@ -100,7 +100,7 @@ open class Lexer: Recognizer<LexerATNSimulator>, TokenSource {
 
     open func reset() throws {
         // wack Lexer state variables
-        if let _input = _input {
+        if let _input {
             try  _input.seek(0) // rewind the input
         }
         _token = nil
@@ -123,7 +123,7 @@ open class Lexer: Recognizer<LexerATNSimulator>, TokenSource {
     /// stream.
     ///
     open func nextToken() throws -> Token {
-        guard let _input = _input else {
+        guard let _input else {
             throw ANTLRError.illegalState(msg: "nextToken requires a non-null input stream.")
         }
 

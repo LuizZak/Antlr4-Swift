@@ -27,7 +27,7 @@ public class DFASerializer: CustomStringConvertible {
                 continue
             }
             for (i, t) in edges.enumerated() {
-                guard let t = t, t.stateNumber != Int.max else {
+                guard let t, t.stateNumber != Int.max else {
                     continue
                 }
                 let edgeLabel = getEdgeLabel(i)

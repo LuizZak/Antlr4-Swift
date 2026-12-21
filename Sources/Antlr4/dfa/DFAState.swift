@@ -85,7 +85,7 @@ public final class DFAState: Hashable, CustomStringConvertible {
         var buf = "\(stateNumber):\(configs)"
         if isAcceptState {
             buf += "=>"
-            if let predicates = predicates {
+            if let predicates {
                 buf += String(describing: predicates)
             } else {
                 buf += String(prediction)

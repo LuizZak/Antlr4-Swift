@@ -455,7 +455,7 @@ public class BufferedTokenStream: TokenStream {
     }
 
     public func getText(_ start: Token?, _ stop: Token?) throws -> String {
-        if let start = start, let stop = stop {
+        if let start, let stop {
             return try getText(Interval.of(start.getTokenIndex(), stop.getTokenIndex()))
         }
 

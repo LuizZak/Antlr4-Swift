@@ -77,7 +77,7 @@ public final class DFA: CustomStringConvertible {
             throw ANTLRError.illegalState(msg: "Only precedence DFAs may contain a precedence start state.")
         }
 
-        guard let s0 = s0, let edges = s0.edges, precedence >= 0, precedence < edges.count else {
+        guard let s0, let edges = s0.edges, precedence >= 0, precedence < edges.count else {
             return nil
         }
 
@@ -99,7 +99,7 @@ public final class DFA: CustomStringConvertible {
             throw ANTLRError.illegalState(msg: "Only precedence DFAs may contain a precedence start state.")
         }
 
-        guard let s0 = s0, let edges = s0.edges, precedence >= 0 else {
+        guard let s0, let edges = s0.edges, precedence >= 0 else {
             return
         }
 

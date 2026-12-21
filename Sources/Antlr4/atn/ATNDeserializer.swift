@@ -236,7 +236,7 @@ public class ATNDeserializer {
     /// edges for rule stop states can be derived, so they aren't serialized
     private func deriveEdgesForRuleStopStates(_ atn: ATN) {
         for state in atn.states {
-            guard let state = state else {
+            guard let state else {
                 continue
             }
             let length = state.getNumberOfTransitions()
@@ -356,7 +356,7 @@ public class ATNDeserializer {
                 // wrap from the beginning of the rule to the StarLoopEntryState
                 endState = nil
                 for state in atn.states {
-                    guard let state = state, state.ruleIndex == i, state is StarLoopEntryState else {
+                    guard let state, state.ruleIndex == i, state is StarLoopEntryState else {
                         continue
                     }
 
@@ -382,7 +382,7 @@ public class ATNDeserializer {
 
             // all non-excluded transitions that currently target end state need to target blockEnd instead
             for state in atn.states {
-                guard let state = state else {
+                guard let state else {
                     continue
                 }
 
@@ -417,7 +417,7 @@ public class ATNDeserializer {
     internal func verifyATN(_ atn: ATN) throws {
         // verify assumptions
         for state in atn.states {
-            guard let state = state else {
+            guard let state else {
                 continue
             }
 

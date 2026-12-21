@@ -138,9 +138,11 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
 //						   ", lastErrorIndex="+
 //						   lastErrorIndex+
 //						   ", states="+lastErrorStates);
-        if let lastErrorStates = lastErrorStates,
-          lastErrorIndex == getTokenStream(recognizer).index() &&
-          lastErrorStates.contains(recognizer.getState()) {
+        if
+            let lastErrorStates,
+            lastErrorIndex == getTokenStream(recognizer).index() &&
+            lastErrorStates.contains(recognizer.getState())
+        {
             // uh oh, another error at same token index and previously-visited
             // state in ATN; must be a case where LT(1) is in the recovery
             // token set so nothing got consumed. Consume a single token
@@ -432,8 +434,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     ///
     open func recoverInline(_ recognizer: Parser) throws -> Token {
         // SINGLE TOKEN DELETION
-        let matchedSymbol = try singleTokenDeletion(recognizer)
-        if let matchedSymbol = matchedSymbol {
+        if let matchedSymbol = try singleTokenDeletion(recognizer) {
             // we have deleted the extra token.
             // now, move past ttype token as if all were ok
             try recognizer.consume()
@@ -586,7 +587,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
     /// so that it creates a new Java type.
     ///
     open func getTokenErrorDisplay(_ t: Token?) -> String {
-        guard let t = t else {
+        guard let t else {
             return "<no token>"
         }
         var s = getSymbolText(t)

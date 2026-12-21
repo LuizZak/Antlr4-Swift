@@ -41,7 +41,7 @@ public class RecognitionException {
         self.ctx = ctx
         self.message = message
 
-        if let recognizer = recognizer {
+        if let recognizer {
             self.offendingState = recognizer.getState()
         }
     }
@@ -74,7 +74,7 @@ public class RecognitionException {
     /// state in the ATN, or `null` if the information is not available.
     ///
     public func getExpectedTokens() -> IntervalSet? {
-        if let recognizer = recognizer {
+        if let recognizer {
             return try? recognizer.getATN().getExpectedTokens(offendingState, ctx!)
         }
 

@@ -53,7 +53,7 @@ public class InterpreterRuleContext: ParserRuleContext {
     /// Return _null_ if `ctx` is null.
     ///
     public static func fromParserRuleContext(_ ctx: ParserRuleContext?) -> InterpreterRuleContext? {
-        guard let ctx = ctx else {
+        guard let ctx else {
              return nil
         }
         let dup: InterpreterRuleContext = InterpreterRuleContext()

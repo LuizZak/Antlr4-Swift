@@ -250,7 +250,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
         if uniqueAlt != ATN.INVALID_ALT_NUMBER {
             buf += ",uniqueAlt=\(uniqueAlt)"
         }
-        if let conflictingAlts = conflictingAlts {
+        if let conflictingAlts {
             buf += ",conflictingAlts=\(conflictingAlts)"
         }
         if dipsIntoOuterContext {

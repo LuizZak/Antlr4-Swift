@@ -131,7 +131,7 @@ public class CommonToken: WritableToken {
     }
 
     public func getText() -> String? {
-        if let text = text {
+        if let text {
             return text
         }
 
@@ -240,7 +240,7 @@ public class CommonToken: WritableToken {
             txt = "<no text>"
         }
         let typeString: String
-        if let r = r {
+        if let r {
             typeString = r.getVocabulary().getDisplayName(type)
         } else {
             typeString = "\(type)"

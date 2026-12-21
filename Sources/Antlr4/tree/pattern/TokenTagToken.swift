@@ -70,7 +70,7 @@ public class TokenTagToken: CommonToken {
     /// formatted with `<` and `>` delimiters.
     ///
     override public func getText() -> String {
-        if let label = label {
+        if let label {
             return "<" + label + ":" + tokenName + ">"
         }
 

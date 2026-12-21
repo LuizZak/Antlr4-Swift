@@ -349,7 +349,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     /// - SeeAlso: #addParseListener
     ///
     public func triggerEnterRuleEvent() throws {
-        if let _parseListeners = _parseListeners, let _ctx = _ctx {
+        if let _parseListeners, let _ctx {
             for listener: ParseTreeListener in _parseListeners {
                 try listener.enterEveryRule(_ctx)
                 _ctx.enterRule(listener)
@@ -364,7 +364,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     ///
     public func triggerExitRuleEvent() throws {
         // reverse order walk of listeners
-        if let _parseListeners = _parseListeners, let _ctx = _ctx {
+        if let _parseListeners, let _ctx {
             for listener in _parseListeners.reversed() {
                 _ctx.exitRule(listener)
                 try listener.exitEveryRule(_ctx)
@@ -488,7 +488,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
         _syntaxErrors += 1
         var line = -1
         var charPositionInLine = -1
-        if let offendingToken = offendingToken {
+        if let offendingToken {
             line = offendingToken.getLine()
             charPositionInLine = offendingToken.getCharPositionInLine()
         }
@@ -524,7 +524,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
         if o.getType() != Parser.EOF {
             try getInputStream()!.consume()
         }
-        guard let _ctx = _ctx else {
+        guard let _ctx else {
             return o
         }
         let hasListener = _parseListeners != nil && !_parseListeners!.isEmpty
@@ -533,7 +533,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
             if _errHandler.inErrorRecoveryMode(self) {
                 let node = createErrorNode(parent: _ctx, t: o)
                 _ctx.addErrorNode(node)
-                if let _parseListeners = _parseListeners {
+                if let _parseListeners {
                     for listener in _parseListeners {
                         listener.visitErrorNode(node)
                     }
@@ -541,7 +541,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
             } else {
                 let node = createTerminalNode(parent: _ctx, t: o)
                 _ctx.addChild(node)
-                if let _parseListeners = _parseListeners {
+                if let _parseListeners {
                     for listener in _parseListeners {
                         listener.visitTerminal(node)
                     }
@@ -935,7 +935,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     /// For debugging and other purposes.
     public func getDFAStrings() -> [String] {
-        guard let _interp = _interp else {
+        guard let _interp else {
             return []
         }
         let vocab = getVocabulary()
@@ -946,7 +946,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
     /// For debugging and other purposes.
     public func dumpDFA() {
-        guard let _interp = _interp else {
+        guard let _interp else {
             return
         }
         var seenOne = false
@@ -1000,7 +1000,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
             removeParseListener(_tracer)
             _tracer = nil
         } else {
-            if let _tracer = _tracer {
+            if let _tracer {
                 removeParseListener(_tracer)
             } else {
                 _tracer = TraceListener(self)

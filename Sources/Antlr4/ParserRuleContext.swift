@@ -151,7 +151,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     override open func getChild(_ i: Int) -> Tree? {
-        guard let children = children, i >= 0 && i < children.count else {
+        guard let children, i >= 0 && i < children.count else {
             return nil
         }
 
@@ -159,7 +159,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     open func getChild<T: ParseTree>(_ ctxType: T.Type, i: Int) -> T? {
-        guard let children = children, i >= 0 && i < children.count else {
+        guard let children, i >= 0 && i < children.count else {
             return nil
         }
         var j = -1 // what element have we found with ctxType?
@@ -176,7 +176,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     open func getToken(_ ttype: Int, _ i: Int) -> TerminalNode? {
-        guard let children = children, i >= 0 && i < children.count else {
+        guard let children, i >= 0 && i < children.count else {
             return nil
         }
 
@@ -197,7 +197,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     open func getTokens(_ ttype: Int) -> [TerminalNode] {
-        guard let children = children else {
+        guard let children else {
             return [TerminalNode]()
         }
 
@@ -215,7 +215,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     open func getRuleContexts<T: ParserRuleContext>(_ ctxType: T.Type) -> [T] {
-        guard let children = children else {
+        guard let children else {
             return [T]()
         }
 
@@ -231,7 +231,7 @@ open class ParserRuleContext: RuleContext {
     }
 
     override open func getSourceInterval() -> Interval {
-        guard let start = start, let stop = stop else {
+        guard let start, let stop else {
              return Interval.INVALID
         }
 

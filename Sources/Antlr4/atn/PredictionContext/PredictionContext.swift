@@ -203,13 +203,13 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         _ rootIsWildcard: Bool,
         _ mergeCache: inout DoubleKeyMap<PredictionContext, PredictionContext, PredictionContext>?
     ) -> PredictionContext {
-        if let mergeCache = mergeCache {
+        if let mergeCache {
             var previous = mergeCache.get(a, b)
-            if let previous = previous {
+            if let previous {
                 return previous
             }
             previous = mergeCache.get(b, a)
-            if let previous = previous {
+            if let previous {
                 return previous
             }
         }
@@ -245,7 +245,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
                 // ax + bx = [a,b]x
                 singleParent = a.parent
             }
-            if let singleParent = singleParent {
+            if let singleParent {
                 // parents are same
                 // sort payloads and use same parent
                 var payloads = [a.returnState, b.returnState]
@@ -624,7 +624,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         _ nodes: inout [PredictionContext],
         _ visited: inout [PredictionContext: PredictionContext]
     ) {
-        guard let context = context, visited[context] == nil else {
+        guard let context, visited[context] == nil else {
             return
         }
         visited[context] = context
@@ -675,7 +675,7 @@ public class PredictionContext: Hashable, CustomStringConvertible {
                     offset += bits
                 }
 
-                if let recognizer = recognizer {
+                if let recognizer {
                     if localBuffer.count > 1 {
                         // first char is '[', if more than that this isn't the first rule
                         localBuffer += " "

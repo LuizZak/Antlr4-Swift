@@ -160,7 +160,7 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
 
     @discardableResult
     public mutating func addAll(_ set: IntSet?) -> IntSet {
-        guard let set = set else {
+        guard let set else {
             return self
         }
 
@@ -184,7 +184,7 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
     }
 
     public func complement(_ vocabulary: IntSet?) -> IntSet? {
-        guard let vocabulary = vocabulary, !vocabulary.isNil() else {
+        guard let vocabulary, !vocabulary.isNil() else {
             return nil  // nothing in common with null set
         }
         var vocabularyIS: IntervalSet
@@ -199,7 +199,7 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
     }
 
     public func subtract(_ a: IntSet?) -> IntSet {
-        guard let a = a, !a.isNil() else {
+        guard let a, !a.isNil() else {
             return IntervalSet(self)
         }
         if let a = a as? IntervalSet {
@@ -217,13 +217,13 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
     /// `null`, it is treated as though it was an empty set.
     ///
     public func subtract(_ left: IntervalSet?, _ right: IntervalSet?) -> IntervalSet {
-        guard let left = left, !left.isNil() else {
+        guard let left, !left.isNil() else {
             return IntervalSet()
         }
 
         var result = IntervalSet(left)
 
-        guard let right = right, !right.isNil() else {
+        guard let right, !right.isNil() else {
             // right set has no elements; just return the copy of the current set
             return result
         }
@@ -255,8 +255,8 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
                 afterCurrent = Interval(rightInterval.b + 1, resultInterval.b)
             }
 
-            if let beforeCurrent = beforeCurrent {
-                if let afterCurrent = afterCurrent {
+            if let beforeCurrent {
+                if let afterCurrent {
                     // split the current interval into two
                     result.intervals[resultI] = beforeCurrent
                     result.intervals.insert(afterCurrent, at: resultI + 1)
@@ -269,7 +269,7 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
                     resultI += 1
                     continue
                 }
-            } else if let afterCurrent = afterCurrent {
+            } else if let afterCurrent {
                 // replace the current interval
                 result.intervals[resultI] = afterCurrent
                 rightI += 1

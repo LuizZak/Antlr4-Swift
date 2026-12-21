@@ -157,7 +157,7 @@ public class ATNConfig: Hashable, CustomStringConvertible {
         if showAlt {
             buf += ",\(alt)"
         }
-        if let context = context {
+        if let context {
             buf += ",[\(context)]"
         }
         if !(semanticContext is SemanticContext.Empty) {

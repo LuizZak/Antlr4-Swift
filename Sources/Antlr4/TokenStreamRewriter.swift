@@ -124,7 +124,7 @@ public class TokenStreamRewriter {
 
     public class InsertBeforeOp: RewriteOperation {
         override public func execute(_ buf: inout String) throws -> Int {
-            if let text = text {
+            if let text {
                 buf.append(text)
             }
             let token = try tokens.get(index)
@@ -151,7 +151,7 @@ public class TokenStreamRewriter {
         }
 
         override public func execute(_ buf: inout String) -> Int {
-            if let text = text {
+            if let text {
                 buf += text
             }
             return lastIndex + 1
@@ -160,7 +160,7 @@ public class TokenStreamRewriter {
         override public var description: String {
             let token = try! tokens.get(index)
             let lastToken = try! tokens.get(lastIndex)
-            if let text = text {
+            if let text {
                 return "<ReplaceOp@\(token)..\(lastToken):\"\(text)\">"
             }
             return "<DeleteOp@\(token)..\(lastToken)>"
@@ -585,7 +585,7 @@ public class TokenStreamRewriter {
             let op = indexToOp[i]
             indexToOp.removeValue(forKey: i)  // remove so any left have index size-1
             let t = try tokens.get(i)
-            if let op = op {
+            if let op {
                 i = try op.execute(&buf) // execute operation and skip
             } else {
                 // no operation at that index, just dump token

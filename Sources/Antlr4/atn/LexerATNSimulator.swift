@@ -380,7 +380,7 @@ open class LexerATNSimulator: ATNSimulator {
         self.line = line
         self.charPositionInLine = charPos
         //TODO: CHECK
-        if let lexerActionExecutor = lexerActionExecutor, let recog = recog {
+        if let lexerActionExecutor, let recog {
             try lexerActionExecutor.execute(recog, input, startIndex)
         }
     }
@@ -434,7 +434,7 @@ open class LexerATNSimulator: ATNSimulator {
 
         if config.state is RuleStopState {
             if LexerATNSimulator.debug {
-                if let recog = recog {
+                if let recog {
                     print("closure at \(recog.getRuleNames()[config.state.ruleIndex!]) rule stop \(config)\n")
                 } else {
                     print("closure at rule stop \(config)\n")
@@ -605,7 +605,7 @@ open class LexerATNSimulator: ATNSimulator {
     ///
     final func evaluatePredicate(_ input: CharStream, _ ruleIndex: Int, _ predIndex: Int, _ speculative: Bool) throws -> Bool {
         // assume true if no recognizer was provided
-        guard let recog = recog else {
+        guard let recog else {
             return true
         }
         if !speculative {

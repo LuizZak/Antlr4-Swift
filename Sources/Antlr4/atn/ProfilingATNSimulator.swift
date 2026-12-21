@@ -163,7 +163,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
     }
 
     override internal func reportAttemptingFullContext(_ dfa: DFA, _ conflictingAlts: BitSet?, _ configs: ATNConfigSet, _ startIndex: Int, _ stopIndex: Int) {
-        if let conflictingAlts = conflictingAlts {
+        if let conflictingAlts {
             conflictingAltResolvedBySLL = conflictingAlts.firstSetBit()
         } else {
             let configAlts = configs.getAlts()
@@ -192,7 +192,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         _ configs: ATNConfigSet
     ) {
         var prediction: Int
-        if let ambigAlts = ambigAlts {
+        if let ambigAlts {
             prediction = ambigAlts.firstSetBit()
         } else {
             let configAlts = configs.getAlts()

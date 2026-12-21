@@ -712,7 +712,7 @@ open class ParserATNSimulator: ATNSimulator {
                 }
             }
         }
-        if let reach = reach {
+        if let reach {
             // If the configuration set uniquely predicts an alternative,
             // without conflict, then we know that it's a full LL decision
             // not SLL.
@@ -895,7 +895,7 @@ open class ParserATNSimulator: ATNSimulator {
         /// multiple alternatives are viable.
         ///
         if var reach = reach {
-            if let skippedStopStates = skippedStopStates, (!fullCtx || !PredictionMode.hasConfigInRuleStopState(reach)) {
+            if let skippedStopStates, (!fullCtx || !PredictionMode.hasConfigInRuleStopState(reach)) {
                 assert(!skippedStopStates.isEmpty, "Expected: !skippedStopStates.isEmpty()")
                 for c in skippedStopStates {
                     reach.add(c, &mergeCache)
@@ -1155,7 +1155,7 @@ open class ParserATNSimulator: ATNSimulator {
             // unpredicated is indicated by SemanticContext.Empty.Instance
             assert(pred != nil, "Expected: pred!=null")
 
-            if let ambigAlts = ambigAlts, ambigAlts.get(i) {
+            if let ambigAlts, ambigAlts.get(i) {
                 pairs.append(DFAState.PredPrediction(pred!, i))
             }
             if !(pred is SemanticContext.Empty) {
@@ -1442,7 +1442,7 @@ open class ParserATNSimulator: ATNSimulator {
             let t = p.transition(i)
             let continueCollecting = !(t is ActionTransition) && collectPredicates
             let c = try getEpsilonTarget(config, t, continueCollecting, depth == 0, fullCtx, treatEofAsEpsilon)
-            if let c = c {
+            if let c {
                 var newDepth = depth
                 if config.state is RuleStopState {
                     assert(!fullCtx, "Expected: !fullCtx")
@@ -1451,7 +1451,7 @@ open class ParserATNSimulator: ATNSimulator {
                     // track how far we dip into outer context.  Might
                     // come in handy and we avoid evaluating context dependent
                     // preds if this is > 0.
-                    if let _dfa = _dfa, _dfa.isPrecedenceDfa() {
+                    if let _dfa, _dfa.isPrecedenceDfa() {
                         let outermostPrecedenceReturn: Int = (t as! EpsilonTransition).outermostPrecedenceReturn()
                         if outermostPrecedenceReturn == _dfa.atnStartState.ruleIndex {
                             c.setPrecedenceFilterSuppressed(true)

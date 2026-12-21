@@ -75,7 +75,7 @@ public class ArrayPredictionContext: PredictionContext {
         let length = parents.count
         var uniqueParents: [PredictionContext: PredictionContext] = [:]
         for p in parents {
-            if let parent: PredictionContext = p {
+            if let parent = p {
                 // if !uniqueParents.keys.contains(parent) {
                 if uniqueParents[parent] == nil {
                     uniqueParents[parent] = parent  // don't replace
@@ -84,7 +84,7 @@ public class ArrayPredictionContext: PredictionContext {
         }
 
         for p in 0..<length {
-            if let parent: PredictionContext = parents[p] {
+            if let parent = parents[p] {
                 parents[p] = uniqueParents[parent]
             }
         }

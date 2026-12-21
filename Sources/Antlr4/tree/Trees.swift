@@ -49,7 +49,7 @@ public enum Trees {
     }
 
     public static func getNodeText(_ t: Tree, _ ruleNames: [String]?) -> String {
-        if let ruleNames = ruleNames {
+        if let ruleNames {
             if let ruleNode = t as? RuleNode {
                 let ruleIndex: Int = ruleNode.getRuleContext().getRuleIndex()
                 let ruleName: String = ruleNames[ruleIndex]

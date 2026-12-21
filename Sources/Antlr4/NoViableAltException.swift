@@ -45,7 +45,7 @@ public class NoViableAltException: RecognitionException {
 
         super.init(recognizer, input, ctx)
 
-        if let offendingToken = offendingToken {
+        if let offendingToken {
             setOffendingToken(offendingToken)
         }
     }

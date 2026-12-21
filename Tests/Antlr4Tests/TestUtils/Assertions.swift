@@ -12,7 +12,7 @@ func assertUnwrap<T>(
     _ message: Comment? = nil,
     sourceLocation: SourceLocation = #_sourceLocation
 ) throws -> T {
-    if let value = value {
+    if let value {
         return value
     }
 
