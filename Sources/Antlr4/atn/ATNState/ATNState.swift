@@ -171,10 +171,6 @@ public class ATNState: Hashable, CustomStringConvertible {
         transitions[i]
     }
 
-    public final func setTransition(_ i: Int, _ e: Transition) {
-        transitions[i] = e
-    }
-
     public final func removeTransition(_ index: Int) -> Transition {
         transitions.remove(at: index)
     }
@@ -185,10 +181,6 @@ public class ATNState: Hashable, CustomStringConvertible {
 
     public final func onlyHasEpsilonTransitions() -> Bool {
         epsilonOnlyTransitions
-    }
-
-    public final func setRuleIndex(_ ruleIndex: Int) {
-        self.ruleIndex = ruleIndex
     }
 
     public static func == (lhs: ATNState, rhs: ATNState) -> Bool {
