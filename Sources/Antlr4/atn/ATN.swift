@@ -4,7 +4,7 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-public class ATN {
+public final class ATN {
     public static let INVALID_ALT_NUMBER = 0
 
     public private(set) final var states = [ATNState?]()
