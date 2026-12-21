@@ -278,8 +278,7 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
         } else {
             do {
                 input = try tokens.getText(e.getStartToken(), e.getOffendingToken())
-            }
-            catch {
+            } catch {
                 input = "<unknown>"
             }
         }

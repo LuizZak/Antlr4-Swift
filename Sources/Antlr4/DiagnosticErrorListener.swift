@@ -135,8 +135,7 @@ public class DiagnosticErrorListener: BaseErrorListener {
 fileprivate func getTextInInterval(_ recognizer: Parser, _ startIndex: Int, _ stopIndex: Int) -> String {
     do {
         return try recognizer.getTokenStream()?.getText(Interval.of(startIndex, stopIndex)) ?? "<unknown>"
-    }
-    catch {
+    } catch {
         return "<unknown>"
     }
 }

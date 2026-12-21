@@ -155,8 +155,7 @@ public class ParserInterpreter: Parser {
             default:
                 do {
                     try self.visitState(p)
-                }
-                 catch ANTLRException.recognition(let e) {
+                } catch ANTLRException.recognition(let e) {
                     setState(self.atn.ruleToStopState[p.ruleIndex!].stateNumber)
                     getContext()!.exception = e
                     getErrorHandler().reportError(self, e)

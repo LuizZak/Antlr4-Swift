@@ -4,51 +4,14 @@
  */
 
 /// A set of utility routines useful for all kinds of ANTLR trees.
-public class Trees {
-    /*
-    public class func getPS(t: Tree, _ ruleNames: Array<String>,
-    _ fontName: String, _ fontSize: Int) -> String {
-    let psgen: TreePostScriptGenerator =
-    TreePostScriptGenerator(ruleNames, t, fontName, fontSize)
-    return psgen.getPS()
-    }
-
-    public class func getPS(t: Tree, _ ruleNames: Array<String>) -> String {
-    return getPS(t, ruleNames, "Helvetica", 11)
-    }
-    //TODO: write to file
-
-    public class func writePS(t: Tree, _ ruleNames: Array<String>,
-    _ fileName: String,
-    _ fontName: String, _ fontSize: Int)
-    throws {
-    var ps: String = getPS(t, ruleNames, fontName, fontSize)
-    var f: FileWriter = FileWriter(fileName)
-    var bw: BufferedWriter = BufferedWriter(f)
-    try {
-    bw.write(ps)
-    }
-    defer {
-    bw.close()
-    }
-    }
-
-    public class func writePS(t: Tree, _ ruleNames: Array<String>, _ fileName: String)
-    throws {
-    writePS(t, ruleNames, fileName, "Helvetica", 11)
-    }
-    */
-
-    private init() {
-    }
-
+public enum Trees {
     /// Print out a whole tree in LISP form. `getNodeText` is used on the
     /// node payloads to get the text for the nodes.  Detect
     /// parse trees and extract data appropriately.
     ///
     public static func toStringTree(_ t: Tree) -> String {
-        let rulsName: Array<String>? = nil
-        return toStringTree(t, rulsName)
+        let ruleName: Array<String>? = nil
+        return toStringTree(t, ruleName)
     }
 
     /// Print out a whole tree in LISP form. `getNodeText` is used on the

@@ -60,7 +60,6 @@
 /// `setDelimiters`. You must escape both start and stop strings
 /// `\<` and `\>`.
 ///
-
 public class ParseTreePatternMatcher {
     ///
     /// This is the backing field for `getLexer()`.

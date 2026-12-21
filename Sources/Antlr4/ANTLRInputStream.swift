@@ -74,10 +74,8 @@ public class ANTLRInputStream: CharStream {
             throw ANTLRError.illegalState(msg: "cannot consume EOF")
         }
 
-        // print("prev p="+p+", c="+(char)data[p]);
         if p < n {
             p += 1
-            //print("p moves to "+p+" (c='"+(char)data[p]+"')");
         }
     }
 
@@ -94,11 +92,8 @@ public class ANTLRInputStream: CharStream {
         }
 
         if (p + i - 1) >= n {
-            //print("char LA("+i+")=EOF; p="+p);
             return ANTLRInputStream.EOF
         }
-        //print("char LA("+i+")="+(char)data[p+i-1]+"; p="+p);
-        //print("LA("+i+"); p="+p+" n="+n+" data.length="+data.length);
         return Int(data[p + i - 1].value)
     }
 
@@ -159,7 +154,7 @@ public class ANTLRInputStream: CharStream {
     }
 
     public func getSourceName() -> String {
-        return name ?? ANTLRInputStream.UNKNOWN_SOURCE_NAME
+        name ?? ANTLRInputStream.UNKNOWN_SOURCE_NAME
     }
 
     public func toString() -> String {

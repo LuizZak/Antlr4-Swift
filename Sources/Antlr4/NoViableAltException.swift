@@ -10,7 +10,6 @@
 ///
 public class NoViableAltException: RecognitionException {
     /// Which configurations did we try at input.index() that couldn't match input.LT(1)?
-
     private let deadEndConfigs: ATNConfigSet?
 
     /// The token object at the start index; the input stream might

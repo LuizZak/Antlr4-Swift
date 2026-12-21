@@ -154,8 +154,7 @@ open class Lexer: Recognizer<LexerATNSimulator>, TokenSource {
                     var ttype: Int
                     do {
                         ttype = try getInterpreter().match(_input, _mode)
-                    }
-                    catch  ANTLRException.recognition(let e) {
+                    } catch  ANTLRException.recognition(let e) {
                         notifyListeners(e as! LexerNoViableAltException, recognizer: self)
                         try recover(e as! LexerNoViableAltException)
                         ttype = Lexer.SKIP
@@ -393,8 +392,7 @@ open class Lexer: Recognizer<LexerATNSimulator>, TokenSource {
         let text: String
         do {
             text = try _input!.getText(Interval.of(_tokenStartCharIndex, _input!.index()))
-        }
-        catch {
+        } catch {
             text = "<unknown>"
         }
         let msg = "token recognition error at: '\(getErrorDisplay(text))'"

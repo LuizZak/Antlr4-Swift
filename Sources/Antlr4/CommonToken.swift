@@ -38,7 +38,6 @@ public class CommonToken: WritableToken {
     /// the same source and input stream share a reference to the same
     /// `misc.Pair` containing these values.
     ///
-
     internal let source: TokenSourceAndStream
 
     ///
@@ -141,8 +140,7 @@ public class CommonToken: WritableToken {
             if start < n && stop < n {
                 do {
                     return try input.getText(Interval.of(start, stop))
-                }
-                catch {
+                } catch {
                     return nil
                 }
             } else {
