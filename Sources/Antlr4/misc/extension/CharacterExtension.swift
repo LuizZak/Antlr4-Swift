@@ -19,26 +19,6 @@ extension Character {
         Int(String(self)) ?? 0
     }
 
-    public init(integerLiteral value: IntegerLiteralType) {
-        self = Character(UnicodeScalar(value)!)
-    }
-
-    var utf8Value: UInt8 {
-        for s in String(self).utf8 {
-            return s
-        }
-
-        return 0
-    }
-
-    var utf16Value: UInt16 {
-        for s in String(self).utf16 {
-            return s
-        }
-
-        return 0
-    }
-
     //char ->  int
     var unicodeValue: Int {
         Int(String(self).unicodeScalars.first?.value ?? 0)
@@ -48,9 +28,14 @@ extension Character {
         let c: Character = "\u{10FFFF}"
         return c.unicodeValue
     }
+
     public static var MIN_VALUE: Int {
         let c: Character = "\u{0000}"
         return c.unicodeValue
+    }
+
+    public init(integerLiteral value: IntegerLiteralType) {
+        self = Character(UnicodeScalar(value)!)
     }
 
     public static func isJavaIdentifierStart(_ char: Int) -> Bool {
