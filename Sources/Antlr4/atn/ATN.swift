@@ -4,27 +4,27 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-public final class ATN {
+public struct ATN {
     public static let INVALID_ALT_NUMBER = 0
 
-    public private(set) final var states = [ATNState?]()
+    public private(set) var states = [ATNState?]()
 
     ///
     /// Each subrule/rule is a decision point and we must track them so we
     /// can go back later and build DFA predictors for them.  This includes
     /// all the rules, subrules, optional blocks, ()+, ()* etc...
     ///
-    public private(set) final var decisionToState = [DecisionState]()
+    public private(set) var decisionToState = [DecisionState]()
 
     ///
     /// Maps from rule index to starting state number.
     ///
-    public internal(set) final var ruleToStartState: [RuleStartState] = []
+    public internal(set) var ruleToStartState: [RuleStartState] = []
 
     ///
     /// Maps from rule index to stop state number.
     ///
-    public internal(set) final var ruleToStopState: [RuleStopState] = []
+    public internal(set) var ruleToStopState: [RuleStopState] = []
 
     ///
     /// The type of the ATN.
@@ -42,15 +42,15 @@ public final class ATN {
     /// type if the `ATNDeserializationOptions.generateRuleBypassTransitions`
     /// deserialization option was specified; otherwise, this is `null`.
     ///
-    public internal(set) final var ruleToTokenType: [Int] = []
+    public internal(set) var ruleToTokenType: [Int] = []
 
     ///
     /// For lexer ATNs, this is an array of `atn.LexerAction` objects which may
     /// be referenced by action transitions in the ATN.
     ///
-    public internal(set) final var lexerActions: [LexerAction] = []
+    public internal(set) var lexerActions: [LexerAction] = []
 
-    public private(set) final var modeToStartState = [TokensStartState]()
+    public private(set) var modeToStartState = [TokensStartState]()
 
     ///
     /// Used for runtime deserialization of ATNs from strings
@@ -86,7 +86,7 @@ public final class ATN {
         return intervalSet
     }
 
-    public func addState(_ state: ATNState?) {
+    public mutating func addState(_ state: ATNState?) {
         if let state {
             state.stateNumber = states.count
         }
@@ -94,11 +94,11 @@ public final class ATN {
         states.append(state)
     }
 
-    public func removeState(_ state: ATNState) {
+    public mutating func removeState(_ state: ATNState) {
         states[state.stateNumber] = nil // just free mem, don't shift states in list
     }
     @discardableResult
-    public func defineDecisionState(_ s: DecisionState) -> Int {
+    public mutating func defineDecisionState(_ s: DecisionState) -> Int {
         decisionToState.append(s)
         s.decision = decisionToState.count - 1
 
@@ -168,11 +168,11 @@ public final class ATN {
         return expected
     }
 
-    internal final func appendDecisionToState(_ state: DecisionState) {
+    internal mutating func appendDecisionToState(_ state: DecisionState) {
         decisionToState.append(state)
     }
 
-    internal final func appendModeToStartState(_ state: TokensStartState) {
+    internal mutating func appendModeToStartState(_ state: TokensStartState) {
         modeToStartState.append(state)
     }
 }

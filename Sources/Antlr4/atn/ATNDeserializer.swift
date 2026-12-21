@@ -29,7 +29,7 @@ public class ATNDeserializer {
         p += 1
         let maxTokenType = data[p]
         p += 1
-        let atn = ATN(grammarType, maxTokenType)
+        var atn = ATN(grammarType, maxTokenType)
 
         //
         // STATES
@@ -112,7 +112,7 @@ public class ATNDeserializer {
             atn.ruleToTokenType = ruleToTokenType
         }
 
-        fillRuleToStopState(atn)
+        fillRuleToStopState(&atn)
 
         //
         // MODES
@@ -189,7 +189,7 @@ public class ATNDeserializer {
             atn.lexerActions = lexerActions
         }
 
-        try finalizeATN(atn)
+        try finalizeATN(&atn)
         return atn
     }
 
@@ -221,7 +221,7 @@ public class ATNDeserializer {
         }
     }
 
-    private func fillRuleToStopState(_ atn: ATN) {
+    private func fillRuleToStopState(_ atn: inout ATN) {
         let nrules = atn.ruleToStartState.count
         atn.ruleToStopState = [RuleStopState](repeating: RuleStopState(), count: nrules)
 
@@ -293,13 +293,13 @@ public class ATNDeserializer {
         }
     }
 
-    private func finalizeATN(_ atn: ATN) throws {
+    private func finalizeATN(_ atn: inout ATN) throws {
         markPrecedenceDecisions(atn)
         if deserializationOptions.verifyATN {
             try verifyATN(atn)
         }
         if deserializationOptions.generateRuleBypassTransitions && atn.grammarType == ATNType.parser {
-            try generateRuleBypassTransitions(atn)
+            try generateRuleBypassTransitions(&atn)
 
             if deserializationOptions.verifyATN {
                 // reverify after modification
@@ -332,7 +332,7 @@ public class ATNDeserializer {
         }
     }
 
-    private func generateRuleBypassTransitions(_ atn: ATN) throws {
+    private func generateRuleBypassTransitions(_ atn: inout ATN) throws {
         let length = atn.ruleToStartState.count
         atn.ruleToTokenType = (0..<length).map { atn.maxTokenType + $0 + 1 }
 
