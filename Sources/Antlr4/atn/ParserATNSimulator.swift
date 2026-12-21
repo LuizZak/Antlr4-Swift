@@ -310,7 +310,6 @@ open class ParserATNSimulator: ATNSimulator {
         _ decision: Int,
         _ outerContext: ParserRuleContext?
     ) throws -> Int {
-        var outerContext = outerContext
         if debug || debug_list_atn_decisions {
             var debugInfo = "adaptivePredict decision \(decision) "
             debugInfo += "exec LA(1)==\(try getLookaheadName(input)) "
@@ -344,18 +343,15 @@ open class ParserATNSimulator: ATNSimulator {
 
             if s0 == nil {
                 //BIG BUG
-                if outerContext == nil {
-                    outerContext = ParserRuleContext.EMPTY
-                }
                 if debug || debug_list_atn_decisions {
                     var debugInfo = "predictATN decision \(dfa.decision) "
                     debugInfo += "exec LA(1)==\(try getLookaheadName(input)), "
-                    debugInfo += "outerContext=\(outerContext!.toString(parser))"
+                    debugInfo += "outerContext=\(outerContext?.toString(parser) ?? "<nil>")"
                     print(debugInfo)
                 }
 
                 let fullCtx = false
-                var s0_closure = try computeStartState(dfa.atnStartState, ParserRuleContext.EMPTY, fullCtx)
+                var s0_closure = try computeStartState(dfa.atnStartState, nil, fullCtx)
 
                 if dfa.isPrecedenceDfa() {
                     ///
@@ -376,7 +372,7 @@ open class ParserATNSimulator: ATNSimulator {
                 }
             }
 
-            let alt = try execATN(dfa, s0!, input, index, outerContext!)
+            let alt = try execATN(dfa, s0!, input, index, outerContext)
             if debug {
                 print("DFA after predictATN: \(dfa.toString(parser.getVocabulary()))")
             }
@@ -424,7 +420,7 @@ open class ParserATNSimulator: ATNSimulator {
         _ s0: DFAState,
         _ input: TokenStream,
         _ startIndex: Int,
-        _ outerContext: ParserRuleContext
+        _ outerContext: ParserRuleContext?
     ) throws -> Int {
         if debug || debug_list_atn_decisions {
             try print("execATN decision \(dfa.decision) exec LA(1)==\(getLookaheadName(input)) line \(input.LT(1)!.getLine()):\(input.LT(1)!.getCharPositionInLine())")
@@ -495,14 +491,19 @@ open class ParserATNSimulator: ATNSimulator {
                 }
 
                 if dfa_debug {
-                    print("ctx sensitive state \(outerContext) in \(D)")
+                    print("ctx sensitive state \(outerContext?.description ?? "<empty>") in \(D)")
                 }
                 let fullCtx = true
                 let s0_closure = try computeStartState(dfa.atnStartState, outerContext, fullCtx)
                 reportAttemptingFullContext(dfa, conflictingAlts, D.configs, startIndex, input.index())
-                let alt = try execATNWithFullContext(dfa, D, s0_closure,
-                    input, startIndex,
-                    outerContext)
+                let alt = try execATNWithFullContext(
+                    dfa,
+                    D,
+                    s0_closure,
+                    input,
+                    startIndex,
+                    outerContext
+                )
                 return alt
             }
 
@@ -637,7 +638,7 @@ open class ParserATNSimulator: ATNSimulator {
         _ s0: ATNConfigSet,
         _ input: TokenStream,
         _ startIndex: Int,
-        _ outerContext: ParserRuleContext
+        _ outerContext: ParserRuleContext?
     ) throws -> Int {
         if debug || debug_list_atn_decisions {
             print("execATNWithFullContext \(s0)")
@@ -935,7 +936,7 @@ open class ParserATNSimulator: ATNSimulator {
         configs.removeAllConfigsNotInRuleStopState(&mergeCache,lookToEndOfRule,atn)
     }
 
-    final func computeStartState(_ p: ATNState, _ ctx: RuleContext, _ fullCtx: Bool) throws -> ATNConfigSet {
+    final func computeStartState(_ p: ATNState, _ ctx: RuleContext?, _ fullCtx: Bool) throws -> ATNConfigSet {
         let initialContext = PredictionContext.fromRuleContext(atn, ctx)
         var configs = ATNConfigSet(fullCtx)
         let length = p.getNumberOfTransitions()
@@ -1211,7 +1212,7 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     final internal func getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule(
         _ configs: ATNConfigSet,
-        _ outerContext: ParserRuleContext
+        _ outerContext: ParserRuleContext?
     ) throws -> Int {
         let (semValidConfigs, semInvalidConfigs) = try splitAccordingToSemanticValidity(configs, outerContext)
         var alt = getAltThatFinishedDecisionEntryRule(semValidConfigs)
@@ -1246,7 +1247,7 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     final internal func splitAccordingToSemanticValidity(
         _ configs: ATNConfigSet,
-        _ outerContext: ParserRuleContext
+        _ outerContext: ParserRuleContext?
     ) throws -> (ATNConfigSet, ATNConfigSet) {
         try configs.splitAccordingToSemanticValidity(outerContext, evalSemanticContext)
     }
@@ -1260,7 +1261,7 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     final internal func evalSemanticContext(
         _ predPredictions: [DFAState.PredPrediction],
-        _ outerContext: ParserRuleContext,
+        _ outerContext: ParserRuleContext?,
         _ complete: Bool
     ) throws -> BitSet {
         var predictions = BitSet()
@@ -1321,7 +1322,7 @@ open class ParserATNSimulator: ATNSimulator {
     ///
     /// - since: 4.3
     ///
-    internal func evalSemanticContext(_ pred: SemanticContext, _ parserCallStack: ParserRuleContext, _ alt: Int, _ fullCtx: Bool) throws -> Bool {
+    internal func evalSemanticContext(_ pred: SemanticContext, _ parserCallStack: ParserRuleContext?, _ alt: Int, _ fullCtx: Bool) throws -> Bool {
         try pred.eval(parser, parserCallStack)
     }
 
@@ -1930,7 +1931,7 @@ open class ParserATNSimulator: ATNSimulator {
 
     final func noViableAlt(
         _ input: TokenStream,
-        _ outerContext: ParserRuleContext,
+        _ outerContext: ParserRuleContext?,
         _ configs: ATNConfigSet,
         _ startIndex: Int
     ) -> NoViableAltException {

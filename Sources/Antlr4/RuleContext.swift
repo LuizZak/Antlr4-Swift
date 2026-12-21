@@ -181,11 +181,11 @@ open class RuleContext: RuleNode {
     }
 
     open var debugDescription: String {
-         description
+        description
     }
 
     public final func toString<T>(_ recog: Recognizer<T>) -> String {
-        toString(recog, ParserRuleContext.EMPTY)
+        toString(recog, nil)
     }
 
     public final func toString(_ ruleNames: [String]) -> String {
@@ -193,7 +193,7 @@ open class RuleContext: RuleNode {
     }
 
     // recog null unless ParserRuleContext, in which case we use subclass toString(...)
-    open func toString<T>(_ recog: Recognizer<T>?, _ stop: RuleContext) -> String {
+    open func toString<T>(_ recog: Recognizer<T>?, _ stop: RuleContext?) -> String {
         let ruleNames = recog?.getRuleNames()
         return toString(ruleNames, stop)
     }

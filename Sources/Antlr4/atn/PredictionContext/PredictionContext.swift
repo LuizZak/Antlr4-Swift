@@ -58,18 +58,16 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     /// Return `EMPTY` if `outerContext` is empty or null.
     ///
     public static func fromRuleContext(_ atn: ATN, _ outerContext: RuleContext?) -> PredictionContext {
-        let _outerContext = outerContext ?? ParserRuleContext.EMPTY
-
         // if we are in RuleContext of start rule, s, then PredictionContext
         // is EMPTY. Nobody called us. (if we are empty, return empty)
-        if (_outerContext.parent == nil || _outerContext === ParserRuleContext.EMPTY) {
+        guard let outerContext, outerContext.parent != nil else {
             return EmptyPredictionContext.Instance
         }
 
         // If we have a parent, convert it to a PredictionContext graph
-        let parent = PredictionContext.fromRuleContext(atn, _outerContext.parent)
+        let parent = PredictionContext.fromRuleContext(atn, outerContext.parent)
 
-        let state = atn.states[_outerContext.invokingState]!
+        let state = atn.states[outerContext.invokingState]!
         let transition = state.transition(0) as! RuleTransition
         return SingletonPredictionContext.create(parent, transition.followState.stateNumber)
     }

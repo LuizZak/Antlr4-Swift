@@ -28,7 +28,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     /// prediction, so we passed in the outer context here in case of context
     /// dependent predicate evaluation.
     ///
-    public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+    public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext?) throws -> Bool {
         fatalError(#function + " must be overridden")
     }
 
@@ -94,7 +94,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             self.isCtxDependent = isCtxDependent
         }
 
-        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext?) throws -> Bool {
             let localctx = isCtxDependent ? parserCallStack : nil
             return try parser.sempred(localctx, ruleIndex, predIndex)
         }
@@ -130,7 +130,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             self.precedence = precedence
         }
 
-        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext?) throws -> Bool {
             parser.precpred(parserCallStack, precedence)
         }
 
@@ -226,7 +226,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         /// The evaluation of predicates by this context is short-circuiting, but
         /// unordered.
         ///
-        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext?) throws -> Bool {
             for opnd in opnds {
                 if try !opnd.eval(parser, parserCallStack) {
                     return false
@@ -320,7 +320,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         /// The evaluation of predicates by this context is short-circuiting, but
         /// unordered.
         ///
-        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> Bool {
+        override public func eval<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext?) throws -> Bool {
             for opnd in opnds {
                 if try opnd.eval(parser, parserCallStack) {
                     return true

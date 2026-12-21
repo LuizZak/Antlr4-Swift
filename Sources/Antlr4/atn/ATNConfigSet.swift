@@ -469,8 +469,8 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
     /// prediction, which is where predicates need to evaluate.
     ///
     public func splitAccordingToSemanticValidity(
-        _ outerContext: ParserRuleContext,
-        _ evalSemanticContext: (SemanticContext, ParserRuleContext, Int, Bool) throws -> Bool
+        _ outerContext: ParserRuleContext?,
+        _ evalSemanticContext: (SemanticContext, ParserRuleContext?, Int, Bool) throws -> Bool
     ) rethrows -> (ATNConfigSet, ATNConfigSet) {
         var succeeded = ATNConfigSet(fullCtx)
         var failed = ATNConfigSet(fullCtx)

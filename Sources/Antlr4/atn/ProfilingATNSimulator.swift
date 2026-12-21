@@ -142,7 +142,7 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         return reachConfigs
     }
 
-    override internal func evalSemanticContext(_ pred: SemanticContext, _ parserCallStack: ParserRuleContext, _ alt: Int, _ fullCtx: Bool) throws -> Bool {
+    override internal func evalSemanticContext(_ pred: SemanticContext, _ parserCallStack: ParserRuleContext?, _ alt: Int, _ fullCtx: Bool) throws -> Bool {
         let result = try super.evalSemanticContext(pred, parserCallStack, alt, fullCtx)
         if !(pred is SemanticContext.PrecedencePredicate) {
             let fullContext = _llStopIndex >= 0
