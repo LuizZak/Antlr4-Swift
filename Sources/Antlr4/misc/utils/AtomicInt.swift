@@ -3,8 +3,12 @@ import Synchronization
 public final class AtomicInt: Sendable {
     private let _storage: Atomic<Int>
 
-    init() {
-        _storage = Atomic<Int>(0)
+    convenience init() {
+        self.init(0)
+    }
+
+    init(_ value: Int) {
+        _storage = Atomic<Int>(value)
     }
 
     @discardableResult
@@ -14,5 +18,11 @@ public final class AtomicInt: Sendable {
 
     func load() -> Int {
         _storage.load(ordering: .sequentiallyConsistent)
+    }
+}
+
+extension AtomicInt: ExpressibleByIntegerLiteral {
+    public convenience init(integerLiteral value: Int) {
+        self.init(value)
     }
 }

@@ -22,8 +22,7 @@ private let bypassAltsAtnCache: MutexValue<ATN?> = .init(value: nil)
 open class Parser: Recognizer<ParserATNSimulator> {
     public static let EOF = -1
 
-    nonisolated(unsafe)
-    public static var ConsoleError = true
+    public static let ConsoleError: AtomicBool = true
 
     public class TraceListener: ParseTreeListener {
         var host: Parser

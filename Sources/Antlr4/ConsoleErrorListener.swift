@@ -33,7 +33,7 @@ public final class ConsoleErrorListener: BaseErrorListener, @unchecked Sendable 
         _ msg: String,
         _ e: AnyObject?
     ) {
-        if Parser.ConsoleError {
+        if Parser.ConsoleError.load() {
             errPrint("line \(line):\(charPositionInLine) \(msg)")
         }
     }
