@@ -18,12 +18,10 @@ public class FailedPredicateException: RecognitionException {
 	public init(_ recognizer: Parser, _ predicate: String? = nil, _ message: String? = nil) {
 		let s = recognizer.getInterpreter().atn.states[recognizer.getState()]!
 
-		let trans = s.transition(0) as! AbstractPredicateTransition
-		if let predex = trans as? PredicateTransition {
-			self.ruleIndex = predex.ruleIndex
-			self.predicateIndex = predex.predIndex
-		}
-		else {
+		if case let .predicate(ruleIndex, predIndex, _) = s.transition(0).kind {
+			self.ruleIndex = ruleIndex
+			self.predicateIndex = predIndex
+		} else {
 			self.ruleIndex = 0
 			self.predicateIndex = 0
 		}

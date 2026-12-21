@@ -154,8 +154,10 @@ public struct ATN {
 
         while let ctxWrap = ctx, ctxWrap.invokingState >= 0 && following.contains(CommonToken.EPSILON) {
             let invokingState = states[ctxWrap.invokingState]!
-            let rt = invokingState.transition(0) as! RuleTransition
-            following = nextTokens(rt.followState)
+            guard case let .rule(_, _, followState) = invokingState.transition(0).kind else {
+                throw ANTLRError.illegalState(msg: "Expected invoking state to have a rule transition @ index 0")
+            }
+            following = nextTokens(followState)
             expected.addAll(following)
             expected.remove(CommonToken.EPSILON)
             ctx = ctxWrap.parent

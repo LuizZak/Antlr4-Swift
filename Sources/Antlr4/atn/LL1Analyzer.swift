@@ -191,16 +191,17 @@ public class LL1Analyzer {
         let n = s.getNumberOfTransitions()
         for i in 0..<n {
             let t = s.transition(i)
-            if let rt = t as? RuleTransition {
-                if calledRuleStack.get(rt.target.ruleIndex!) {
+
+            if case .rule(_, _, let followState) = t.kind {
+                if calledRuleStack.get(t.target.ruleIndex!) {
                     continue
                 }
 
-                let newContext = SingletonPredictionContext.create(ctx, rt.followState.stateNumber)
-                calledRuleStack.set(rt.target.ruleIndex!)
+                let newContext = SingletonPredictionContext.create(ctx, followState.stateNumber)
+                calledRuleStack.set(t.target.ruleIndex!)
                 _LOOK(t.target, stopState, newContext, &look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
-                calledRuleStack.clear(rt.target.ruleIndex!)
-            } else if t is AbstractPredicateTransition {
+                calledRuleStack.clear(t.target.ruleIndex!)
+            } else if t.isPredicateKind || t.isPrecedenceKind {
                 if seeThruPreds {
                     _LOOK(t.target, stopState, ctx, &look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
                 } else {
@@ -208,12 +209,12 @@ public class LL1Analyzer {
                 }
             } else if t.isEpsilon() {
                 _LOOK(t.target, stopState, ctx, &look, &lookBusy, &calledRuleStack, seeThruPreds, addEOF)
-            } else if t is WildcardTransition {
+            } else if t.isWildcardKind {
                 look.addAll(IntervalSet.of(CommonToken.MIN_USER_TOKEN_TYPE, atn.maxTokenType))
             } else {
                 var set = t.labelIntervalSet()
                 if set != nil {
-                    if t is NotSetTransition {
+                    if t.isNotSetKind {
                         set = set!.complement(IntervalSet.of(CommonToken.MIN_USER_TOKEN_TYPE, atn.maxTokenType)) as? IntervalSet
                     }
                     look.addAll(set)

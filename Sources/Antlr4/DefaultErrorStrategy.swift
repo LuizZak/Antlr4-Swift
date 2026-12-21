@@ -717,8 +717,10 @@ open class DefaultErrorStrategy: ANTLRErrorStrategy {
         while let ctxWrap = ctx, ctxWrap.invokingState >= 0 {
             // compute what follows who invoked us
             let invokingState = atn.states[ctxWrap.invokingState]!
-            let rt = invokingState.transition(0) as! RuleTransition
-            let follow = atn.nextTokens(rt.followState)
+            guard case let .rule(_, _, followState) = invokingState.transition(0).kind else {
+                fatalError("Expected invoking state to have a rule transition @ index 0")
+            }
+            let follow = atn.nextTokens(followState)
             recoverSet.addAll(follow)
             ctx = ctxWrap.parent
         }

@@ -863,10 +863,12 @@ open class Parser: Recognizer<ParserATNSimulator> {
 
         while let ctxWrap = ctx, ctxWrap.invokingState >= 0 && following.contains(CommonToken.EPSILON) {
             let invokingState = atn.states[ctxWrap.invokingState]!
-            let rt = invokingState.transition(0) as! RuleTransition
-            following = atn.nextTokens(rt.followState)
-            if following.contains(symbol) {
-                return true
+
+            if case .rule(_, _, let followState) = invokingState.transition(0).kind {
+                following = atn.nextTokens(followState)
+                if following.contains(symbol) {
+                    return true
+                }
             }
 
             ctx = ctxWrap.parent as? ParserRuleContext

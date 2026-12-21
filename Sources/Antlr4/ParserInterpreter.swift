@@ -194,24 +194,22 @@ public class ParserInterpreter: Parser {
         let transition = p.transition(altNum - 1)
         switch transition.getSerializationType() {
         case Transition.EPSILON:
-            if statesNeedingLeftRecursionContext.get(p.stateNumber) &&
-                    !(transition.target is LoopEndState) {
+            if statesNeedingLeftRecursionContext.get(p.stateNumber) && !(transition.target is LoopEndState) {
                 // We are at the start of a left recursive rule's (...)* loop
                 // but it's not the exit branch of loop.
                 let ctx: InterpreterRuleContext = InterpreterRuleContext(
-                _parentContextStack.last!.0, //peek()
-                        _parentContextStack.last!.1, //peek()
+                    _parentContextStack.last!.0, //peek()
+                    _parentContextStack.last!.1, //peek()
+                    _ctx!.getRuleIndex()
+                )
 
-                        _ctx!.getRuleIndex())
-                try    pushNewRecursionContext(ctx, atn.ruleToStartState[p.ruleIndex!].stateNumber, _ctx!.getRuleIndex())
+                try pushNewRecursionContext(ctx, atn.ruleToStartState[p.ruleIndex!].stateNumber, _ctx!.getRuleIndex())
             }
 
-            break
-
         case Transition.ATOM:
-            try match((transition as! AtomTransition).label)
-
-            break
+            if case .atom(let label) = transition.kind  {
+                try match(label)
+            }
 
         case Transition.RANGE: fallthrough
         case Transition.SET: fallthrough
@@ -221,19 +219,17 @@ public class ParserInterpreter: Parser {
             }
             try matchWildcard()
 
-            break
-
         case Transition.WILDCARD:
             try matchWildcard()
-
-            break
 
         case Transition.RULE:
             let ruleStartState = transition.target as! RuleStartState
             let ruleIndex = ruleStartState.ruleIndex!
             let ctx = InterpreterRuleContext(_ctx, p.stateNumber, ruleIndex)
             if ruleStartState.isPrecedenceRule {
-                try enterRecursionRule(ctx, ruleStartState.stateNumber, ruleIndex, (transition as! RuleTransition).precedence)
+                if case .rule(_, let precedence, _) = transition.kind {
+                    try enterRecursionRule(ctx, ruleStartState.stateNumber, ruleIndex, precedence)
+                }
             } else {
                 try enterRule(ctx, transition.target.stateNumber, ruleIndex)
             }
@@ -241,25 +237,23 @@ public class ParserInterpreter: Parser {
             break
 
         case Transition.PREDICATE:
-            let predicateTransition = transition as! PredicateTransition
-            if try !sempred(_ctx!, predicateTransition.ruleIndex, predicateTransition.predIndex) {
-                throw ANTLRException.recognition(e: FailedPredicateException(self))
+            if case .predicate(let ruleIndex, let predIndex, _) = transition.kind {
+                if try !sempred(_ctx!, ruleIndex, predIndex) {
+                    throw ANTLRException.recognition(e: FailedPredicateException(self))
+                }
             }
-
-            break
 
         case Transition.ACTION:
-            let actionTransition = transition as! ActionTransition
-            try action(_ctx, actionTransition.ruleIndex, actionTransition.actionIndex)
-
-            break
-
-        case Transition.PRECEDENCE:
-            if !precpred(_ctx!, (transition as! PrecedencePredicateTransition).precedence) {
-                throw ANTLRException.recognition(e: FailedPredicateException(self, "precpred(_ctx,\((transition as! PrecedencePredicateTransition).precedence))"))
+            if case .action(let ruleIndex, let actionIndex, _) = transition.kind {
+                try action(_ctx, ruleIndex, actionIndex)
             }
 
-            break
+        case Transition.PRECEDENCE:
+            if case .precedence(let precedence) = transition.kind {
+                if !precpred(_ctx!, precedence) {
+                    throw ANTLRException.recognition(e: FailedPredicateException(self, "precpred(_ctx,\(precedence)"))
+                }
+            }
 
         default:
             throw ANTLRError.unsupportedOperation(msg: "Unrecognized ATN transition type.")
@@ -278,8 +272,9 @@ public class ParserInterpreter: Parser {
             try exitRule()
         }
 
-        let ruleTransition = atn.states[getState()]!.transition(0) as! RuleTransition
-        setState(ruleTransition.followState.stateNumber)
+        if case .rule(_, _, let followState) = atn.states[getState()]!.transition(0).kind {
+            setState(followState.stateNumber)
+        }
     }
 
     /// Override this parser interpreters normal decision-making process

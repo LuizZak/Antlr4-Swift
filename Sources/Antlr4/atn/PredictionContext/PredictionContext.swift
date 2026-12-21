@@ -68,8 +68,12 @@ public class PredictionContext: Hashable, CustomStringConvertible {
         let parent = PredictionContext.fromRuleContext(atn, outerContext.parent)
 
         let state = atn.states[outerContext.invokingState]!
-        let transition = state.transition(0) as! RuleTransition
-        return SingletonPredictionContext.create(parent, transition.followState.stateNumber)
+
+        guard case .rule(_, _, let followState) = state.transition(0).kind else {
+            fatalError("Expected rule transition")
+        }
+
+        return SingletonPredictionContext.create(parent, followState.stateNumber)
     }
 
     public func size() -> Int {

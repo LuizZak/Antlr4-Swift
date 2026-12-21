@@ -496,18 +496,16 @@ open class LexerATNSimulator: ATNSimulator {
         _ treatEofAsEpsilon: Bool
     ) throws -> LexerATNConfig? {
         var c: LexerATNConfig? = nil
-        switch t.getSerializationType() {
-        case Transition.RULE:
-            let ruleTransition = t as! RuleTransition
-            let newContext = SingletonPredictionContext.create(config.context, ruleTransition.followState.stateNumber)
-            c = LexerATNConfig(config, t.target, newContext)
-            break
 
-        case Transition.PRECEDENCE:
+        switch t.kind {
+        case .rule(_, _, let followState):
+            let newContext = SingletonPredictionContext.create(config.context, followState.stateNumber)
+            c = LexerATNConfig(config, t.target, newContext)
+
+        case .precedence:
             throw ANTLRError.unsupportedOperation(msg: "Precedence predicates are not supported in lexers.")
 
-
-        case Transition.PREDICATE:
+        case .predicate(let ruleIndex, let predIndex, _):
             ///
             /// Track traversing semantic predicates. If we traverse,
             /// we cannot add a DFA state for this "reach" computation
@@ -527,17 +525,15 @@ open class LexerATNSimulator: ATNSimulator {
             /// states reached by traversing predicates. Since this is when we
             /// test them, we cannot cash the DFA state target of ID.
             ///
-            let pt = t as! PredicateTransition
             if LexerATNSimulator.debug {
-                print("EVAL rule \(pt.ruleIndex):\(pt.predIndex)")
+                print("EVAL rule \(ruleIndex):\(predIndex)")
             }
             configs.hasSemanticContext = true
-            if try evaluatePredicate(input, pt.ruleIndex, pt.predIndex, speculative) {
+            if try evaluatePredicate(input, ruleIndex, predIndex, speculative) {
                 c = LexerATNConfig(config, t.target)
             }
-            break
 
-        case Transition.ACTION:
+        case .action(_, let actionIndex, _):
             if config.context == nil || config.context!.hasEmptyPath() {
                 // execute actions anywhere in the start rule for a token.
                 //
@@ -551,22 +547,17 @@ open class LexerATNSimulator: ATNSimulator {
                 // getEpsilonTarget to return two configurations, so
                 // additional modifications are needed before we can support
                 // the split operation.
-                let lexerActionExecutor = LexerActionExecutor.append(config.getLexerActionExecutor(), atn.lexerActions[(t as! ActionTransition).actionIndex])
+                let lexerActionExecutor = LexerActionExecutor.append(config.getLexerActionExecutor(), atn.lexerActions[actionIndex])
                 c = LexerATNConfig(config, t.target, lexerActionExecutor)
-                break
             } else {
                 // ignore actions in referenced rules
                 c = LexerATNConfig(config, t.target)
-                break
             }
 
-        case Transition.EPSILON:
+        case .epsilon:
             c = LexerATNConfig(config, t.target)
-            break
 
-        case Transition.ATOM: fallthrough
-        case Transition.RANGE: fallthrough
-        case Transition.SET:
+        case .atom, .range, .set:
             if treatEofAsEpsilon {
                 if t.matches(BufferedTokenStream.EOF, Character.MIN_VALUE, Character.MAX_VALUE) {
                     c = LexerATNConfig(config, t.target)
@@ -574,7 +565,6 @@ open class LexerATNSimulator: ATNSimulator {
                 }
             }
 
-            break
         default:
             return c
         }

@@ -81,22 +81,6 @@ public class ATNState: Hashable, CustomStringConvertible {
     public static let PLUS_LOOP_BACK: Int = 11
     public static let LOOP_END: Int = 12
 
-    public static let serializationNames: [String] = [
-        "INVALID",
-        "BASIC",
-        "RULE_START",
-        "BLOCK_START",
-        "PLUS_BLOCK_START",
-        "STAR_BLOCK_START",
-        "TOKEN_START",
-        "RULE_STOP",
-        "BLOCK_END",
-        "STAR_LOOP_BACK",
-        "STAR_LOOP_ENTRY",
-        "PLUS_LOOP_BACK",
-        "LOOP_END",
-    ]
-
     public static let INVALID_STATE_NUMBER: Int = -1
 
     public internal(set) final var stateNumber: Int = INVALID_STATE_NUMBER
@@ -116,6 +100,11 @@ public class ATNState: Hashable, CustomStringConvertible {
     ///
     public internal(set) final var nextTokenWithinRule: IntervalSet?
 
+    public var description: String {
+        //return "MyClass \(string)"
+        String(stateNumber)
+    }
+
     public init() {
     }
 
@@ -127,10 +116,6 @@ public class ATNState: Hashable, CustomStringConvertible {
         false
     }
 
-    public var description: String {
-        //return "MyClass \(string)"
-        String(stateNumber)
-    }
     public final func getTransitions() -> [Transition] {
         transitions
     }
@@ -169,6 +154,10 @@ public class ATNState: Hashable, CustomStringConvertible {
 
     public final func transition(_ i: Int) -> Transition {
         transitions[i]
+    }
+
+    public final func setTransition(_ i: Int, _ transition: Transition) {
+        transitions[i] = transition
     }
 
     public final func removeTransition(_ index: Int) -> Transition {

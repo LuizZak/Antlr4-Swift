@@ -15,7 +15,7 @@ public final class StarLoopEntryState: DecisionState {
     /// and stored for use in `atn.ParserATNSimulator` and
     /// `ParserInterpreter`.
     ///
-    /// - seealso: org.antlr.v4.runtime.dfa.DFA#isPrecedenceDfa()
+    /// - seealso: `DFA.isPrecedenceDfa()`
     ///
     internal(set) public var precedenceRuleDecision: Bool = false
 

@@ -1440,7 +1440,7 @@ open class ParserATNSimulator: ATNSimulator {
                 continue
             }
             let t = p.transition(i)
-            let continueCollecting = !(t is ActionTransition) && collectPredicates
+            let continueCollecting = !t.isActionKind && collectPredicates
             let c = try getEpsilonTarget(config, t, continueCollecting, depth == 0, fullCtx, treatEofAsEpsilon)
             if let c {
                 var newDepth = depth
@@ -1452,9 +1452,10 @@ open class ParserATNSimulator: ATNSimulator {
                     // come in handy and we avoid evaluating context dependent
                     // preds if this is > 0.
                     if let _dfa, _dfa.isPrecedenceDfa() {
-                        let outermostPrecedenceReturn: Int = (t as! EpsilonTransition).outermostPrecedenceReturn()
-                        if outermostPrecedenceReturn == _dfa.atnStartState.ruleIndex {
-                            c.setPrecedenceFilterSuppressed(true)
+                        if case .epsilon(let outermostPrecedenceReturn) = t.kind {
+                            if outermostPrecedenceReturn == _dfa.atnStartState.ruleIndex {
+                                c.setPrecedenceFilterSuppressed(true)
+                            }
                         }
                     }
 
@@ -1484,7 +1485,7 @@ open class ParserATNSimulator: ATNSimulator {
                         }
                     }
 
-                    if t is RuleTransition {
+                    if t.isRuleKind {
                         // latch when newDepth goes negative - once we step out of the entry context we can't return
                         if newDepth >= 0 {
                             newDepth += 1
@@ -1685,30 +1686,102 @@ open class ParserATNSimulator: ATNSimulator {
         _ fullCtx: Bool,
         _ treatEofAsEpsilon: Bool
     ) throws -> ATNConfig? {
-        switch t.getSerializationType() {
-        case Transition.RULE:
-            return ruleTransition(config, t as! RuleTransition)
+        switch t.kind {
+        case .rule(_, _, let followState):
+            if debug {
+                print("CALL rule \(getRuleName(t.target.ruleIndex!)), ctx=\(config.context?.description ?? "nil")")
+            }
 
-        case Transition.PRECEDENCE:
-            return try precedenceTransition(config, t as! PrecedencePredicateTransition, collectPredicates, inContext, fullCtx)
+            let returnState = followState
+            let newContext = SingletonPredictionContext.create(config.context, returnState.stateNumber)
+            return ATNConfig(config, t.target, newContext)
 
-        case Transition.PREDICATE:
-            return try predTransition(config, t as! PredicateTransition,
-                collectPredicates,
-                inContext,
-                fullCtx)
+        case .precedence(let precedence):
+            if debug {
+                print("PRED (collectPredicates=\(collectPredicates)) \(precedence)>=_p, ctx dependent=true")
+                //if ( parser != nil ) {
+                print("context surrounding pred is \(parser.getRuleInvocationStack())")
+                // }
+            }
 
-        case Transition.ACTION:
-            return actionTransition(config, t as! ActionTransition)
+            var c: ATNConfig? = nil
+            if collectPredicates && inContext {
+                let pt = SemanticContext.PrecedencePredicate(precedence)
+                if fullCtx {
+                    // In full context mode, we can evaluate predicates on-the-fly
+                    // during closure, which dramatically reduces the size of
+                    // the config sets. It also obviates the need to test predicates
+                    // later during conflict resolution.
+                    let currentPosition = _input.index()
+                    try _input.seek(_startIndex)
+                    let predSucceeds = try evalSemanticContext(pt, _outerContext, config.alt, fullCtx)
+                    try _input.seek(currentPosition)
+                    if predSucceeds {
+                        c = ATNConfig(config, t.target) // no pred context
+                    }
+                } else {
+                    let newSemCtx = SemanticContext.and(config.semanticContext, pt)
+                    c = ATNConfig(config, t.target, newSemCtx)
+                }
+            } else {
+                c = ATNConfig(config, t.target)
+            }
 
-        case Transition.EPSILON:
+            if debug {
+                print("config from pred transition=\(c?.description ?? "nil")")
+            }
+
+            return c
+
+        case .predicate(let ruleIndex, let predIndex, let isCtxDependent):
+            if debug {
+                print("PRED (collectPredicates=\(collectPredicates)) \(ruleIndex):\(predIndex), ctx dependent=\(isCtxDependent)")
+                //if ( parser != nil ) {
+                print("context surrounding pred is \(parser.getRuleInvocationStack())")
+                //}
+            }
+
+            var c: ATNConfig? = nil
+            if collectPredicates && (!isCtxDependent || (isCtxDependent && inContext)) {
+                let predicate = SemanticContext.Predicate(ruleIndex, predIndex, isCtxDependent)
+
+                if fullCtx {
+                    // In full context mode, we can evaluate predicates on-the-fly
+                    // during closure, which dramatically reduces the size of
+                    // the config sets. It also obviates the need to test predicates
+                    // later during conflict resolution.
+                    let currentPosition = _input.index()
+                    try _input.seek(_startIndex)
+                    let predSucceeds = try evalSemanticContext(predicate, _outerContext, config.alt, fullCtx)
+                    try _input.seek(currentPosition)
+                    if predSucceeds {
+                        c = ATNConfig(config, t.target) // no pred context
+                    }
+                } else {
+                    let newSemCtx = SemanticContext.and(config.semanticContext, predicate)
+                    c = ATNConfig(config, t.target, newSemCtx)
+                }
+            } else {
+                c = ATNConfig(config, t.target)
+            }
+
+            if debug {
+                print("config from pred transition=\(c?.description ?? "nil")")
+            }
+
+            return c
+
+        case .action(let ruleIndex, let actionIndex, _):
+            if debug {
+                print("ACTION edge \(ruleIndex):\(actionIndex)")
+            }
+
             return ATNConfig(config, t.target)
 
-        case Transition.ATOM: fallthrough
-        case Transition.RANGE: fallthrough
-        case Transition.SET:
-            // EOF transitions act like epsilon transitions after the first EOF
-            // transition is traversed
+        case .epsilon:
+            return ATNConfig(config, t.target)
+
+        case .atom, .range, .set:
             if treatEofAsEpsilon {
                 if t.matches(CommonToken.EOF, 0, 1) {
                     return ATNConfig(config, t.target)
@@ -1720,111 +1793,6 @@ open class ParserATNSimulator: ATNSimulator {
         default:
             return nil
         }
-    }
-
-    final func actionTransition(_ config: ATNConfig, _ t: ActionTransition) -> ATNConfig {
-        if debug {
-            print("ACTION edge \(t.ruleIndex):\(t.actionIndex)")
-        }
-
-        return ATNConfig(config, t.target)
-    }
-
-    final func precedenceTransition(
-        _ config: ATNConfig,
-        _ pt: PrecedencePredicateTransition,
-        _ collectPredicates: Bool,
-        _ inContext: Bool,
-        _ fullCtx: Bool
-    ) throws -> ATNConfig? {
-        if debug {
-            print("PRED (collectPredicates=\(collectPredicates)) \(pt.precedence)>=_p, ctx dependent=true")
-            //if ( parser != nil ) {
-            print("context surrounding pred is \(parser.getRuleInvocationStack())")
-            // }
-        }
-
-        var c: ATNConfig? = nil
-        if collectPredicates && inContext {
-            if fullCtx {
-                // In full context mode, we can evaluate predicates on-the-fly
-                // during closure, which dramatically reduces the size of
-                // the config sets. It also obviates the need to test predicates
-                // later during conflict resolution.
-                let currentPosition = _input.index()
-                try _input.seek(_startIndex)
-                let predSucceeds = try evalSemanticContext(pt.getPredicate(), _outerContext, config.alt, fullCtx)
-                try _input.seek(currentPosition)
-                if predSucceeds {
-                    c = ATNConfig(config, pt.target) // no pred context
-                }
-            } else {
-                let newSemCtx = SemanticContext.and(config.semanticContext, pt.getPredicate())
-                c = ATNConfig(config, pt.target, newSemCtx)
-            }
-        } else {
-            c = ATNConfig(config, pt.target)
-        }
-
-        if debug {
-            print("config from pred transition=\(c?.description ?? "nil")")
-        }
-
-        return c
-    }
-
-    final func predTransition(
-        _ config: ATNConfig,
-        _ pt: PredicateTransition,
-        _ collectPredicates: Bool,
-        _ inContext: Bool,
-        _ fullCtx: Bool
-    ) throws -> ATNConfig? {
-        if debug {
-            print("PRED (collectPredicates=\(collectPredicates)) \(pt.ruleIndex):\(pt.predIndex), ctx dependent=\(pt.isCtxDependent)")
-            //if ( parser != nil ) {
-            print("context surrounding pred is \(parser.getRuleInvocationStack())")
-            //}
-        }
-
-        var c: ATNConfig? = nil
-        if collectPredicates &&
-            (!pt.isCtxDependent || (pt.isCtxDependent && inContext)) {
-            if fullCtx {
-                // In full context mode, we can evaluate predicates on-the-fly
-                // during closure, which dramatically reduces the size of
-                // the config sets. It also obviates the need to test predicates
-                // later during conflict resolution.
-                let currentPosition = _input.index()
-                try _input.seek(_startIndex)
-                let predSucceeds = try evalSemanticContext(pt.getPredicate(), _outerContext, config.alt, fullCtx)
-                try _input.seek(currentPosition)
-                if predSucceeds {
-                    c = ATNConfig(config, pt.target) // no pred context
-                }
-            } else {
-                let newSemCtx = SemanticContext.and(config.semanticContext, pt.getPredicate())
-                c = ATNConfig(config, pt.target, newSemCtx)
-            }
-        } else {
-            c = ATNConfig(config, pt.target)
-        }
-
-        if debug {
-            print("config from pred transition=\(c?.description ?? "nil")")
-        }
-
-        return c
-    }
-
-    final func ruleTransition(_ config: ATNConfig, _ t: RuleTransition) -> ATNConfig {
-        if debug {
-            print("CALL rule \(getRuleName(t.target.ruleIndex!)), ctx=\(config.context?.description ?? "nil")")
-        }
-
-        let returnState = t.followState
-        let newContext = SingletonPredictionContext.create(config.context, returnState.stateNumber)
-        return ATNConfig(config, t.target, newContext)
     }
 
     ///
@@ -1917,11 +1885,18 @@ open class ParserATNSimulator: ATNSimulator {
             var trans = "no edges"
             if c.state.getNumberOfTransitions() > 0 {
                 let t = c.state.transition(0)
-                if let at = t as? AtomTransition {
-                    trans = "Atom " + getTokenName(at.label)
-                } else if let st = t as? SetTransition {
-                    let not = st is NotSetTransition
-                    trans = (not ? "~" : "") + "Set " + st.set.description
+                switch t.kind {
+                case .atom(let label):
+                    trans = "Atom " + getTokenName(label)
+
+                case .set(let set):
+                    trans = "Set " + set.description
+
+                case .notSet(let set):
+                    trans = "~Set " + set.description
+
+                default:
+                    break
                 }
             }
 

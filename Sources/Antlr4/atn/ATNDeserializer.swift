@@ -10,6 +10,7 @@ public class ATNDeserializer {
     public static let SERIALIZED_VERSION = 4
 
     private let deserializationOptions: ATNDeserializationOptions
+    private var transitionTag = 0
 
     public init(_ deserializationOptions: ATNDeserializationOptions? = nil) {
         self.deserializationOptions = deserializationOptions ?? ATNDeserializationOptions()
@@ -242,18 +243,19 @@ public class ATNDeserializer {
             let length = state.getNumberOfTransitions()
             for i in 0..<length {
                 let t = state.transition(i)
-                guard let ruleTransition = t as? RuleTransition else {
+                guard case .rule(_, let precedence, let followState) = t.kind else {
                     continue
                 }
+
                 var outermostPrecedenceReturn = -1
-                if let targetRuleIndex = ruleTransition.target.ruleIndex {
+                if let targetRuleIndex = t.target.ruleIndex {
                     if atn.ruleToStartState[targetRuleIndex].isPrecedenceRule {
-                        if ruleTransition.precedence == 0 {
+                        if precedence == 0 {
                             outermostPrecedenceReturn = targetRuleIndex
                         }
                     }
 
-                    let returnTransition = EpsilonTransition(ruleTransition.followState, outermostPrecedenceReturn)
+                    let returnTransition = Transition.epsilon(followState, _outermostPrecedenceReturnInside: outermostPrecedenceReturn)
                     atn.ruleToStopState[targetRuleIndex].addTransition(returnTransition)
                 }
             }
@@ -386,13 +388,15 @@ public class ATNDeserializer {
                     continue
                 }
 
-                for transition in state.transitions {
-                    if transition === excludeTransition! {
+                for i in 0..<state.transitions.count {
+                    var transition = state.transitions[i]
+                    if transition._tag == excludeTransition!._tag {
                         continue
                     }
 
                     if transition.target == endState {
                         transition.target = bypassStop
+                        state.setTransition(i, transition)
                     }
                 }
             }
@@ -404,13 +408,13 @@ public class ATNDeserializer {
             }
 
             // link the new states
-            atn.ruleToStartState[i].addTransition(EpsilonTransition(bypassStart))
-            bypassStop.addTransition(EpsilonTransition(endState!))
+            atn.ruleToStartState[i].addTransition(.epsilon(bypassStart))
+            bypassStop.addTransition(.epsilon(endState!))
 
             let matchState = BasicState()
             atn.addState(matchState)
-            matchState.addTransition(AtomTransition(bypassStop, atn.ruleToTokenType[i]))
-            bypassStart.addTransition(EpsilonTransition(matchState))
+            matchState.addTransition(.atom(bypassStop, label: atn.ruleToTokenType[i]))
+            bypassStart.addTransition(.epsilon(matchState))
         }
     }
 
@@ -491,35 +495,60 @@ public class ATNDeserializer {
         _ arg3: Int,
         _ sets: [IntervalSet]
     ) throws -> Transition {
+        var transition = try _edgeFactory(
+            atn,
+            type,
+            src,
+            trg,
+            arg1,
+            arg2,
+            arg3,
+            sets,
+        )
+
+        transitionTag += 1
+        transition._tag = transitionTag
+
+        return transition
+    }
+
+    internal func _edgeFactory(
+        _ atn: ATN,
+        _ type: Int,
+        _ src: Int,
+        _ trg: Int,
+        _ arg1: Int,
+        _ arg2: Int,
+        _ arg3: Int,
+        _ sets: [IntervalSet]
+    ) throws -> Transition {
         let target = atn.states[trg]!
         switch type {
-        case Transition.EPSILON: return EpsilonTransition(target)
+        case Transition.EPSILON: return .epsilon(target)
         case Transition.RANGE:
             if arg3 != 0 {
-                return RangeTransition(target, CommonToken.EOF, arg2)
+                return .range(target, CommonToken.EOF, arg2)
             } else {
-                return RangeTransition(target, arg1, arg2)
+                return .range(target, arg1, arg2)
             }
         case Transition.RULE:
-            let rt = RuleTransition(atn.states[arg1] as! RuleStartState, arg2, arg3, target)
-            return rt
+            return .rule(atn.states[arg1] as! RuleStartState, ruleIndex: arg2, precedence: arg3, followState: target)
         case Transition.PREDICATE:
-            let pt = PredicateTransition(target, arg1, arg2, arg3 != 0)
-            return pt
+            return .predicate(target, ruleIndex: arg1, predIndex: arg2, isCtxDependent: arg3 != 0)
         case Transition.PRECEDENCE:
-            return PrecedencePredicateTransition(target, arg1)
+            return .precedence(target, arg1)
         case Transition.ATOM:
             if arg3 != 0 {
-                return AtomTransition(target, CommonToken.EOF)
+                return .atom(target, label: CommonToken.EOF)
             } else {
-                return AtomTransition(target, arg1)
+                return .atom(target, label: arg1)
             }
         case Transition.ACTION:
-            return ActionTransition(target, arg1, arg2, arg3 != 0)
+            return .action(target, ruleIndex: arg1, actionIndex: arg2, isCtxDependent: arg3 != 0)
 
-        case Transition.SET: return SetTransition(target, sets[arg1])
-        case Transition.NOT_SET: return NotSetTransition(target, sets[arg1])
-        case Transition.WILDCARD: return WildcardTransition(target)
+        case Transition.SET: return .set(target, sets[arg1])
+        case Transition.NOT_SET: return .notSet(target, sets[arg1])
+        case Transition.WILDCARD: return .wildcard(target)
         default:
             throw ANTLRError.illegalState(msg: "The specified transition type is not valid.")
         }
