@@ -13,39 +13,6 @@ extension Array {
         self + addArray
     }
 
-    mutating func removeObject<T: Equatable>(_ object: T) {
-        var index: Int?
-        for (idx, objectToCompare) in self.enumerated() {
-            if let to = objectToCompare as? T {
-                if object == to {
-                    index = idx
-                }
-            }
-        }
-
-        if index != nil {
-            self.remove(at: index!)
-        }
-    }
-
-    ///
-    /// Removes the last element from self and returns it.
-    ///
-    /// :returns: The removed element
-    ///
-    mutating func pop() -> Element {
-        removeLast()
-    }
-
-    ///
-    /// Same as append.
-    ///
-    /// :param: newElement Element to append
-    ///
-    mutating func push(_ newElement: Element) {
-        append(newElement)
-    }
-
     func all(_ test: (Element) -> Bool) -> Bool {
         for item in self {
             if !test(item) {

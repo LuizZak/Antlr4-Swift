@@ -152,9 +152,8 @@ public enum Trees {
 
         let n: Int = t.getChildCount()
         for i in 0..<n {
-            //nodes.addAll(descendants(t.getChild(i)));
-            if let child = t.getChild(i) {
-                nodes.concat(descendants(child as! ParseTree))
+            if let child = t.getChild(i) as? ParseTree {
+                nodes.append(contentsOf: descendants(child))
             }
         }
         return nodes
