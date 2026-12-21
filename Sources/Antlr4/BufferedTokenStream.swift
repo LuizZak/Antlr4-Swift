@@ -412,10 +412,8 @@ public class BufferedTokenStream: TokenStream {
                 if t.getChannel() != Lexer.DEFAULT_TOKEN_CHANNEL {
                     hidden.append(t)
                 }
-            } else {
-                if t.getChannel() == channel {
-                    hidden.append(t)
-                }
+            } else if t.getChannel() == channel {
+                hidden.append(t)
             }
         }
         if hidden.isEmpty {

@@ -1006,6 +1006,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
             } else {
                 _tracer = TraceListener(self)
             }
+
             addParseListener(_tracer!)
         }
     }

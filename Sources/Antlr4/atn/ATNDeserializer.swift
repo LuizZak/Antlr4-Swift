@@ -434,13 +434,11 @@ public class ATNDeserializer {
                 if starLoopEntryState.transition(0).target is StarBlockStartState {
                     try checkCondition(starLoopEntryState.transition(1).target is LoopEndState)
                     try checkCondition(!starLoopEntryState.nonGreedy)
+                } else if starLoopEntryState.transition(0).target is LoopEndState {
+                    try checkCondition(starLoopEntryState.transition(1).target is StarBlockStartState)
+                    try checkCondition(starLoopEntryState.nonGreedy)
                 } else {
-                    if starLoopEntryState.transition(0).target is LoopEndState {
-                        try checkCondition(starLoopEntryState.transition(1).target is StarBlockStartState)
-                        try checkCondition(starLoopEntryState.nonGreedy)
-                    } else {
-                        throw ANTLRError.illegalState(msg: "IllegalStateException")
-                    }
+                    throw ANTLRError.illegalState(msg: "IllegalStateException")
                 }
             }
 

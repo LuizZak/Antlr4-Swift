@@ -225,20 +225,16 @@ public class ParseTreePatternMatcher {
                     if let label = tokenTagToken.getLabel() {
                         labels.map(label, tree)
                     }
+                } else if t1.getText() == t2.getText() {
+                    // x and x
                 } else {
-                    if t1.getText() == t2.getText() {
-                        // x and x
-                    } else {
-                        // x and y
-                        if mismatchedNode == nil {
-                            mismatchedNode = t1
-                        }
+                    // x and y
+                    if mismatchedNode == nil {
+                        mismatchedNode = t1
                     }
                 }
-            } else {
-                if mismatchedNode == nil {
-                    mismatchedNode = t1
-                }
+            } else if mismatchedNode == nil {
+                mismatchedNode = t1
             }
 
             return mismatchedNode
@@ -256,10 +252,8 @@ public class ParseTreePatternMatcher {
                     if let label = ruleTagToken.getLabel() {
                         labels.map(label, tree)
                     }
-                } else {
-                    if mismatchedNode == nil {
-                        mismatchedNode = r1
-                    }
+                } else if mismatchedNode == nil {
+                    mismatchedNode = r1
                 }
 
                 return mismatchedNode
@@ -316,17 +310,15 @@ public class ParseTreePatternMatcher {
                     }
                     let t = TokenTagToken(tagChunk.getTag(), ttype, tagChunk.getLabel())
                     tokens.append(t)
-                } else {
-                    if firstStr.uppercased() != firstStr {
-                        let ruleIndex: Int = parser.getRuleIndex(tagChunk.getTag())
-                        if ruleIndex == -1 {
-                            throw ANTLRError.illegalArgument(msg: "Unknown rule " + tagChunk.getTag() + " in pattern: " + pattern)
-                        }
-                        let ruleImaginaryTokenType: Int = parser.getATNWithBypassAlts().ruleToTokenType[ruleIndex]
-                        tokens.append(RuleTagToken(tagChunk.getTag(), ruleImaginaryTokenType, tagChunk.getLabel()))
-                    } else {
-                        throw ANTLRError.illegalArgument(msg: "invalid tag: " + tagChunk.getTag() + " in pattern: " + pattern)
+                } else if firstStr.uppercased() != firstStr {
+                    let ruleIndex: Int = parser.getRuleIndex(tagChunk.getTag())
+                    if ruleIndex == -1 {
+                        throw ANTLRError.illegalArgument(msg: "Unknown rule " + tagChunk.getTag() + " in pattern: " + pattern)
                     }
+                    let ruleImaginaryTokenType: Int = parser.getATNWithBypassAlts().ruleToTokenType[ruleIndex]
+                    tokens.append(RuleTagToken(tagChunk.getTag(), ruleImaginaryTokenType, tagChunk.getLabel()))
+                } else {
+                    throw ANTLRError.illegalArgument(msg: "invalid tag: " + tagChunk.getTag() + " in pattern: " + pattern)
                 }
             } else {
                 let textChunk = chunk as! TextChunk

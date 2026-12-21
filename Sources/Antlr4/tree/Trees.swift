@@ -58,14 +58,12 @@ public enum Trees {
                     return "\(ruleName):\(altNumber)"
                 }
                 return ruleName
-            } else {
-                if let errorNode = t as? ErrorNode {
-                    return errorNode.description
-                } else if let terminalNode = t as? TerminalNode {
-                    if let symbol = terminalNode.getSymbol() {
-                        let s: String = symbol.getText()!
-                        return s
-                    }
+            } else if let errorNode = t as? ErrorNode {
+                return errorNode.description
+            } else if let terminalNode = t as? TerminalNode {
+                if let symbol = terminalNode.getSymbol() {
+                    let s: String = symbol.getText()!
+                    return s
                 }
             }
         }
@@ -133,11 +131,9 @@ public enum Trees {
             if tnode.getSymbol()!.getType() == index {
                 nodes.append(t)
             }
-        } else {
-            if let ctx = t as? ParserRuleContext, !findTokens {
-                if ctx.getRuleIndex() == index {
-                    nodes.append(t)
-                }
+        } else if let ctx = t as? ParserRuleContext, !findTokens {
+            if ctx.getRuleIndex() == index {
+                nodes.append(t)
             }
         }
         // check children

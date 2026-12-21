@@ -269,18 +269,16 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
                     resultI += 1
                     continue
                 }
+            } else if let afterCurrent = afterCurrent {
+                // replace the current interval
+                result.intervals[resultI] = afterCurrent
+                rightI += 1
+                continue
             } else {
-                if let afterCurrent = afterCurrent {
-                    // replace the current interval
-                    result.intervals[resultI] = afterCurrent
-                    rightI += 1
-                    continue
-                } else {
-                    // remove the current interval (thus no need to increment resultI)
-                    result.intervals.remove(at: resultI)
-                    //result.intervals.remove(resultI);
-                    continue
-                }
+                // remove the current interval (thus no need to increment resultI)
+                result.intervals.remove(at: resultI)
+                //result.intervals.remove(resultI);
+                continue
             }
         }
 
@@ -317,50 +315,42 @@ public struct IntervalSet: IntSet, Hashable, Sendable, CustomStringConvertible {
             if mine.startsBeforeDisjoint(theirs) {
                 // move this iterator looking for interval that might overlap
                 i += 1
-            } else {
-                if theirs.startsBeforeDisjoint(mine) {
-                    // move other iterator looking for interval that might overlap
+            } else if theirs.startsBeforeDisjoint(mine) {
+                // move other iterator looking for interval that might overlap
+                j += 1
+            } else if mine.properlyContains(theirs) {
+                // overlap, add intersection, get next theirs
+                if intersection == nil {
+                    intersection = IntervalSet()
+                }
+
+                intersection?.add(mine.intersection(theirs))
+                j += 1
+            } else if theirs.properlyContains(mine) {
+                // overlap, add intersection, get next mine
+                if intersection == nil {
+                    intersection = IntervalSet()
+                }
+                intersection?.add(mine.intersection(theirs))
+                i += 1
+            } else if !mine.disjoint(theirs) {
+                // overlap, add intersection
+                if intersection == nil {
+                    intersection = IntervalSet()
+                }
+                intersection?.add(mine.intersection(theirs))
+                // Move the iterator of lower range [a..b], but not
+                // the upper range as it may contain elements that will collide
+                // with the next iterator. So, if mine=[0..115] and
+                // theirs=[115..200], then intersection is 115 and move mine
+                // but not theirs as theirs may collide with the next range
+                // in thisIter.
+                // move both iterators to next ranges
+                if mine.startsAfterNonDisjoint(theirs) {
                     j += 1
                 } else {
-                    if mine.properlyContains(theirs) {
-                        // overlap, add intersection, get next theirs
-                        if intersection == nil {
-                            intersection = IntervalSet()
-                        }
-
-                        intersection?.add(mine.intersection(theirs))
-                        j += 1
-                    } else {
-                        if theirs.properlyContains(mine) {
-                            // overlap, add intersection, get next mine
-                            if intersection == nil {
-                                intersection = IntervalSet()
-                            }
-                            intersection?.add(mine.intersection(theirs))
-                            i += 1
-                        } else {
-                            if !mine.disjoint(theirs) {
-                                // overlap, add intersection
-                                if intersection == nil {
-                                    intersection = IntervalSet()
-                                }
-                                intersection?.add(mine.intersection(theirs))
-                                // Move the iterator of lower range [a..b], but not
-                                // the upper range as it may contain elements that will collide
-                                // with the next iterator. So, if mine=[0..115] and
-                                // theirs=[115..200], then intersection is 115 and move mine
-                                // but not theirs as theirs may collide with the next range
-                                // in thisIter.
-                                // move both iterators to next ranges
-                                if mine.startsAfterNonDisjoint(theirs) {
-                                    j += 1
-                                } else {
-                                    if theirs.startsAfterNonDisjoint(mine) {
-                                        i += 1
-                                    }
-                                }
-                            }
-                        }
+                    if theirs.startsAfterNonDisjoint(mine) {
+                        i += 1
                     }
                 }
             }

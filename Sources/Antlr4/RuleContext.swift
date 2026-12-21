@@ -208,10 +208,8 @@ open class RuleContext: RuleNode {
                 let ruleIndexInRange = (ruleIndex >= 0 && ruleIndex < ruleNames.count)
                 let ruleName = (ruleIndexInRange ? ruleNames[ruleIndex] : String(ruleIndex))
                 buf += ruleName
-            } else {
-                if !pWrap.isEmpty() {
-                    buf += String(pWrap.invokingState)
-                }
+            } else if !pWrap.isEmpty() {
+                buf += String(pWrap.invokingState)
             }
 
             if let pWp = pWrap.parent, (ruleNames != nil || !pWp.isEmpty()) {

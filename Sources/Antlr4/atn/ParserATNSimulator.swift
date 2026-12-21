@@ -592,15 +592,13 @@ open class ParserATNSimulator: ATNSimulator {
             D.isAcceptState = true
             D.configs.uniqueAlt = predictedAlt
             D.prediction = predictedAlt
-        } else {
-            if PredictionMode.hasSLLConflictTerminatingPrediction(mode, reach) {
-                // MORE THAN ONE VIABLE ALTERNATIVE
-                D.configs.conflictingAlts = getConflictingAlts(reach)
-                D.requiresFullContext = true
-                // in SLL-only mode, we will stop at this state and return the minimum alt
-                D.isAcceptState = true
-                D.prediction = D.configs.conflictingAlts!.firstSetBit()
-            }
+        } else if PredictionMode.hasSLLConflictTerminatingPrediction(mode, reach) {
+            // MORE THAN ONE VIABLE ALTERNATIVE
+            D.configs.conflictingAlts = getConflictingAlts(reach)
+            D.requiresFullContext = true
+            // in SLL-only mode, we will stop at this state and return the minimum alt
+            D.isAcceptState = true
+            D.prediction = D.configs.conflictingAlts!.firstSetBit()
         }
 
         if D.isAcceptState && D.configs.hasSemanticContext {
@@ -843,13 +841,11 @@ open class ParserATNSimulator: ATNSimulator {
                 // among the configurations.
                 reach = intermediate
                 isIntermediate = true
-            } else {
-                if ParserATNSimulator.getUniqueAlt(intermediate) != ATN.INVALID_ALT_NUMBER {
-                    // Also don't pursue the closure if there is unique alternative
-                    // among the configurations.
-                    reach = intermediate
-                    isIntermediate = true
-                }
+            } else if ParserATNSimulator.getUniqueAlt(intermediate) != ATN.INVALID_ALT_NUMBER {
+                // Also don't pursue the closure if there is unique alternative
+                // among the configurations.
+                reach = intermediate
+                isIntermediate = true
             }
         }
 
