@@ -232,15 +232,6 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
         configLookup.contains(o)
     }
 
-    public mutating func clear() throws {
-        if readonly {
-            throw ANTLRError.illegalState(msg: "This set is readonly")
-        }
-        configs.removeAll()
-        cachedHashCode = -1
-        configLookup.removeAll()
-    }
-
     public func isReadonly() -> Bool {
         readonly
     }
@@ -389,15 +380,14 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
                 continue
             }
 
-            let updatedContext = try config.semanticContext.evalPrecedence(parser, _outerContext)
-            if updatedContext == nil {
+            guard let updatedContext = try config.semanticContext.evalPrecedence(parser, _outerContext) else {
                 // the configuration was eliminated
                 continue
             }
 
             statesFromAlt1[config.state.stateNumber] = config.context
             if updatedContext != config.semanticContext {
-                configSet.add(ATNConfig(config, updatedContext!), &mergeCache)
+                configSet.add(ATNConfig(config, updatedContext), &mergeCache)
             } else {
                 configSet.add(config, &mergeCache)
             }
