@@ -167,11 +167,11 @@ public class ATN {
         return expected
     }
 
-    public final func appendDecisionToState(_ state: DecisionState) {
+    internal final func appendDecisionToState(_ state: DecisionState) {
         decisionToState.append(state)
     }
 
-    public final func appendModeToStartState(_ state: TokensStartState) {
+    internal final func appendModeToStartState(_ state: TokensStartState) {
         modeToStartState.append(state)
     }
 }
