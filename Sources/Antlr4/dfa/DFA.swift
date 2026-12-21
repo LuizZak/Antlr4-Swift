@@ -4,7 +4,7 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-public class DFA: CustomStringConvertible {
+public final class DFA: CustomStringConvertible {
     ///
     /// A set of all DFA states.
     ///

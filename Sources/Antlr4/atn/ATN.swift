@@ -95,13 +95,13 @@ public final class ATN {
     }
 
     public func removeState(_ state: ATNState) {
-        states[state.stateNumber] = nil
-        //states.set(state.stateNumber, nil); // just free mem, don't shift states in list
+        states[state.stateNumber] = nil // just free mem, don't shift states in list
     }
     @discardableResult
     public func defineDecisionState(_ s: DecisionState) -> Int {
         decisionToState.append(s)
-        s.decision = decisionToState.count-1
+        s.decision = decisionToState.count - 1
+
         return s.decision
     }
 
@@ -109,6 +109,7 @@ public final class ATN {
         if  !decisionToState.isEmpty {
             return decisionToState[decision]
         }
+
         return nil
     }
 
