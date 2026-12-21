@@ -34,7 +34,7 @@ public class Transition {
     public static let WILDCARD: Int = 9
     public static let PRECEDENCE: Int = 10
 
-    public let serializationNames: Array<String> = [
+    public let serializationNames: [String] = [
         "INVALID",
         "EPSILON",
         "RANGE",
@@ -48,7 +48,7 @@ public class Transition {
         "PRECEDENCE",
     ]
 
-    public static let serializationTypes: Dictionary<String, Int> = [
+    public static let serializationTypes: [String: Int] = [
         String(describing: EpsilonTransition.self): EPSILON,
         String(describing: RangeTransition.self): RANGE,
         String(describing: RuleTransition.self): RULE,

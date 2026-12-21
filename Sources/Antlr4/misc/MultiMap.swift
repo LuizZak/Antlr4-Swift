@@ -4,14 +4,14 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 public class MultiMap<K: Hashable, V> {
-    private var mapping = [K: Array<V>]()
+    private var mapping = [K: [V]]()
 
     public func map(_ key: K, _ value: V) {
-        mapping[key, default: Array()].append(value)
+        mapping[key, default: []].append(value)
     }
 
-    public func getPairs() -> Array<(K, V)> {
-        var pairs: Array<(K, V)> = Array<(K, V)>()
+    public func getPairs() -> [(K, V)] {
+        var pairs: [(K, V)] = []
 
         for (key, value) in mapping {
             for value in value {
@@ -22,7 +22,7 @@ public class MultiMap<K: Hashable, V> {
         return pairs
     }
 
-    public func get(_ key: K) -> Array<(V)>? {
+    public func get(_ key: K) -> [(V)]? {
         mapping[key]
     }
 

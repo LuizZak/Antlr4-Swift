@@ -110,7 +110,7 @@ public class DecisionInfo: CustomStringConvertible {
     ///
     /// - seealso: org.antlr.v4.runtime.atn.ContextSensitivityInfo
     ///
-    public final var contextSensitivities: Array<ContextSensitivityInfo> = Array<ContextSensitivityInfo>()
+    public final var contextSensitivities: [ContextSensitivityInfo] = [ContextSensitivityInfo]()
 
     ///
     /// A collection of `atn.ErrorInfo` instances describing the parse errors
@@ -119,7 +119,7 @@ public class DecisionInfo: CustomStringConvertible {
     ///
     /// - seealso: org.antlr.v4.runtime.atn.ErrorInfo
     ///
-    public final var errors: Array<ErrorInfo> = Array<ErrorInfo>()
+    public final var errors: [ErrorInfo] = [ErrorInfo]()
 
     ///
     /// A collection of `atn.AmbiguityInfo` instances describing the
@@ -127,7 +127,7 @@ public class DecisionInfo: CustomStringConvertible {
     ///
     /// - seealso: org.antlr.v4.runtime.atn.AmbiguityInfo
     ///
-    public final var ambiguities: Array<AmbiguityInfo> = Array<AmbiguityInfo>()
+    public final var ambiguities: [AmbiguityInfo] = [AmbiguityInfo]()
 
     ///
     /// A collection of `atn.PredicateEvalInfo` instances describing the
@@ -136,7 +136,7 @@ public class DecisionInfo: CustomStringConvertible {
     ///
     /// - seealso: org.antlr.v4.runtime.atn.PredicateEvalInfo
     ///
-    public final var predicateEvals: Array<PredicateEvalInfo> = Array<PredicateEvalInfo>()
+    public final var predicateEvals: [PredicateEvalInfo] = [PredicateEvalInfo]()
 
     ///
     /// The total number of ATN transitions required during SLL prediction for

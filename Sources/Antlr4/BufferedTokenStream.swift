@@ -170,7 +170,7 @@ public class BufferedTokenStream: TokenStream {
     ///
     /// Get all tokens from start...stop inclusively
     ///
-    public func get(_ start: Int,_ stop: Int) throws -> Array<Token>? {
+    public func get(_ start: Int,_ stop: Int) throws -> [Token]? {
         var stop = stop
         if start < 0 || stop < 0 {
             return nil

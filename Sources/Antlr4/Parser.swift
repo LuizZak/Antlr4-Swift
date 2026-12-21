@@ -116,7 +116,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     ///
     /// - SeeAlso: #addParseListener
     ///
-    public var _parseListeners: Array<ParseTreeListener>?
+    public var _parseListeners: [ParseTreeListener]?
 
     ///
     /// The number of syntax errors reported during parsing. This value is
@@ -784,9 +784,9 @@ open class Parser: Recognizer<ParserATNSimulator> {
     ///
 //	public class func getAmbiguousParseTrees(originalParser : Parser,
 //																 _ ambiguityInfo : AmbiguityInfo,
-//																 _ startRuleIndex : Int) throws -> Array<ParserRuleContext>  //; RecognitionException
+//																 _ startRuleIndex : Int) throws -> [ParserRuleContext]  //; RecognitionException
 //	{
-//		var trees : Array<ParserRuleContext> = Array<ParserRuleContext>();
+//		var trees : [ParserRuleContext] = [ParserRuleContext]();
 //		var saveTokenInputPosition : Int = originalParser.getTokenStream().index();
 //		//try {
 //			// Create a new parser interpreter to parse the ambiguous subphrase

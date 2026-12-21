@@ -170,7 +170,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         ///
         /// -  4.3
         ///
-        public func getOperands() -> Array<SemanticContext> {
+        public func getOperands() -> [SemanticContext] {
             fatalError(#function + " must be overridden")
         }
     }

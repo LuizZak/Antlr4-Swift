@@ -5,7 +5,7 @@
 import Foundation
 
 public class ParseTreeProperty<V> {
-    var annotations = Dictionary<ObjectIdentifier, V>()
+    var annotations: [ObjectIdentifier: V] = [:]
 
     public init() { }
 

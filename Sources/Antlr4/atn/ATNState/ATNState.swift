@@ -81,7 +81,7 @@ public class ATNState: Hashable, CustomStringConvertible {
     public static let PLUS_LOOP_BACK: Int = 11
     public static let LOOP_END: Int = 12
 
-    public static let serializationNames: Array<String> = [
+    public static let serializationNames: [String] = [
         "INVALID",
         "BASIC",
         "RULE_START",

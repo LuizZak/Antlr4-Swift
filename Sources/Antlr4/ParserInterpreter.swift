@@ -33,7 +33,7 @@ public class ParserInterpreter: Parser {
     private let vocabulary: Vocabulary
 
     /// Tracks LR rules for adjusting the contexts
-    internal final var _parentContextStack: Array<(ParserRuleContext?, Int)> = []
+    internal final var _parentContextStack: [(ParserRuleContext?, Int)] = []
 
     /// We need a map from (decision,inputIndex)->forced alt for computing ambiguous
     /// parse trees. For now, we allow exactly one override.
@@ -71,7 +71,7 @@ public class ParserInterpreter: Parser {
     public init(
         _ grammarFileName: String,
         _ vocabulary: Vocabulary,
-        _ ruleNames: Array<String>,
+        _ ruleNames: [String],
         _ atn: ATN,
         _ input: TokenStream
     ) throws {

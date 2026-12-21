@@ -293,7 +293,7 @@ public class ParseTreePatternMatcher {
         return nil
     }
 
-    public func tokenize(_ pattern: String) throws -> Array<Token> {
+    public func tokenize(_ pattern: String) throws -> [Token] {
         // split pattern into chunks: sea (raw input) and islands (<ID>, <expr>)
         let chunks = try split(pattern)
 

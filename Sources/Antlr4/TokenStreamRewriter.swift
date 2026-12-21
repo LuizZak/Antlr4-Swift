@@ -383,7 +383,7 @@ public class TokenStreamRewriter {
     public init(_ tokens: TokenStream) {
         self.tokens = tokens
         programs[DEFAULT_PROGRAM_NAME] = RewriteOperationArray()
-        lastRewriteTokenIndexes = Dictionary<String, Int>()
+        lastRewriteTokenIndexes = [:]
     }
 
     public final func getTokenStream() -> TokenStream {

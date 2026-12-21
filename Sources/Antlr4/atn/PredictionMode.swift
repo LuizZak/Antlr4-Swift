@@ -449,7 +449,7 @@ public enum PredictionMode {
     /// - parameter altsets: a collection of alternative subsets
     /// - returns: the set of represented alternatives in `altsets`
     ///
-    public static func getAlts(_ altsets: Array<BitSet>) -> BitSet {
+    public static func getAlts(_ altsets: [BitSet]) -> BitSet {
         var all = BitSet()
         for alts in altsets {
             all |= alts

@@ -457,8 +457,8 @@ public class PredictionContext: Hashable, CustomStringConvertible {
                 //print("merge array 1 \(a_)")
                 return a_
             }
-            mergedParents = Array(mergedParents[0 ..< k])
-            mergedReturnStates = Array(mergedReturnStates[0 ..< k])
+            mergedParents = Array(mergedParents[0..<k])
+            mergedReturnStates = Array(mergedReturnStates[0..<k])
         }
 
         let M = ArrayPredictionContext(mergedParents, mergedReturnStates)

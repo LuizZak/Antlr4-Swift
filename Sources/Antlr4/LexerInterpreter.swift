@@ -20,9 +20,9 @@ public class LexerInterpreter: Lexer {
     public init(
         _ grammarFileName: String,
         _ vocabulary: Vocabulary,
-        _ ruleNames: Array<String>,
-        _ channelNames: Array<String>,
-        _ modeNames: Array<String>,
+        _ ruleNames: [String],
+        _ channelNames: [String],
+        _ modeNames: [String],
         _ atn: ATN,
         _ input: CharStream
     ) throws {

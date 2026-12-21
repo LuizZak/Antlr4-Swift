@@ -94,10 +94,10 @@ public struct ParseTreeMatch: CustomStringConvertible {
     /// the specified `label`. If no nodes matched the label, an empty list
     /// is returned.
     ///
-    public func getAll(_ label: String) -> Array<ParseTree> {
-        let nodes: Array<ParseTree>? = labels.get(label)
+    public func getAll(_ label: String) -> [ParseTree] {
+        let nodes: [ParseTree]? = labels.get(label)
         if nodes == nil {
-            return Array<ParseTree>()
+            return []
         }
 
         return nodes!

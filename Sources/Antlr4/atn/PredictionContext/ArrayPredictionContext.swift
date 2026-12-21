@@ -73,7 +73,7 @@ public class ArrayPredictionContext: PredictionContext {
 
     internal final func combineCommonParents() {
         let length = parents.count
-        var uniqueParents: Dictionary<PredictionContext, PredictionContext> = Dictionary<PredictionContext, PredictionContext>()
+        var uniqueParents: [PredictionContext: PredictionContext] = [:]
         for p in parents {
             if let parent: PredictionContext = p {
                 // if !uniqueParents.keys.contains(parent) {
