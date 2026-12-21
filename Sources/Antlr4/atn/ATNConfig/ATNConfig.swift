@@ -68,7 +68,7 @@ public class ATNConfig: Hashable, CustomStringConvertible {
         _ state: ATNState,
         _ alt: Int,
         _ context: PredictionContext?,
-        _ semanticContext: SemanticContext = SemanticContext.Empty.Instance
+        _ semanticContext: SemanticContext = SemanticContext.Empty()
     ) {
         self.state = state
         self.alt = alt
@@ -160,7 +160,7 @@ public class ATNConfig: Hashable, CustomStringConvertible {
         if let context = context {
             buf += ",[\(context)]"
         }
-        if semanticContext != SemanticContext.Empty.Instance {
+        if !(semanticContext is SemanticContext.Empty) {
             buf += ",\(semanticContext)"
         }
         let outerDepth = getOuterContextDepth()

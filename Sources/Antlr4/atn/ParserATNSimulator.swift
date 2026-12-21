@@ -1158,7 +1158,7 @@ open class ParserATNSimulator: ATNSimulator {
             if let ambigAlts = ambigAlts, ambigAlts.get(i) {
                 pairs.append(DFAState.PredPrediction(pred!, i))
             }
-            if pred != SemanticContext.Empty.Instance {
+            if !(pred is SemanticContext.Empty) {
                 containsPredicate = true
             }
         }
@@ -1267,7 +1267,7 @@ open class ParserATNSimulator: ATNSimulator {
         var predictions = BitSet()
 
         for pair in predPredictions {
-            if pair.pred == SemanticContext.Empty.Instance {
+            if pair.pred is SemanticContext.Empty {
                 predictions.set(pair.alt)
                 if !complete {
                     break

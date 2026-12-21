@@ -19,7 +19,7 @@ public class LexerATNConfig: ATNConfig {
     ) {
         self.passedThroughNonGreedyDecision = false
         self.lexerActionExecutor = nil
-        super.init(state, alt, context, SemanticContext.Empty.Instance)
+        super.init(state, alt, context, SemanticContext.Empty())
     }
 
     public init(
@@ -30,7 +30,7 @@ public class LexerATNConfig: ATNConfig {
     ) {
         self.lexerActionExecutor = lexerActionExecutor
         self.passedThroughNonGreedyDecision = false
-        super.init(state, alt, context, SemanticContext.Empty.Instance)
+        super.init(state, alt, context, SemanticContext.Empty())
     }
 
     public init(_ c: LexerATNConfig, _ state: ATNState) {

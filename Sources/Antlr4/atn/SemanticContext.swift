@@ -61,12 +61,9 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     }
 
     public class Empty: SemanticContext {
-        //
-        /// The default `atn.SemanticContext`, which is semantically equivalent to
-        /// a predicate of the form `{true?}.
-        ///
-        nonisolated(unsafe)
-        public static let Instance: Empty = Empty()
+        public override init() {
+            super.init()
+        }
 
         public override func hash(into hasher: inout Hasher) {
         }
@@ -136,7 +133,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
 
         override public func evalPrecedence<T>(_ parser: Recognizer<T>, _ parserCallStack: RuleContext) throws -> SemanticContext? {
             if parser.precpred(parserCallStack, precedence) {
-                return SemanticContext.Empty.Instance
+                return SemanticContext.Empty()
             } else {
                 return nil
             }
@@ -247,7 +244,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
                 if evaluated == nil {
                     // The AND context is false if any element is false
                     return nil
-                } else if evaluated != SemanticContext.Empty.Instance {
+                } else if !(evaluated is SemanticContext.Empty) {
                     // Reduce the result by skipping true elements
                     operands.append(evaluated!)
                 }
@@ -257,7 +254,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
                 return self
             }
 
-            return operands.reduce(SemanticContext.Empty.Instance, SemanticContext.and)
+            return operands.reduce(SemanticContext.Empty(), SemanticContext.and)
         }
 
         override public var description: String {
@@ -336,9 +333,9 @@ public class SemanticContext: Hashable, CustomStringConvertible {
             for context in opnds {
                 let evaluated = try context.evalPrecedence(parser, parserCallStack)
                 differs = differs || (evaluated != context)
-                if evaluated == SemanticContext.Empty.Instance {
+                if evaluated is SemanticContext.Empty {
                     // The OR context is true if any element is true
-                    return SemanticContext.Empty.Instance
+                    return evaluated
                 } else if let evaluated = evaluated {
                     // Reduce the result by skipping false elements
                     operands.append(evaluated)
@@ -365,10 +362,10 @@ public class SemanticContext: Hashable, CustomStringConvertible {
     }
 
     public static func and(_ a: SemanticContext?, _ b: SemanticContext?) -> SemanticContext {
-        if a == nil || a == SemanticContext.Empty.Instance {
+        if a == nil || a is SemanticContext.Empty {
             return b!
         }
-        if b == nil || b == SemanticContext.Empty.Instance {
+        if b == nil || b is SemanticContext.Empty {
             return a!
         }
         let result: AND = AND(a!, b!)
@@ -390,8 +387,8 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         if b == nil {
             return a!
         }
-        if a == SemanticContext.Empty.Instance || b == SemanticContext.Empty.Instance {
-            return SemanticContext.Empty.Instance
+        if a is SemanticContext.Empty || b is SemanticContext.Empty {
+            return SemanticContext.Empty()
         }
         let result: OR = OR(a!, b!)
         if result.opnds.count == 1 {
@@ -413,6 +410,9 @@ public class SemanticContext: Hashable, CustomStringConvertible {
 
     public static func == (lhs: SemanticContext, rhs: SemanticContext) -> Bool {
         if lhs === rhs {
+            return true
+        }
+        if lhs is Empty && rhs is Empty {
             return true
         }
 

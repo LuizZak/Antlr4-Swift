@@ -97,7 +97,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
     ) -> Bool {
         precondition(!readonly, "This set is readonly")
 
-        if config.semanticContext != SemanticContext.Empty.Instance {
+        if !(config.semanticContext is SemanticContext.Empty) {
             hasSemanticContext = true
         }
         if config.getOuterContextDepth() > 0 {
@@ -168,7 +168,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
     public func getPredicates() -> [SemanticContext] {
         var preds = [SemanticContext]()
         for config in configs {
-            if config.semanticContext != SemanticContext.Empty.Instance {
+            if !(config.semanticContext is SemanticContext.Empty) {
                 preds.append(config.semanticContext)
             }
         }
@@ -428,8 +428,8 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
         var nPredAlts = 0
         for i in 1...nalts {
             if altToPred[i] == nil {
-                altToPred[i] = SemanticContext.Empty.Instance
-            } else if altToPred[i] != SemanticContext.Empty.Instance {
+                altToPred[i] = SemanticContext.Empty()
+            } else if (altToPred[i] is SemanticContext.Empty) {
                 nPredAlts += 1
             }
         }
@@ -475,7 +475,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
         var succeeded = ATNConfigSet(fullCtx)
         var failed = ATNConfigSet(fullCtx)
         for config in configs {
-            if config.semanticContext != SemanticContext.Empty.Instance {
+            if !(config.semanticContext is SemanticContext.Empty) {
                 let predicateEvaluationResult = try evalSemanticContext(config.semanticContext, outerContext, config.alt,fullCtx)
                 if predicateEvaluationResult {
                     succeeded.add(config)
@@ -492,7 +492,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
     public func dupConfigsWithoutSemanticPredicates() -> ATNConfigSet {
         var dup = ATNConfigSet()
         for config in configs {
-            let c = ATNConfig(config, SemanticContext.Empty.Instance)
+            let c = ATNConfig(config, SemanticContext.Empty())
             dup.add(c)
         }
         return dup
