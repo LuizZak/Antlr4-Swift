@@ -321,8 +321,8 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
         expandTo(endWordIndex)
 
         let firstWordMask: Int64 = BitSet.WORD_MASK << Int64(fromIndex % 64)
-        let lastWordMask: Int64 = BitSet.WORD_MASK >>> Int64(-toIndex)
-        //var lastWordMask : Int64  = WORD_MASK >>> Int64(-toIndex);
+        let lastWordMask: Int64 = BitSet.WORD_MASK &>> Int64(-toIndex)
+        //var lastWordMask : Int64  = WORD_MASK &>> Int64(-toIndex);
         if startWordIndex == endWordIndex {
             // Case 1: One word
             words[startWordIndex] ^= (firstWordMask & lastWordMask)
@@ -399,8 +399,8 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
         expandTo(endWordIndex)
 
         let firstWordMask: Int64 = BitSet.WORD_MASK << Int64(fromIndex % 64)
-        let lastWordMask: Int64 = BitSet.WORD_MASK >>> Int64(-toIndex)
-        //var lastWordMask : Int64  = WORD_MASK >>>Int64( -toIndex);
+        let lastWordMask: Int64 = BitSet.WORD_MASK &>> Int64(-toIndex)
+        //var lastWordMask : Int64  = WORD_MASK &>>Int64( -toIndex);
         if startWordIndex == endWordIndex {
             // Case 1: One word
             words[startWordIndex] |= (firstWordMask & lastWordMask)
@@ -487,8 +487,8 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
         }
 
         let firstWordMask: Int64 = BitSet.WORD_MASK << Int64(fromIndex % 64)
-        // ar lastWordMask : Int64  = WORD_MASK >>> Int64((-toIndex);
-        let lastWordMask: Int64 = BitSet.WORD_MASK >>> Int64(-toIndex)
+        // ar lastWordMask : Int64  = WORD_MASK &>> Int64((-toIndex);
+        let lastWordMask: Int64 = BitSet.WORD_MASK &>> Int64(-toIndex)
         if startWordIndex == endWordIndex {
             // Case 1: One word
             words[startWordIndex] &= ~(firstWordMask & lastWordMask)
@@ -577,7 +577,7 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
         // Process all words but the last word
         var i: Int = 0;
         while i < targetWords - 1 {
-            let wordOption1: Int64 = (words[sourceIndex] >>> Int64(fromIndex))
+            let wordOption1: Int64 = (words[sourceIndex] &>> Int64(fromIndex))
             let wordOption2: Int64 = (words[sourceIndex + 1] << Int64(-fromIndex % 64))
             let wordOption = wordOption1 | wordOption2
             result.words[i] = wordAligned ? words[sourceIndex] : wordOption
@@ -586,18 +586,18 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
             sourceIndex += 1
         }
         // Process the last word
-        // var lastWordMask : Int64 = WORD_MASK >>> Int64(-toIndex);
-        let lastWordMask: Int64 = BitSet.WORD_MASK >>> Int64(-toIndex)
+        // var lastWordMask : Int64 = WORD_MASK &>> Int64(-toIndex);
+        let lastWordMask: Int64 = BitSet.WORD_MASK &>> Int64(-toIndex)
         let toIndexTest = ((toIndex - 1) & BitSet.BIT_INDEX_MASK)
         let fromIndexTest = (fromIndex & BitSet.BIT_INDEX_MASK)
 
-        let wordOption1: Int64 = (words[sourceIndex] >>> Int64(fromIndex))
+        let wordOption1: Int64 = (words[sourceIndex] &>> Int64(fromIndex))
         let wordOption2: Int64 = (words[sourceIndex + 1] & lastWordMask)
         let wordOption3: Int64 = (64 + Int64(-fromIndex % 64))
         let wordOption = wordOption1 | wordOption2 << wordOption3
 
         let wordOption4 = (words[sourceIndex] & lastWordMask)
-        let wordOption5 = wordOption4 >>> Int64(fromIndex)
+        let wordOption5 = wordOption4 &>> Int64(fromIndex)
         result.words[targetWords - 1] =
             toIndexTest < fromIndexTest
             ? wordOption : wordOption5
@@ -730,7 +730,7 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
             return length() - 1
         }
 
-        var word: Int64 = words[u] & (BitSet.WORD_MASK >>> Int64(-(fromIndex + 1)))
+        var word: Int64 = words[u] & (BitSet.WORD_MASK &>> Int64(-(fromIndex + 1)))
         while true {
             if word != 0 {
                 return (u + 1) * BitSet.BITS_PER_WORD - 1 - word.leadingZeroBitCount
@@ -769,8 +769,8 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
             return fromIndex
         }
 
-        var word: Int64 = ~words[u] & (BitSet.WORD_MASK >>> Int64(-(fromIndex + 1)))
-        // var word : Int64 = ~words[u] & (WORD_MASK >>> -(fromIndex+1));
+        var word: Int64 = ~words[u] & (BitSet.WORD_MASK &>> Int64(-(fromIndex + 1)))
+        // var word : Int64 = ~words[u] & (WORD_MASK &>> -(fromIndex+1));
 
         while true {
             if word != 0 {

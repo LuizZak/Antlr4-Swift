@@ -13,7 +13,7 @@
 import Foundation
 
 public struct Stack<T> {
-    var items = [T]()
+    private var items = [T]()
 
     public var isEmpty: Bool {
         items.isEmpty
