@@ -26,22 +26,22 @@ public class PredictionContext: Hashable, CustomStringConvertible {
     /// Stores the computed hash code of this `atn.PredictionContext`. The hash
     /// code is computed in parts to match the following reference algorithm.
     ///
-    ///
+    /// ```java
     /// private int referenceHashCode() {
-    /// int hash = _org.antlr.v4.runtime.misc.MurmurHash#initialize MurmurHash.initialize_(`INITIAL_HASH`);
+    ///     int hash = MurmurHash.initialize(INITIAL_HASH);
     ///
-    /// for (int i = 0; i &lt; `size()`; i++) {
-    /// hash = _org.antlr.v4.runtime.misc.MurmurHash#update MurmurHash.update_(hash, _#getParent getParent_(i));
+    ///     for (int i = 0; i < parents.size(); i++) {
+    ///         hash = MurmurHash.update(hash, getParent(i));
+    ///     }
+    ///
+    ///     for (int i = 0; i < returnStates.size(); i++) {
+    ///         hash = MurmurHash.update(hash, getReturnState(i));
+    ///     }
+    ///
+    ///     hash = MurmurHash.finish(hash, 2 * parents.size());
+    ///     return hash;
     /// }
-    ///
-    /// for (int i = 0; i &lt; `size()`; i++) {
-    /// hash = _org.antlr.v4.runtime.misc.MurmurHash#update MurmurHash.update_(hash, _#getReturnState getReturnState_(i));
-    /// }
-    ///
-    /// hash = _org.antlr.v4.runtime.misc.MurmurHash#finish MurmurHash.finish_(hash, 2 * `size()`);
-    /// return hash;
-    /// }
-    ///
+    /// ```
     ///
     public let cachedHashCode: Int
 

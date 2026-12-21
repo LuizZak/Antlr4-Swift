@@ -4,7 +4,7 @@
 /// can be found in the LICENSE.txt file in the project root.
 ///
 
-public class SingletonPredictionContext: PredictionContext, @unchecked Sendable {
+public class SingletonPredictionContext: PredictionContext {
     public final let parent: PredictionContext?
     public final let returnState: Int
 
