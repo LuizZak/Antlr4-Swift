@@ -3,7 +3,7 @@
  * can be found in the LICENSE.txt file in the project root.
  */
 
-public class ParseTreeWalker {
+public final class ParseTreeWalker: Sendable {
     @available(*, deprecated, renamed: "init()")
     public static var DEFAULT: ParseTreeWalker {
         .init()

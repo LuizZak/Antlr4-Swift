@@ -285,7 +285,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     /// limited to left-recursion removal, automated left-factoring, and
     /// optimized code generation), calls to listener methods during the parse
     /// may differ substantially from calls made by
-    /// `.ParseTreeWalker.DEFAULT` used after the parse is complete. In
+    /// `ParseTreeWalker()` used after the parse is complete. In
     /// particular, rule entry and exit events may occur in a different order
     /// during the parse than after the parser. In addition, calls to certain
     /// rule entry methods may be omitted.
