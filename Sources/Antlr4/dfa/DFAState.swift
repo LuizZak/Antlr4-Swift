@@ -30,6 +30,8 @@
 /// meaning that state was reached via a different set of rule invocations.
 ///
 public final class DFAState: Hashable, CustomStringConvertible {
+    private var _isError: Bool = false
+
     public internal(set) var stateNumber = ATNState.INVALID_STATE_NUMBER
 
     public internal(set) var configs: ATNConfigSet
@@ -73,6 +75,11 @@ public final class DFAState: Hashable, CustomStringConvertible {
     /// This list is computed by `ParserATNSimulator.predicateDFAState`.
     ///
     public internal(set) var predicates: [PredPrediction]?
+
+    /// Returns whether this DFAState represents an error state.
+    public var isError: Bool {
+        _isError
+    }
 
     public var description: String {
         var buf = "\(stateNumber):\(configs)"
@@ -139,7 +146,17 @@ public final class DFAState: Hashable, CustomStringConvertible {
         if lhs === rhs {
             return true
         }
+        if lhs.isError && rhs.isError {
+            return true
+        }
 
-        return (lhs.configs == rhs.configs)
+        return lhs.configs == rhs.configs
+    }
+
+    public static func makeError() -> DFAState {
+        let error = DFAState(ATNConfigSet())
+        error._isError = true
+        error.stateNumber = Int.max
+        return error
     }
 }

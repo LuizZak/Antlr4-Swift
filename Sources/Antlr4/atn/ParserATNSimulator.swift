@@ -443,7 +443,7 @@ open class ParserATNSimulator: ATNSimulator {
                 D = try computeTargetState(dfa, previousD, t)
             }
 
-            if D == ATNSimulator.ERROR {
+            if D.isError {
                 // if any configs in previous dipped into outer context, that
                 // means that input up to t actually finished entry rule
                 // at least for SLL decision. Full LL doesn't dip into outer
@@ -574,8 +574,8 @@ open class ParserATNSimulator: ATNSimulator {
     ///
    func computeTargetState(_ dfa: DFA, _ previousD: DFAState, _ t: Int) throws -> DFAState {
         guard let reach = try computeReachSet(previousD.configs, t, false) else {
-            addDFAEdge(dfa, previousD, t, ATNSimulator.ERROR)
-            return ATNSimulator.ERROR
+            addDFAEdge(dfa, previousD, t, DFAState.makeError())
+            return DFAState.makeError()
         }
 
         // create new target state; we'll add to DFA after it's complete
@@ -2010,7 +2010,7 @@ open class ParserATNSimulator: ATNSimulator {
     /// state was not already present.
     ///
     private final func addDFAState(_ dfa: DFA, _ D: DFAState) -> DFAState {
-        if D == ATNSimulator.ERROR {
+        if D.isError {
             return D
         }
 

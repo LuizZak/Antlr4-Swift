@@ -7,16 +7,6 @@
 import Foundation
 
 open class ATNSimulator {
-    ///
-    /// Must distinguish between missing edge and edge we know leads nowhere
-    ///
-    nonisolated(unsafe)
-    public static let ERROR: DFAState = {
-        let error = DFAState(ATNConfigSet())
-        error.stateNumber = Int.max
-        return error
-    }()
-
     public let atn: ATN
 
     ///
@@ -79,7 +69,6 @@ open class ATNSimulator {
         var visited = [PredictionContext: PredictionContext]()
 
         return PredictionContext.getCachedContext(
-
             context,
             sharedContextCache,
             &visited

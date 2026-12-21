@@ -94,9 +94,16 @@ public class ProfilingATNSimulator: ParserATNSimulator {
         let existingTargetState: DFAState? = super.getExistingTargetState(previousD, t)
         if existingTargetState != nil {
             decisions[currentDecision].SLL_DFATransitions += 1 // count only if we transition over a DFA state
-            if existingTargetState == ATNSimulator.ERROR {
+            if existingTargetState?.isError == true {
                 decisions[currentDecision].errors.append(
-                ErrorInfo(currentDecision, previousD.configs, _input, _startIndex, _sllStopIndex, false)
+                    ErrorInfo(
+                        currentDecision,
+                        previousD.configs,
+                        _input,
+                        _startIndex,
+                        _sllStopIndex,
+                        false
+                    )
                 )
             }
         }

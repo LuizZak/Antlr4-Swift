@@ -204,7 +204,7 @@ open class LexerATNSimulator: ATNSimulator {
                 target = try computeTargetState(input, s, t)
             }
 
-            if target == ATNSimulator.ERROR {
+            if target.isError {
                 break
             }
 
@@ -279,11 +279,11 @@ open class LexerATNSimulator: ATNSimulator {
             if !reach.hasSemanticContext {
                 // we got nowhere on t, don't throw out this knowledge; it'd
                 // cause a failover from DFA later.
-                addDFAEdge(s, t, ATNSimulator.ERROR)
+                addDFAEdge(s, t, DFAState.makeError())
             }
 
             // stop when we can't match any more char
-            return ATNSimulator.ERROR
+            return DFAState.makeError()
         }
 
         // Add an edge from s to target DFA found/created for reach
