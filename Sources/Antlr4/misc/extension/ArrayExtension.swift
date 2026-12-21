@@ -13,7 +13,7 @@ extension Array {
         self + addArray
     }
 
-    mutating func removeObject<T:Equatable>(_ object: T) {
+    mutating func removeObject<T: Equatable>(_ object: T) {
         var index: Int?
         for (idx, objectToCompare) in self.enumerated() {
             if let to = objectToCompare as? T {
@@ -95,13 +95,11 @@ extension Array {
     /// :param: first First array
     /// :param: second Second array
     ///
-    //func slice(startIndex startIndex:Int, endIndex:Int) -> Slice<Element> {
     func slice(startIndex: Int, endIndex: Int) -> ArraySlice<Element> {
         self[startIndex ... endIndex]
     }
 
-    // func slice(index:Int,isClose:Bool = false) ->(first:Slice<Element> ,second:Slice<Element>){
-    func slice(_ index: Int, isClose: Bool = false) -> (first:ArraySlice<Element>, second:ArraySlice<Element>) {
+    func slice(_ index: Int, isClose: Bool = false) -> (first: ArraySlice<Element>, second: ArraySlice<Element>) {
         var first = self[0 ... index]
         var second = self[index ..< count]
 

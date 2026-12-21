@@ -273,7 +273,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
     /// public <T> func toArray(a : [T]) -> [T] {
     /// return configLookup.toArray(a);
     ///
-    private func configHash(_ stateNumber: Int,_ context: PredictionContext?) -> Int{
+    private func configHash(_ stateNumber: Int,_ context: PredictionContext?) -> Int {
         var hashCode = MurmurHash.initialize(7)
         hashCode = MurmurHash.update(hashCode, stateNumber)
         hashCode = MurmurHash.update(hashCode, context)

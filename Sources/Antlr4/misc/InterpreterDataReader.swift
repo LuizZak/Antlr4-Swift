@@ -48,7 +48,7 @@ public class InterpreterDataReader {
         case dataError(String)
     }
 
-    public init(_ filePath:String) throws {
+    public init(_ filePath: String) throws {
         self.filePath = filePath
         let contents = try String(contentsOfFile: filePath, encoding: String.Encoding.utf8)
         var part = Part.partName
@@ -58,7 +58,7 @@ public class InterpreterDataReader {
         var channelNames = [String]()
         var modeNames = [String]()
         var atnText = [Substring]()
-        var fail:Error?
+        var fail: Error?
 
         contents.enumerateLines { (line,stop) in
             // throws have to be moved outside the enumerateLines block

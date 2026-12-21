@@ -1634,7 +1634,7 @@ open class ParserATNSimulator: ATNSimulator {
             let returnStateNumber = configContext.getReturnState(i)
             let returnState = atn.states[returnStateNumber]!
             // all states must have single outgoing epsilon edge
-            if  returnState.getNumberOfTransitions() != 1 || !returnState.transition(0).isEpsilon(){
+            if  returnState.getNumberOfTransitions() != 1 || !returnState.transition(0).isEpsilon() {
                 return false
             }
             // Look for prefix op case like 'not expr', (' type ')' expr
@@ -1656,10 +1656,12 @@ open class ParserATNSimulator: ATNSimulator {
             }
             // Look for complex prefix 'between expr and expr' case where 2nd expr's
             // return state points at block end state of (...)* internal block
-            if  returnStateTarget.getStateType() == ATNState.BLOCK_END &&
-                returnStateTarget.getNumberOfTransitions() == 1 &&
-                returnStateTarget.transition(0).isEpsilon() &&
-                returnStateTarget.transition(0).target == p{
+            if
+                returnStateTarget.getStateType() == ATNState.BLOCK_END
+                && returnStateTarget.getNumberOfTransitions() == 1
+                && returnStateTarget.transition(0).isEpsilon()
+                && returnStateTarget.transition(0).target == p
+            {
                 continue
             }
 

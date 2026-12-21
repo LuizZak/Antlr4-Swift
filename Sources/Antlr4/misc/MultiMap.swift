@@ -3,7 +3,7 @@
 /// Use of this file is governed by the BSD 3-clause license that
 /// can be found in the LICENSE.txt file in the project root.
 ///
-public class MultiMap<K:Hashable, V> {
+public class MultiMap<K: Hashable, V> {
     private var mapping = [K: Array<V>]()
 
     public func map(_ key: K, _ value: V) {
@@ -12,11 +12,13 @@ public class MultiMap<K:Hashable, V> {
 
     public func getPairs() -> Array<(K, V)> {
         var pairs: Array<(K, V)> = Array<(K, V)>()
-        for key: K in mapping.keys {
-            for value: V in mapping[key]! {
+
+        for (key, value) in mapping {
+            for value in value {
                 pairs.append((key, value))
             }
         }
+
         return pairs
     }
 
