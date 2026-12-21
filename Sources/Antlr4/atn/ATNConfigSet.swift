@@ -429,7 +429,7 @@ public struct ATNConfigSet: Hashable, CustomStringConvertible {
         for i in 1...nalts {
             if altToPred[i] == nil {
                 altToPred[i] = SemanticContext.Empty()
-            } else if (altToPred[i] is SemanticContext.Empty) {
+            } else if !(altToPred[i] is SemanticContext.Empty) {
                 nPredAlts += 1
             }
         }

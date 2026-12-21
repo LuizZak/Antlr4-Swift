@@ -65,6 +65,9 @@ struct JavaScriptParserTests {
 
         let _ = try parser.program()
 
+        let hasSyntaxErrors = listener.hasSyntaxErrors
+        #expect(!hasSyntaxErrors, "Unexpected diagnostics while parsing \(inputUrl.lastPathComponent)")
+
         let serialized = AntlrDiagnosticSerializer.serialize(listener.diagnostics)
 
         if record {
@@ -127,6 +130,21 @@ enum AntlrDiagnosticSerializer {
 
 class AntlrDiagnosticsErrorListener: BaseErrorListener {
     var diagnostics: [AntlrDiagnostic] = []
+
+    var hasDiagnostics: Bool {
+        !diagnostics.isEmpty
+    }
+
+    var hasSyntaxErrors: Bool {
+        diagnostics.contains(where: {
+            switch $0 {
+            case .syntaxError:
+                return true
+            default:
+                return false
+            }
+        })
+    }
 
     override init() {
         super.init()
