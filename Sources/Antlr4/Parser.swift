@@ -350,7 +350,7 @@ open class Parser: Recognizer<ParserATNSimulator> {
     ///
     public func triggerEnterRuleEvent() throws {
         if let _parseListeners, let _ctx {
-            for listener: ParseTreeListener in _parseListeners {
+            for listener in _parseListeners {
                 try listener.enterEveryRule(_ctx)
                 _ctx.enterRule(listener)
             }

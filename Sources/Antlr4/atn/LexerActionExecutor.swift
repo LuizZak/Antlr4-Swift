@@ -36,7 +36,7 @@ public final class LexerActionExecutor: Hashable, Sendable {
         self.lexerActions = lexerActions
 
         var hash = MurmurHash.initialize()
-        for lexerAction: LexerAction in lexerActions {
+        for lexerAction in lexerActions {
             hash = MurmurHash.update(hash, lexerAction)
         }
 
@@ -155,7 +155,7 @@ public final class LexerActionExecutor: Hashable, Sendable {
             }
         }
 
-        for var lexerAction: LexerAction in self.lexerActions {
+        for var lexerAction in self.lexerActions {
             switch lexerAction {
             case .indexedCustom(let offset, let action):
                 try input.seek(startIndex + offset)
