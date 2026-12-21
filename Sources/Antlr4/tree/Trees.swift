@@ -148,15 +148,22 @@ public enum Trees {
     }
 
     public static func descendants(_ t: ParseTree) -> Array<ParseTree> {
-        var nodes: Array<ParseTree> = [t]
+        var nodes: Array<ParseTree> = []
+
+        _appendDescendants(t, result: &nodes)
+
+        return nodes
+    }
+
+    static func _appendDescendants(_ t: ParseTree, result: inout [ParseTree]) {
+        result.append(t)
 
         let n: Int = t.getChildCount()
         for i in 0..<n {
             if let child = t.getChild(i) as? ParseTree {
-                nodes.append(contentsOf: descendants(child))
+                _appendDescendants(child, result: &result)
             }
         }
-        return nodes
     }
 
     /// Find smallest subtree of t enclosing range startTokenIndex..stopTokenIndex
