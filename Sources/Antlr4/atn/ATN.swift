@@ -19,12 +19,12 @@ public final class ATN {
     ///
     /// Maps from rule index to starting state number.
     ///
-    public internal(set) final var ruleToStartState: [RuleStartState]!
+    public internal(set) final var ruleToStartState: [RuleStartState] = []
 
     ///
     /// Maps from rule index to stop state number.
     ///
-    public internal(set) final var ruleToStopState: [RuleStopState]!
+    public internal(set) final var ruleToStopState: [RuleStopState] = []
 
     ///
     /// The type of the ATN.
@@ -42,15 +42,15 @@ public final class ATN {
     /// type if the `ATNDeserializationOptions.generateRuleBypassTransitions`
     /// deserialization option was specified; otherwise, this is `null`.
     ///
-    public internal(set) final var ruleToTokenType: [Int]!
+    public internal(set) final var ruleToTokenType: [Int] = []
 
     ///
     /// For lexer ATNs, this is an array of `atn.LexerAction` objects which may
     /// be referenced by action transitions in the ATN.
     ///
-    public internal(set) final var lexerActions: [LexerAction]!
+    public internal(set) final var lexerActions: [LexerAction] = []
 
-    public internal(set) final var modeToStartState = [TokensStartState]()
+    public private(set) final var modeToStartState = [TokensStartState]()
 
     ///
     /// Used for runtime deserialization of ATNs from strings
