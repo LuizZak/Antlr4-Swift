@@ -277,7 +277,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         public final var opnds: [SemanticContext]
 
         public init(_ a: SemanticContext, _ b: SemanticContext) {
-            var operands: Set<SemanticContext> = Set<SemanticContext>()
+            var operands = Set<SemanticContext>()
             if let aOr = a as? OR {
                 operands.formUnion(aOr.opnds)
             } else {
@@ -368,7 +368,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         if b == nil || b is SemanticContext.Empty {
             return a!
         }
-        let result: AND = AND(a!, b!)
+        let result = AND(a!, b!)
         if result.opnds.count == 1 {
             return result.opnds[0]
         }
@@ -390,7 +390,7 @@ public class SemanticContext: Hashable, CustomStringConvertible {
         if a is SemanticContext.Empty || b is SemanticContext.Empty {
             return SemanticContext.Empty()
         }
-        let result: OR = OR(a!, b!)
+        let result = OR(a!, b!)
         if result.opnds.count == 1 {
             return result.opnds[0]
         }

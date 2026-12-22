@@ -123,7 +123,7 @@ public class ParseTreePatternMatcher {
     /// compiled pattern instead of a string representation of a tree pattern.
     ///
     public func matches(_ tree: ParseTree, _ pattern: ParseTreePattern) throws -> Bool {
-        let labels: MultiMap<String, ParseTree> = MultiMap<String, ParseTree>()
+        let labels = MultiMap<String, ParseTree>()
         let mismatchedNode: ParseTree? = try matchImpl(tree, pattern.getPatternTree(), labels)
         return mismatchedNode == nil
     }
@@ -145,7 +145,7 @@ public class ParseTreePatternMatcher {
     /// string representation of a tree pattern.
     ///
     public func match(_ tree: ParseTree, _ pattern: ParseTreePattern) throws -> ParseTreeMatch {
-        let labels: MultiMap<String, ParseTree> = MultiMap<String, ParseTree>()
+        let labels = MultiMap<String, ParseTree>()
         let mismatchedNode: ParseTree? = try matchImpl(tree, pattern.getPatternTree(), labels)
         return ParseTreeMatch(tree, pattern, labels, mismatchedNode)
     }

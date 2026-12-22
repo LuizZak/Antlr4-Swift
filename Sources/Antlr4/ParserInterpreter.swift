@@ -197,7 +197,7 @@ public class ParserInterpreter: Parser {
             if statesNeedingLeftRecursionContext.get(p.stateNumber) && !(transition.target is LoopEndState) {
                 // We are at the start of a left recursive rule's (...)* loop
                 // but it's not the exit branch of loop.
-                let ctx: InterpreterRuleContext = InterpreterRuleContext(
+                let ctx = InterpreterRuleContext(
                     _parentContextStack.last!.0, //peek()
                     _parentContextStack.last!.1, //peek()
                     _ctx!.getRuleIndex()

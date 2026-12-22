@@ -56,7 +56,7 @@ public class InterpreterRuleContext: ParserRuleContext {
         guard let ctx else {
              return nil
         }
-        let dup: InterpreterRuleContext = InterpreterRuleContext()
+        let dup = InterpreterRuleContext()
         dup.copyFrom(ctx)
         dup.ruleIndex = ctx.getRuleIndex()
         dup.parent = fromParserRuleContext(ctx.getParent() as? ParserRuleContext)

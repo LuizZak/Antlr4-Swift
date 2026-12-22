@@ -38,7 +38,7 @@ public class ParseInfo {
     ///
     public func getLLDecisions() -> [Int] {
         let decisions: [DecisionInfo] = atnSimulator.getDecisionInfo()
-        var LL: [Int] = [Int]()
+        var LL: [Int] = []
         let length = decisions.count
         for i in 0..<length {
             let fallBack: Int64 = decisions[i].LL_Fallback

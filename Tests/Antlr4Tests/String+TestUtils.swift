@@ -237,8 +237,8 @@ public func trimWhitespace(_ string: String) -> String {
         return string
     }
 
-    var leading: String.Index = string.startIndex
-    var trailing: String.Index = string.index(before: string.endIndex)
+    var leading = string.startIndex
+    var trailing = string.index(before: string.endIndex)
 
     let whitespace: Set<Character> = [" ", "\t", "\n", "\r"]
 

@@ -78,7 +78,7 @@ public enum Trees {
 
     /// Return ordered list of all children of this node
     public static func getChildren(_ t: Tree) -> [Tree] {
-        var kids: [Tree] = [Tree]()
+        var kids: [Tree] = []
         let length = t.getChildCount()
         for i in 0..<length {
             kids.append(t.getChild(i)!)
@@ -90,7 +90,7 @@ public enum Trees {
     /// list is the root and the last is the parent of this node.
     ///
     public static func getAncestors(_ t: Tree) -> [Tree] {
-        var ancestors: [Tree] = [Tree]()
+        var ancestors: [Tree] = []
         if t.getParent() == nil {
             return ancestors
             //return Collections.emptyList();
@@ -115,7 +115,7 @@ public enum Trees {
     }
 
     public static func findAllNodes(_ t: ParseTree, _ index: Int, _ findTokens: Bool) -> [ParseTree] {
-        var nodes: [ParseTree] = [ParseTree]()
+        var nodes: [ParseTree] = []
         _findAllNodes(t, index, findTokens, &nodes)
         return nodes
     }

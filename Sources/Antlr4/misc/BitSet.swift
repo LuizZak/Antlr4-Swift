@@ -569,10 +569,10 @@ public struct BitSet: Hashable, CustomStringConvertible, Sendable {
             toIndex = len
         }
 
-        var result: BitSet = BitSet(toIndex - fromIndex)
-        let targetWords: Int = BitSet.wordIndex(toIndex - fromIndex - 1) + 1
-        var sourceIndex: Int = BitSet.wordIndex(fromIndex)
-        let wordAligned: Bool = (fromIndex & BitSet.BIT_INDEX_MASK) == 0
+        var result = BitSet(toIndex - fromIndex)
+        let targetWords = BitSet.wordIndex(toIndex - fromIndex - 1) + 1
+        var sourceIndex = BitSet.wordIndex(fromIndex)
+        let wordAligned = (fromIndex & BitSet.BIT_INDEX_MASK) == 0
 
         // Process all words but the last word
         var i: Int = 0;
