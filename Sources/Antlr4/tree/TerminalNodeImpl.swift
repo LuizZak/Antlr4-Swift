@@ -54,6 +54,10 @@ public class TerminalNodeImpl: TerminalNode {
         visitor.visitTerminal(self)
     }
 
+    public func accept<T>(_ visitor: AsyncParseTreeVisitor<T>) async -> T? {
+        await visitor.visitTerminal(self)
+    }
+
     public func getText() -> String {
         (symbol.getText())!
     }

@@ -8,7 +8,7 @@
 /// visitors implement this interface and the `XVisitor` interface for
 /// grammar `X`.
 ///
-/// - Parameter <T>: The return type of the visit operation. Use _Void_ for
+/// - Parameter T: The return type of the visit operation. Use _Void_ for
 /// operations with no return type.
 ///
 open class ParseTreeVisitor<T> {

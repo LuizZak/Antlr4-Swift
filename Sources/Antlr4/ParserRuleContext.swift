@@ -107,6 +107,12 @@ open class ParserRuleContext: RuleContext {
     open func exitRule(_ listener: ParseTreeListener) {
     }
 
+    open func enterRule(_ listener: AsyncParseTreeListener) async {
+    }
+
+    open func exitRule(_ listener: AsyncParseTreeListener) async {
+    }
+
     /// Add a parse tree node to this as a child.  Works for
     /// internal and leaf nodes. Does not set parent link;
     /// other add methods must do that. Other addChild methods

@@ -14,8 +14,11 @@ public protocol ParseTree: SyntaxTree, CustomStringConvertible, CustomDebugStrin
     /// Set the parent for this leaf node.
     func setParent(_ parent: RuleContext)
 
-    /// The `tree.ParseTreeVisitor` needs a double dispatch method.
+    /// The `ParseTreeVisitor` needs a double dispatch method.
     func accept<T>(_ visitor: ParseTreeVisitor<T>) -> T?
+
+    /// The `AsyncParseTreeVisitor` needs a double dispatch method.
+    func accept<T>(_ visitor: AsyncParseTreeVisitor<T>) async -> T?
 
     /// Return the combined text of all leaf nodes. Does not get any
     /// off-channel tokens (if any) so won't return whitespace and

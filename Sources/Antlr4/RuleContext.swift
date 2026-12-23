@@ -157,6 +157,10 @@ open class RuleContext: RuleNode {
         visitor.visitChildren(self)
     }
 
+    open func accept<T>(_ visitor: AsyncParseTreeVisitor<T>) async -> T? {
+        await visitor.visitChildren(self)
+    }
+
     /// Print out a whole tree, not just a node, in LISP format
     /// (root child1 .. childN). Print just a node if this is a leaf.
     /// We have to know the recognizer so we can get rule names.
